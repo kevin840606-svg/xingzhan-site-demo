@@ -946,6 +946,18 @@ nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
 .hdr-rp{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
 @media(min-width:1561px){nav.main a.nav-rp,nav.main a[data-nav="home"]{display:none}.hdr-rp{display:inline-block}header.site nav.main{gap:16px;font-size:13.5px}}
 @media(max-width:1560px){header.site nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);flex-direction:column;padding:16px 28px 24px;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.1);grid-column:auto;grid-row:auto}header.site nav.main.open{display:flex}header.site .menu-btn{display:block}}
+
+.mstl{position:relative;max-width:760px;margin:10px auto 0;padding-left:8px}
+.mstl:before{content:"";position:absolute;left:84px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(192,138,74,.15))}
+.ms{display:flex;gap:34px;align-items:flex-start;padding:14px 0}
+.ms b{flex:0 0 62px;font-family:"Noto Serif TC",serif;font-size:24px;color:var(--gold);text-align:right;position:relative}
+.ms b:after{content:"";position:absolute;right:-23px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #f7f0e4}
+.ms h4{margin:2px 0 4px;font-size:17px;letter-spacing:.06em}.ms p{margin:0;color:var(--muted);font-size:14px}
+.msnote{text-align:center;margin-top:24px}
+
+.chat-fab{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));right:16px}
+.chat-fab,.chat-fab *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chat-fab.dragging{transition:none!important;will-change:left,top}
 </style>
 </head>
 <body>
@@ -968,7 +980,7 @@ nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
     <a href="javascript:void 0" class="nav-rp" onclick="openReport()">回報問題</a>
   </nav>
   <div class="hdr-r"><button class="hdr-rp" onclick="openReport()" title="回報問題">⚑ 回報問題</button><button class="snd" id="snd" onclick="toggleMusic()" aria-label="靜音／取消靜音" title="背景音樂"><svg class="s-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="s-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
-  <button class="menu-btn" aria-label="選單" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  <button class="menu-btn" aria-label="選單" onclick="event.stopPropagation();document.getElementById('nav').classList.toggle('open')">☰</button>
 </div></header>
 
 <main id="app"></main>
@@ -982,7 +994,7 @@ nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
     </div>
     <div><h5>分店據點</h5><ul id="fB"></ul></div>
     <div><h5>營業項目</h5><ul id="fS"></ul></div>
-    <div><h5>關於星展</h5><ul><li><a href="#/about">集團介紹</a></li><li><a href="#/story">品牌故事</a></li><li><a href="#/knowledge">財務知識</a></li><li><a href="#/faq">常見問題</a></li><li><a href="#/franchise">加盟合作</a></li></ul></div>
+    <div><h5>關於星展</h5><ul><li><a href="#/about">集團介紹</a></li><li><a href="#/story">品牌故事</a></li><li><a href="#/knowledge">財務知識</a></li><li><a href="#/faq">常見問題</a></li></ul></div>
   </div>
   <div class="disc">
     各分店均依《當舖業法》合法立案營業，許可字號詳見各分店頁 <span class="ph">字號待提供</span>。<br>
@@ -1142,6 +1154,8 @@ function quickEst(b){return `<div class="qe rv"><div class="qe-h"><h3>說說你�
     <p class="qe-pv">資料只用來聯絡你，全程保密，不會轉給第三方。${ph('正式版串接 LINE Login：綁定後取得客戶的 LINE 身分，客服可透過官方帳號回訪')}</p>
   </div></div>`}
 
+document.addEventListener('click',e=>{const n=document.getElementById('nav');if(n&&n.classList.contains('open')&&!e.target.closest('#nav,.menu-btn'))n.classList.remove('open')},true);
+document.addEventListener('touchstart',e=>{const n=document.getElementById('nav');if(n&&n.classList.contains('open')&&!e.target.closest('#nav,.menu-btn'))n.classList.remove('open')},{passive:true});
 let rpFrom='';
 function openReport(from){rpFrom=from||'選單';const ua=navigator.userAgent;const dev=/iPad|Macintosh.*Mobile|Macintosh/.test(ua)&&'ontouchend' in document?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'電腦';
   const pg=document.title.replace('（示意稿）','');$('#rpAuto').textContent=`會一起附上：目前頁面「${pg}」・裝置 ${dev}・螢幕 ${innerWidth}×${innerHeight}`;
@@ -1240,11 +1254,14 @@ function initFab(){const f=$('#chatFab');if(!f)return;let sx,sy,ox,oy,moved=fals
     const d={l:r.left,r:W-r.right,t:r.top,b:H-r.bottom};const k=Object.keys(d).reduce((a,c)=>d[c]<d[a]?c:a);
     let x=Math.min(Math.max(r.left,m),W-r.width-m),y=Math.min(Math.max(r.top,m+70),H-r.height-bot);
     if(k==='l')x=m;if(k==='r')x=W-r.width-m;if(k==='t')y=m+70;if(k==='b')y=H-r.height-bot;
-    f.classList.add('snap');place(x,y);setTimeout(()=>f.classList.remove('snap'),420);localStorage.setItem('xzFab',JSON.stringify([x/W,y/H]))};
-  try{const p=JSON.parse(localStorage.getItem('xzFab'));if(p)place(p[0]*innerWidth,p[1]*innerHeight)}catch(e){}
-  f.addEventListener('pointerdown',e=>{drag=true;moved=false;const r=f.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;f.setPointerCapture(e.pointerId)});
-  f.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){f.classList.add('dragging');place(ox+dx,oy+dy)}});
-  f.addEventListener('pointerup',()=>{drag=false;f.classList.remove('dragging');if(moved)snap();else openChat()});
+    f.classList.add('snap');place(x,y);setTimeout(()=>f.classList.remove('snap'),420);localStorage.setItem('xzFab2',JSON.stringify([x/W,y/H]))};
+  try{const p=JSON.parse(localStorage.getItem('xzFab2'));if(p)place(p[0]*innerWidth,p[1]*innerHeight)}catch(e){}
+  f.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;moved=false;const r=f.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;f.setPointerCapture(e.pointerId)});
+  let pend=null,rq=0;const flush=()=>{rq=0;if(pend){place(pend[0],pend[1]);pend=null}};
+  f.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)>4){moved=true;f.classList.add('dragging')}if(moved){pend=[ox+dx,oy+dy];if(!rq)rq=requestAnimationFrame(flush)}});
+  ['touchstart','touchmove'].forEach(ev=>f.addEventListener(ev,e=>{e.preventDefault()},{passive:false}));
+  f.addEventListener('pointercancel',()=>{drag=false;f.classList.remove('dragging');if(moved)snap()});
+  f.addEventListener('pointerup',()=>{if(!drag)return;drag=false;f.classList.remove('dragging');if(rq){cancelAnimationFrame(rq);flush()}if(moved)snap();else openChat()});
   f.onclick=null;addEventListener('resize',snap)}
 addEventListener('load',()=>setTimeout(initFab,50));
 
@@ -1407,20 +1424,20 @@ home(){
 about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展典當機構',s:'一個品牌、五大據點、同一套服務標準。',crumb:'關於星展'})}
   <section><div class="wrap split">
     <div>${sh('Who We Are','不只是當舖，<br>是你的財務夥伴')}
-      <p class="rv">星展典當機構由蘆洲、台中直營店與桃園、苗栗加盟店組成，彰化直營店即將開幕。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、房地融資、企業週轉、債務整合與精品典當等服務。</p>
+      <p class="rv">星展典當機構目前在蘆洲、台中、桃園、苗栗、彰化設有五間門市。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、房地融資、企業週轉、債務整合與精品典當等服務。</p>
       <p class="rv">${ph('集團成立年份、經營理念、團隊規模等資料待提供')}</p></div>
     <div class="collage rv"><div class="a"><img src="img/p08.jpg" alt=""></div><div class="b"><img src="img/cta.jpg" alt=""></div></div>
   </div></section>
-  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','', '')}<p class="rv">${ph('各分店開幕年份時間軸')}</p></div></section>${cta()}`},
+  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','', '')}<div class="mstl"><div class="ms rv"><b>1972</b><div><h4>彰化門市</h4><p>彰化市中正路二段，原登記名稱「星辰當舖」</p></div></div><div class="ms rv"><b>1980</b><div><h4>蘆洲門市</h4><p>新北市蘆洲區中山一路</p></div></div><div class="ms rv"><b>1994</b><div><h4>苗栗門市</h4><p>苗栗市國華路，8 月設立</p></div></div><div class="ms rv"><b>1994</b><div><h4>台中門市</h4><p>台中市南屯區五權西路，8 月設立</p></div></div><div class="ms rv"><b>2007</b><div><h4>桃園門市</h4><p>桃園市八德區介壽路</p></div></div><div class="ms rv"><b>2026</b><div><h4>品牌官網整合</h4><p>五間門市整合為「星展典當機構」，統一服務標準</p></div></div></div><p class="msnote">${ph('年份依經濟部商業登記「核准設立日期」，部分門市可能為接手經營，請業主確認後再定稿')}</p></div></section>${cta()}`},
 
-services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'六大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section><div class="wrap">${sCards()}</div></section><section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
+services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'六大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
 
 service(slug){const s=sv(slug); if(!s) return nf();
   return `${pHero({img:'img/p08.jpg',en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
   <section><div class="wrap two">
     <div>${sh('Overview','服務說明')}<p class="rv">${ph('適合對象、常見情境、可借額度說明（整合各舊站服務頁文案）')}</p>
       <h3 class="serif rv" style="margin-top:40px">應備文件</h3><p class="rv">${ph('文件清單')}</p></div>
-    <div>${sh('Branches','各地分店皆可辦理')}<div class="blist" style="border-color:var(--line)">${BRANCHES.map(b=>`<a class="bitem rv" style="border-color:var(--line)" href="#/locations/${b.slug}"><div class="thumb">${b.hero?`<img src="${b.hero}" alt="">`:''}</div><div><h4>${b.short}${s.name}</h4><p style="color:var(--muted)">${b.name}</p></div><span class="t">${b.type}</span></a>`).join('')}</div></div>
+    <div>${sh('Branches','各地分店皆可辦理')}<div class="blist" style="border-color:var(--line)">${BRANCHES.map(b=>`<a class="bitem rv" style="border-color:var(--line)" href="#/locations/${b.slug}"><div class="thumb">${b.hero?`<img src="${b.hero}" alt="">`:''}</div><div><h4>${b.short}${s.name}</h4><p style="color:var(--muted)">${b.name}</p></div></a>`).join('')}</div></div>
   </div></section>
   <section class="paper"><div class="wrap">${sh('Process','辦理流程','','center')}${procHTML()}</div></section>${cta()}`},
 
@@ -1436,7 +1453,7 @@ branch(slug){const b=br(slug); if(!b) return nf();
   return `
   <section class="btop"><div class="wrap">
     <div class="crumbs"><a href="#/">首頁</a> ／ <a href="#/locations">分店據點</a> ／ ${b.name}</div>
-    <div class="bhead rv"><span class="tag">${b.type}門市</span><h1>${b.name}</h1><p class="slogan">${b.areas[0]}的資金難題，找${b.name}</p></div>
+    <div class="bhead rv"><span class="tag">星展門市</span><h1>${b.name}</h1><p class="slogan">${b.areas[0]}的資金難題，找${b.name}</p></div>
     <div class="gal rv">${gal}</div>
     <p class="galnote">照片取自 ${b.name} Google 商家檔案，點擊可放大。</p>
   </div></section>
@@ -1601,13 +1618,13 @@ proposal(){return `${pHero({img:null,en:'Website & Marketing Plan',t:'網站規�
    <div><div class="lv">廣告投放</div><h4>算得出「每一件成交花多少錢」</h4><p>Google 與 Meta 廣告導到對應分店頁；分店回填成交結果後，回傳給廣告平台學習「會成交的客人」，讓預算花在真正有效的地方。</p></div>
    <div><div class="lv">LINE 名單</div><h4>每一位來問的人都不會斷線</h4><p>客人用 LINE 一鍵留下聯絡方式，或填稱呼與手機；聊到一半離開，系統自動建立回訪任務，由最近的分店專員接手。</p></div>
    <div><div class="lv">短影音與社群</div><h4>影片帶來的人，有地方安心了解</h4><p>兩個短影音頻道與 Threads、粉專的流量導進網站，故事與顧問群延續影片人設的溫度，再轉成諮詢與到店。</p></div>
-   <div><div class="lv">營運後台</div><h4>一個後台看懂所有數據</h4><p>名單管理、文章發佈、分店資訊、評論、Google／Meta 廣告與 LINE 數據集中在同一個儀表板，直營看全部、加盟店只看自己的。</p></div>
+   <div><div class="lv">營運後台</div><h4>一個後台看懂所有數據</h4><p>名單管理、文章發佈、分店資訊、評論、Google／Meta 廣告與 LINE 數據集中在同一個儀表板，總部看全部、各分店只看自己的。</p></div>
    <div><div class="lv">AI 輔助</div><h4>AI 起稿，人做決定</h4><p>AI 協助撰寫文章、回覆、廣告文案與素材變體，並每週提出預算與關鍵字建議；所有發佈與調整都由人員確認後才執行，金融用語一律人工把關。</p></div>
   </div></div>
 
   <div class="sec"><div class="num">06 ・ 營運後台</div><h3>在後台，可以看到和做到什麼</h3><p class="lead">所有管道的數據與日常操作集中在同一個後台。客人從哪裡來、看了什麼、有沒有留資、最後有沒有成交，一條線看到底。</p>
   <div class="bkflow"><span>Google 搜尋・地圖</span><span>AI 搜尋</span><span>關鍵字廣告</span><span>FB・IG</span><span>LINE・短影音</span><b>→</b><span class="hl">星展官網</span><b>→</b><span class="hl">留資・客服對話</span><b>→</b><span class="hl">到店・成交</span></div>
-  <div class="pcap bk"><div><div class="lv">流量與爬蟲</div><h4>每一位客人從哪裡來</h4><p>Google 搜尋、Google 地圖、廣告、FB、IG、LINE、短影音、AI 搜尋各帶來多少人，看了哪些頁、在哪一步離開、最後有沒有留資。也能看到 Google、ChatGPT、Claude、Perplexity 等搜尋與 AI 爬蟲多久來讀一次網站、讀了哪些頁。</p><div class="bksrc"><span>資料來源：UTM＋GA4＋主機紀錄</span><em>少數來自 LINE 內建瀏覽器或 iPhone 隱私設定的來源會無法判斷</em></div></div><div><div class="lv">SEO</div><h4>關鍵字排名與搜尋成效</h4><p>每個關鍵字的排名、曝光、點擊率，依分店頁、服務頁、文章分開看；排名掉了自動提醒，並列出值得補強的文章。</p><div class="bksrc"><span>資料來源：Google Search Console</span><em>Google 官方數據</em></div></div><div><div class="lv">GEO・AI 搜尋</div><h4>AI 有沒有推薦星展</h4><p>從 ChatGPT、Gemini、Perplexity、Google AI 摘要點進網站的人數；每月固定用一批問題測試各家 AI 是否提到星展、提到哪一間分店，記錄變化趨勢。</p><div class="bksrc"><span>資料來源：GA4＋每月抽查</span><em>「被推薦率」為抽查估算，AI 平台沒有官方數據</em></div></div><div><div class="lv">Google 商家</div><h4>五間分店的地圖表現</h4><p>各分店在 Google 地圖的曝光、來電、導航、網站點擊、客人搜尋用字；新評論即時通知，AI 擬好回覆，專員確認後送出。</p><div class="bksrc"><span>資料來源：Google 商家檔案 API</span><em>地圖「第幾名」需另串排名追蹤工具</em></div></div><div><div class="lv">關鍵字廣告</div><h4>每一分廣告費帶來什麼</h4><p>Google 與 Meta 廣告的花費、點擊、留資、到店、成交，算出每筆名單成本與每件成交成本，並依分店、關鍵字、素材比較。</p><div class="bksrc"><span>資料來源：Google Ads API＋Meta 廣告</span><em>成交資料需分店在後台回填</em></div></div><div><div class="lv">FB 粉專・IG</div><h4>社群經營成效</h4><p>貼文觸及、互動、追蹤人數變化、導到網站的流量與留資數；可以排程發文，留言與私訊集中回覆。</p><div class="bksrc"><span>資料來源：Meta 官方 API</span><em>需為商業帳號；部分數據約延遲一天</em></div></div><div><div class="lv">AI 客服・LINE CRM</div><h4>每位客人一份完整紀錄</h4><p>網站 24 小時客服與五間分店 LINE 官方帳號的對話集中在同一個收件匣；自動建立名單、分派分店、提醒回訪，從新進到成交全程追蹤。正式導入時，會把星展各項服務、利率與費用、辦理流程、所需證件、各店資訊與常見問答整理成專屬知識庫，讓 AI 客服回答得像資深專員一樣準確，答不了的立即轉真人。</p><div class="bksrc"><span>資料來源：LINE Messaging API</span><em>各店 LINE 需開啟 Messaging API</em></div></div><div><div class="lv">SEO 文章</div><h4>直接在後台寫文章、上架</h4><p>AI 先起稿，人員修改後排程發佈；發佈前自動檢查標題、描述、內部連結與結構化資料，發佈後自動通知 Google。</p><div class="bksrc"><span>資料來源：網站內容管理系統</span><em>金融相關用語一律人工確認</em></div></div><div><div class="lv">流當品</div><h4>流當品上下架</h4><p>上傳照片、填寫品名、成色、價格與所在分店，一鍵上架到首頁與分店頁；售出後改狀態即下架。</p><div class="bksrc"><span>資料來源：網站內容管理系統</span></div></div><div><div class="lv">總覽儀表板</div><h4>一張圖看懂整體成效</h4><p>以上所有數據每天自動彙整，依分店、管道、期間切換；每週由 AI 整理重點與建議，例如哪個關鍵字該加預算、哪篇文章該更新。</p><div class="bksrc"><span>資料來源：以上所有來源</span><em>直營看全部，加盟店只看自己的</em></div></div></div>
+  <div class="pcap bk"><div><div class="lv">流量與爬蟲</div><h4>每一位客人從哪裡來</h4><p>Google 搜尋、Google 地圖、廣告、FB、IG、LINE、短影音、AI 搜尋各帶來多少人，看了哪些頁、在哪一步離開、最後有沒有留資。也能看到 Google、ChatGPT、Claude、Perplexity 等搜尋與 AI 爬蟲多久來讀一次網站、讀了哪些頁。</p><div class="bksrc"><span>資料來源：UTM＋GA4＋主機紀錄</span><em>少數來自 LINE 內建瀏覽器或 iPhone 隱私設定的來源會無法判斷</em></div></div><div><div class="lv">SEO</div><h4>關鍵字排名與搜尋成效</h4><p>每個關鍵字的排名、曝光、點擊率，依分店頁、服務頁、文章分開看；排名掉了自動提醒，並列出值得補強的文章。</p><div class="bksrc"><span>資料來源：Google Search Console</span><em>Google 官方數據</em></div></div><div><div class="lv">GEO・AI 搜尋</div><h4>AI 有沒有推薦星展</h4><p>從 ChatGPT、Gemini、Perplexity、Google AI 摘要點進網站的人數；每月固定用一批問題測試各家 AI 是否提到星展、提到哪一間分店，記錄變化趨勢。</p><div class="bksrc"><span>資料來源：GA4＋每月抽查</span><em>「被推薦率」為抽查估算，AI 平台沒有官方數據</em></div></div><div><div class="lv">Google 商家</div><h4>五間分店的地圖表現</h4><p>各分店在 Google 地圖的曝光、來電、導航、網站點擊、客人搜尋用字；新評論即時通知，AI 擬好回覆，專員確認後送出。</p><div class="bksrc"><span>資料來源：Google 商家檔案 API</span><em>地圖「第幾名」需另串排名追蹤工具</em></div></div><div><div class="lv">關鍵字廣告</div><h4>每一分廣告費帶來什麼</h4><p>Google 與 Meta 廣告的花費、點擊、留資、到店、成交，算出每筆名單成本與每件成交成本，並依分店、關鍵字、素材比較。</p><div class="bksrc"><span>資料來源：Google Ads API＋Meta 廣告</span><em>成交資料需分店在後台回填</em></div></div><div><div class="lv">FB 粉專・IG</div><h4>社群經營成效</h4><p>貼文觸及、互動、追蹤人數變化、導到網站的流量與留資數；可以排程發文，留言與私訊集中回覆。</p><div class="bksrc"><span>資料來源：Meta 官方 API</span><em>需為商業帳號；部分數據約延遲一天</em></div></div><div><div class="lv">AI 客服・LINE CRM</div><h4>每位客人一份完整紀錄</h4><p>網站 24 小時客服與五間分店 LINE 官方帳號的對話集中在同一個收件匣；自動建立名單、分派分店、提醒回訪，從新進到成交全程追蹤。正式導入時，會把星展各項服務、利率與費用、辦理流程、所需證件、各店資訊與常見問答整理成專屬知識庫，讓 AI 客服回答得像資深專員一樣準確，答不了的立即轉真人。</p><div class="bksrc"><span>資料來源：LINE Messaging API</span><em>各店 LINE 需開啟 Messaging API</em></div></div><div><div class="lv">SEO 文章</div><h4>直接在後台寫文章、上架</h4><p>AI 先起稿，人員修改後排程發佈；發佈前自動檢查標題、描述、內部連結與結構化資料，發佈後自動通知 Google。</p><div class="bksrc"><span>資料來源：網站內容管理系統</span><em>金融相關用語一律人工確認</em></div></div><div><div class="lv">流當品</div><h4>流當品上下架</h4><p>上傳照片、填寫品名、成色、價格與所在分店，一鍵上架到首頁與分店頁；售出後改狀態即下架。</p><div class="bksrc"><span>資料來源：網站內容管理系統</span></div></div><div><div class="lv">總覽儀表板</div><h4>一張圖看懂整體成效</h4><p>以上所有數據每天自動彙整，依分店、管道、期間切換；每週由 AI 整理重點與建議，例如哪個關鍵字該加預算、哪篇文章該更新。</p><div class="bksrc"><span>資料來源：以上所有來源</span><em>總部看全部，各分店只看自己的</em></div></div></div>
   <h3 style="margin-top:48px;font-size:22px">其他建議加入的管理功能</h3><p class="lead">以下功能可依需要分階段加入，讓行銷與門市管理更省力。</p>
   <div class="bkx"><div><h4>名單評分</h4><p>依需求金額、物件類型、所在地區、互動深度自動評分，專員先回訪最有機會成交的客人。</p></div><div><h4>分店績效比較</h4><p>五間分店的名單數、回訪速度、到店率、成交率、評論數並排比較，每月自動排名。</p></div><div><h4>續當・到期提醒</h4><p>典當到期前自動用 LINE 或簡訊提醒客人續當或贖回，減少流當、提高回頭率。</p></div><div><h4>來電追蹤</h4><p>每間分店、每個廣告使用不同追蹤號碼，看得出電話是從哪個管道打來的。</p></div><div><h4>評論邀請</h4><p>成交後自動傳送評論邀請連結，持續累積 Google 好評，提升地圖排名。</p></div><div><h4>異常警示</h4><p>流量突然下滑、廣告花費暴增、關鍵字掉出首頁、出現負評時，立刻通知負責人。</p></div><div><h4>自動報表</h4><p>每週、每月自動產出成效報表寄給老闆與各店店長，不用再手動整理。</p></div><div><h4>內容行事曆</h4><p>文章、社群貼文、短影音、商家貼文排在同一個行事曆，誰負責、何時發一目了然。</p></div><div><h4>A/B 測試</h4><p>同一頁面兩種標題或按鈕輪流顯示，用數據決定哪個版本留資率較高。</p></div><div><h4>再行銷名單</h4><p>看過網站但沒留資的人，自動整理成 Google 與 Meta 再行銷受眾，用較低成本再次觸及。</p></div><div><h4>競爭對手觀察</h4><p>追蹤同區域其他當舖的關鍵字排名、評論數與廣告動態，調整策略。</p></div><div><h4>個資與權限稽核</h4><p>誰在何時看過、匯出過哪些客人資料都有紀錄，符合個資法要求。</p></div></div></div>
 
@@ -1629,7 +1646,7 @@ proposal(){return `${pHero({img:null,en:'Website & Marketing Plan',t:'網站規�
    <li>門市與顧問的實拍照片及肖像使用同意</li>
    <li>新版 Logo、品牌故事與創辦人資料確認</li>
    <li>各項服務可公開的利率與費用說明</li>
-   <li>加盟店名單歸屬與資料共享的約定</li>
+   <li>各分店名單歸屬與資料共享的約定</li>
    <li>每店一位回填名單結果的窗口</li>
   </ul>
   <a class="back" href="#/">← 回到網站首頁</a></div>
