@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>星展典當機構｜示意稿 v9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1a2b; --ink-2:#14304d; --gold:#b8913a; --gold-l:#d9bd7a; --paper:#f6f3ec;
+  --text:#1b2330; --muted:#6a7380; --line:#e6e0d3; --white:#fff;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--text);background:var(--white);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.serif{font-family:"Noto Serif TC",serif}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase}
+
+/* mock bar */
+.mock-bar{background:#111;color:#e9d9a8;font-size:12.5px;padding:7px 0;position:relative;z-index:80}
+.mock-bar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mock-bar label{cursor:pointer;display:flex;gap:6px;align-items:center}
+.mock-bar a{text-decoration:underline}
+.ph{background:#fff6dc;border:1px dashed #e0b84a;color:#7a5a00;border-radius:4px;padding:0 6px;font-size:.82em;white-space:nowrap;font-family:"Noto Sans TC",sans-serif;letter-spacing:0}
+body.hide-ph .ph{display:none}
+body.hide-ph .ph-inline{background:none;border:0;color:inherit;padding:0}
+
+/* header */
+header.site{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:42px;height:42px;border:1.5px solid currentColor;display:grid;place-items:center;transform:rotate(45deg);transition:.4s}
+.brand-mark span{transform:rotate(-45deg);font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;color:var(--gold)}
+.brand-txt b{display:block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;letter-spacing:.18em;line-height:1.2}
+.brand-txt small{display:block;font-size:10px;letter-spacing:.32em;opacity:.75}
+nav.main{display:flex;gap:34px;font-size:15px;letter-spacing:.08em}
+nav.main a{position:relative;padding:6px 0}
+nav.main a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.35s var(--ease)}
+nav.main a:hover:after,nav.main a.on:after{width:100%}
+.hdr-cta{border:1px solid currentColor;padding:9px 20px;font-size:14px;letter-spacing:.1em;transition:.3s}
+.hdr-cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.menu-btn{display:none;background:none;border:0;color:inherit;font-size:26px;cursor:pointer}
+@media(max-width:980px){nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);flex-direction:column;padding:16px 28px 24px;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.1)}nav.main.open{display:flex}.menu-btn{display:block}.hdr-cta{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;font-size:15px;letter-spacing:.12em;border:1px solid transparent;cursor:pointer;transition:.35s var(--ease);font-family:inherit;background:none}
+.btn .arr{transition:.35s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a37f2f}
+.btn-line-w{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-line-w:hover{background:#fff;color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-green{background:#06c755;color:#fff}
+
+/* hero */
+.hero{position:relative;height:calc(100vh - 110px);min-height:600px;max-height:860px;overflow:hidden;color:#fff;background:var(--ink)}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .slide.on img{transform:scale(1)}
+.hero:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,18,31,.88) 0%,rgba(8,18,31,.55) 55%,rgba(8,18,31,.25) 100%)}
+.hero .inner{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding-bottom:90px}.hero .cap{position:absolute;inset:0;z-index:3;opacity:0;visibility:hidden;transition:opacity .8s}.hero .cap.on{opacity:1;visibility:visible}.hero .cap.on h1 .ln span{animation:rise 1.2s var(--ease) forwards}.hero .cap.on p.lead{animation:fade 1.2s .6s forwards}.hero .cap.on .ctas{animation:fade 1.2s .85s forwards}.hero .cap h1 .ln span{animation:none}.hero .cap p.lead,.hero .cap .ctas{animation:none}.harr{position:absolute;z-index:4;top:45%;width:52px;height:52px;border:1px solid rgba(255,255,255,.5);color:#fff;display:grid;place-items:center;cursor:pointer;background:rgba(0,0,0,.15);font-size:20px;transition:.3s}.harr:hover{background:var(--gold);border-color:var(--gold)}.harr.l{left:24px}.harr.r{right:24px}
+.hero .kicker{display:flex;align-items:center;gap:16px;color:var(--gold-l);font-size:14px}
+.hero .kicker:before{content:"";width:0;height:1px;background:var(--gold-l);animation:line 1.2s .3s var(--ease) forwards}
+@keyframes line{to{width:60px}}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,6.4vw,92px);line-height:1.18;margin:22px 0 26px;letter-spacing:.06em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(110%);animation:rise 1.2s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.18s}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+@keyframes rise{to{transform:none}}
+.hero p.lead{max-width:560px;font-size:18px;opacity:0;animation:fade 1.2s .7s forwards;font-weight:300}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:fade 1.2s 1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .dots{position:absolute;z-index:3;right:28px;bottom:120px;display:flex;flex-direction:column;gap:10px}
+.hero .dots i{width:2px;height:26px;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s}
+.hero .dots i.on{background:var(--gold-l);height:46px}
+.scroll-cue{position:absolute;z-index:3;left:50%;bottom:110px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;opacity:.7;text-align:center}
+.scroll-cue:after{content:"";display:block;width:1px;height:46px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.stats{position:absolute;z-index:4;left:0;right:0;bottom:0;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.14)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:22px 0;border-left:1px solid rgba(255,255,255,.14);padding-left:28px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:600;color:var(--gold-l);line-height:1}
+.stat b small{font-size:18px;margin-left:4px}
+.stat span{display:block;font-size:13px;letter-spacing:.12em;opacity:.8;margin-top:6px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat{padding:14px 0 14px 18px}.stat:nth-child(3){border-left:0;padding-left:0}.stat b{font-size:32px}.hero .dots,.scroll-cue{display:none}.hero{min-height:760px}}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--gold-l);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.2em}
+.marquee .track{display:inline-block;animation:mq 40s linear infinite}
+.marquee .track span{margin:0 34px}
+.marquee .track span:before{content:"◆";font-size:9px;margin-right:34px;vertical-align:middle;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:130px 0}
+section.paper{background:var(--paper)}
+section.dark{background:var(--ink);color:#fff}
+.sh{margin-bottom:64px}
+.sh .en{color:var(--gold);font-size:15px;display:flex;align-items:center;gap:14px}
+.sh .en:before{content:"";width:40px;height:1px;background:var(--gold)}
+.sh h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.35;margin:14px 0 14px;letter-spacing:.06em}
+.sh p{color:var(--muted);max-width:620px;margin:0;font-size:17px}
+section.dark .sh p{color:#a9b6c6}
+.sh.center{text-align:center}.sh.center .en{justify-content:center}.sh.center p{margin:0 auto}
+.sh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span{transform:none}.hero p.lead,.hero .ctas{opacity:1}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{position:relative;padding:48px 40px 44px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;transition:.5s var(--ease);background:#fff}
+.svc:before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:.6s var(--ease);z-index:0}
+.svc>*{position:relative;z-index:1}
+.svc:hover:before{transform:none}
+.svc:hover{color:#fff}
+.svc .no{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--gold);letter-spacing:.2em}
+.svc h3{font-family:"Noto Serif TC",serif;font-size:26px;margin:18px 0 12px;letter-spacing:.08em}
+.svc p{color:var(--muted);margin:0 0 26px;font-size:15px;transition:.5s}
+.svc:hover p{color:#b8c4d2}
+.svc .go{font-size:13px;letter-spacing:.2em;display:inline-flex;gap:10px;align-items:center}
+.svc .go:after{content:"";width:28px;height:1px;background:var(--gold);transition:.4s var(--ease)}
+.svc:hover .go:after{width:56px}
+.svc .ico{position:absolute;right:32px;top:40px;width:54px;height:54px;opacity:.9}
+@media(max-width:960px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svc-grid{grid-template-columns:1fr}.svc{padding:36px 28px}}
+
+/* about split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:center}
+.collage{position:relative;height:600px}
+.collage .a,.collage .b{position:absolute;overflow:hidden}
+.collage .a{left:0;top:0;width:78%;height:78%}
+.collage .b{right:0;bottom:0;width:52%;height:46%;border:10px solid #fff;box-shadow:0 30px 60px rgba(12,26,43,.18)}
+.collage img{width:100%;height:100%;object-fit:cover;transition:1.2s var(--ease)}
+.collage div:hover img{transform:scale(1.05)}
+.collage .tag{position:absolute;left:-18px;bottom:60px;background:var(--gold);color:#fff;padding:22px 26px;font-family:"Noto Serif TC",serif;z-index:2}
+.collage .tag b{display:block;font-size:34px;font-family:"Cormorant Garamond",serif;line-height:1}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;margin-top:38px}
+.pillars div{border-top:1px solid var(--line);padding-top:18px}
+.pillars h4{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:19px;letter-spacing:.06em}
+.pillars p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:960px){.split{grid-template-columns:1fr;gap:60px}.collage{height:440px}}
+
+/* map section */
+.map-sec{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.twmap{position:relative;max-width:560px;margin:0 auto;width:100%}
+.twmap svg{width:100%;height:auto;overflow:visible}
+.twmap .county{fill:#1a3553;stroke:#0c1a2b;stroke-width:1;transition:fill .4s}
+.twmap .county.has{fill:#2b5078;cursor:pointer}
+.twmap .county.has:hover,.twmap .county.hl{fill:var(--gold)}
+.twmap .county.other:hover{fill:#21416a}
+.flag{cursor:pointer}
+.flag .pole{stroke:#fff;stroke-width:2.2}
+.flag .cloth{fill:var(--gold);transform-origin:0 0;animation:wave 2.4s ease-in-out infinite}
+.flag .base{fill:#fff}
+.flag .pulse{fill:none;stroke:var(--gold-l);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.flag .drop{transform:translateY(-60px);opacity:0}
+.twmap.in .flag .drop{animation:drop .9s var(--ease) forwards}
+.flag:hover .cloth{fill:#fff}
+.flag text{font-size:15px;fill:#fff;font-weight:700;letter-spacing:.08em;paint-order:stroke;stroke:#0c1a2b;stroke-width:4px}
+.flag text.sub{font-size:11px;font-weight:400;fill:var(--gold-l)}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg) scaleX(.92)}}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.4);opacity:0}}
+@keyframes drop{to{transform:none;opacity:1}}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);padding:14px 18px;min-width:220px;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:.25s;z-index:5}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:"Noto Serif TC",serif;font-size:18px;display:block}
+.tip span{font-size:13px;color:var(--muted)}
+.blist{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.bitem{display:grid;grid-template-columns:88px 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);transition:.4s var(--ease)}
+.bitem:hover{padding-left:12px;background:linear-gradient(90deg,rgba(184,145,58,.12),transparent)}
+.bitem .thumb{width:88px;height:64px;overflow:hidden;background:#1a3553}
+.bitem .thumb img{width:100%;height:100%;object-fit:cover}
+.bitem h4{margin:0;font-family:"Noto Serif TC",serif;font-size:20px;letter-spacing:.08em}
+.bitem p{margin:2px 0 0;font-size:13.5px;color:#a9b6c6}
+.bitem .t{font-size:12px;letter-spacing:.12em;padding:4px 10px;border:1px solid var(--gold);color:var(--gold-l);white-space:nowrap}
+.bitem .t.soon{border-color:#e46c6c;color:#f29a9a}
+@media(max-width:960px){.map-sec{grid-template-columns:1fr}}
+
+/* story */
+.story{position:relative;min-height:640px;display:grid;grid-template-columns:1fr 1fr}
+.story .img{background:linear-gradient(135deg,#d8cfbe,#eee7d9);display:grid;place-items:center;color:#7d6c49;text-align:center;padding:30px}
+.story .txt{padding:110px 80px;background:var(--paper);display:flex;flex-direction:column;justify-content:center}
+.story blockquote{font-family:"Noto Serif TC",serif;font-size:28px;line-height:1.75;margin:0 0 28px;font-weight:500;letter-spacing:.04em}
+.story blockquote:before{content:"“";display:block;font-family:"Cormorant Garamond",serif;font-size:90px;line-height:.6;color:var(--gold)}
+@media(max-width:960px){.story{grid-template-columns:1fr}.story .img{min-height:360px}.story .txt{padding:70px 28px}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.proc:before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;background:var(--line)}
+.ps{padding-right:30px;position:relative}
+.ps .n{width:68px;height:68px;border-radius:50%;background:#fff;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold);position:relative;transition:.4s}
+.ps:hover .n{background:var(--gold);color:#fff}
+.ps h4{font-family:"Noto Serif TC",serif;font-size:21px;margin:26px 0 8px;letter-spacing:.06em}
+.ps p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:860px){.proc{grid-template-columns:1fr 1fr;gap:40px}.proc:before{display:none}}
+
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.art{display:block;border-top:2px solid var(--ink);padding-top:22px;transition:.4s}
+.art .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.art .meta b{color:var(--gold);font-weight:500}
+.art h3{font-family:"Noto Serif TC",serif;font-size:20px;line-height:1.6;margin:14px 0 14px;letter-spacing:.03em;transition:.3s}
+.art:hover h3{color:var(--gold)}
+.art .src{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.arts{grid-template-columns:1fr 1fr}}@media(max-width:600px){.arts{grid-template-columns:1fr}}
+
+/* cta */
+.cta{position:relative;padding:130px 0;color:#fff;text-align:center;overflow:hidden;background:var(--ink)}
+.cta .bg{position:absolute;inset:0;opacity:.28}
+.cta .bg img{width:100%;height:100%;object-fit:cover}
+.cta .wrap{position:relative}
+.cta h2{font-family:"Noto Serif TC",serif;font-size:clamp(30px,4vw,52px);margin:16px 0 18px;letter-spacing:.08em}
+.cta p{opacity:.8;margin:0 0 36px}
+
+/* page hero (inner) */
+.phero{position:relative;height:72vh;min-height:520px;color:#fff;overflow:hidden;background:var(--ink)}
+.phero img.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.phero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,18,31,.9) 0%,rgba(8,18,31,.35) 60%,rgba(8,18,31,.5) 100%)}
+.phero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:70px}
+.phero .crumbs{font-size:13px;opacity:.75;letter-spacing:.1em;margin-bottom:18px}
+.phero .crumbs a:hover{color:var(--gold-l)}
+.phero h1{font-family:"Noto Serif TC",serif;font-size:clamp(38px,5.6vw,78px);margin:0;letter-spacing:.1em;line-height:1.2}
+.phero .sub{font-size:17px;opacity:.85;margin-top:14px;max-width:640px}
+.phero .badge{display:inline-block;font-size:12px;letter-spacing:.2em;border:1px solid var(--gold-l);color:var(--gold-l);padding:4px 12px;margin-bottom:16px;width:max-content}
+.phero.noimg{height:52vh;min-height:420px;background:radial-gradient(900px 400px at 80% 0,#1f4570 0,transparent 60%),var(--ink)}
+
+/* branch info bar */
+.infobar{background:#fff;box-shadow:0 20px 50px rgba(12,26,43,.08);margin-top:-1px;position:relative;z-index:3}
+.infobar .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;align-items:center}
+.infobar .cell{padding:26px 24px;border-right:1px solid var(--line)}
+.infobar .cell:first-child{padding-left:0}
+.infobar .cell small{display:block;font-size:12px;color:var(--gold);letter-spacing:.2em}
+.infobar .cell div{font-size:15.5px;margin-top:4px}
+.infobar .acts{display:flex;gap:10px;padding-left:24px}
+.infobar .acts .btn{padding:13px 20px;font-size:14px}
+@media(max-width:1000px){.infobar .wrap{grid-template-columns:1fr 1fr}.infobar .cell{border-right:0;border-bottom:1px solid var(--line);padding-left:0}.infobar .acts{grid-column:1/-1;padding:18px 0}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:260px;gap:12px}
+.gal .g{overflow:hidden;position:relative;cursor:zoom-in;background:#e9e4d8}
+.gal .g:first-child{grid-row:span 2}
+.gal .g img{width:100%;height:100%;object-fit:cover;transition:1s var(--ease)}
+.gal .g:hover img{transform:scale(1.06)}
+.gal .g figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font-size:13px;letter-spacing:.1em;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.gal .g.empty{display:grid;place-items:center;cursor:default;text-align:center;color:#8a7d5f;font-size:13px}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.gal .g:first-child{grid-column:span 2;grid-row:span 1}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.92);display:none;place-items:center;padding:40px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:88vh;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.kv{margin:0;padding:0;list-style:none}
+.kv li{display:grid;grid-template-columns:110px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.kv li b{color:var(--gold);font-weight:500;letter-spacing:.1em;font-size:14px}
+.mapbox{min-height:440px;background:#e9edf1;position:relative}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.3)}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:50px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);padding:5px 14px;font-size:13.5px;letter-spacing:.06em}
+details.faq{border-bottom:1px solid var(--line);padding:24px 0}
+details.faq summary{cursor:pointer;list-style:none;font-family:"Noto Serif TC",serif;font-size:19px;display:flex;justify-content:space-between;gap:20px;letter-spacing:.04em}
+details.faq summary:after{content:"+";color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:30px;line-height:.8;transition:.3s}
+details.faq[open] summary:after{transform:rotate(45deg)}
+details.faq p{color:var(--muted);margin:14px 0 0}
+.notice{background:#fff8f0;border-left:3px solid #d88a4a;padding:18px 22px;margin-bottom:40px}
+
+/* proposal */
+.prop h3{font-family:"Noto Serif TC",serif;font-size:24px;margin:56px 0 16px;letter-spacing:.05em}
+.prop table{width:100%;border-collapse:collapse;font-size:14.5px}
+.prop th,.prop td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.prop th{color:var(--gold);font-weight:500;letter-spacing:.1em;font-size:13px;border-bottom:1px solid var(--ink)}
+.prop code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--paper);padding:1px 6px}
+.prop pre{background:var(--ink);color:#d9e3ee;padding:22px;overflow:auto;font-size:13px;line-height:1.6}
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sugg div{background:#fff;padding:26px 28px;border-top:2px solid var(--gold)}
+.sugg h4{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:18px}
+.sugg p{margin:0;color:var(--muted);font-size:14.5px}
+.sugg .pri{font-size:11.5px;letter-spacing:.15em;color:var(--gold)}
+@media(max-width:800px){.sugg{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:#08121f;color:#97a4b4;padding:90px 0 40px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;font-family:"Noto Serif TC",serif;font-size:16px;letter-spacing:.12em;margin:0 0 18px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+footer a:hover{color:var(--gold-l)}
+footer .brand{color:#fff;margin-bottom:22px}
+footer .disc{border-top:1px solid rgba(255,255,255,.08);margin-top:60px;padding-top:26px;font-size:12px;line-height:1.9;color:#6f7d8e}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+.fab{position:fixed;right:26px;bottom:26px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+.fab a:hover{transform:translateY(-3px)}
+.fab .l{background:#06c755}.fab .p{background:var(--gold)}
+
+/* v3: World Gym 式版面 */
+.hdr-r{display:flex;align-items:center;gap:14px}
+.hdr-pin{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);transition:.3s}
+.hdr-pin:hover{border-color:var(--gold);color:var(--gold)}
+.hdr-cta.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.hdr-cta.solid:hover{background:#a37f2f}
+.light .twmap .county{fill:#e7e2d6;stroke:#fff;stroke-width:1.2}
+.light .twmap .county.has{fill:#1f3d60}
+.light .twmap .county.other:hover{fill:#dcd5c4}
+.light .flag text{fill:var(--ink);stroke:#fff}
+.light .flag text.sub{fill:var(--gold)}
+.light .flag .pole{stroke:var(--ink)}
+.light .flag .base{fill:var(--ink)}
+.light .flag .pulse{stroke:var(--gold)}
+.light .flag:hover .cloth{fill:var(--ink)}
+.light .blist{border-top-color:var(--line)}
+.light .bitem{border-bottom-color:var(--line)}
+.light .bitem p{color:var(--muted)}
+.light .bitem .t{color:var(--gold)}
+.light .bitem .t.soon{color:#c94a4a;border-color:#c94a4a}
+.find-head{text-align:center;margin-bottom:50px}
+.find-head .big{font-family:"Noto Serif TC",serif;font-size:clamp(28px,3.2vw,42px);font-weight:700;letter-spacing:.06em;margin:10px 0 6px}
+.find-head .big b{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:1.4em;margin:0 6px}
+.dual{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.why div{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}
+.why b{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);line-height:1;display:block;margin-bottom:12px}
+.why h4{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:20px;letter-spacing:.06em}
+.why p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:860px){.why{grid-template-columns:1fr 1fr}}
+.scards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.scard{display:block}
+.scard .im{aspect-ratio:4/3;overflow:hidden;position:relative;background:#e9e4d8}
+.scard .im img{width:100%;height:100%;object-fit:cover;transition:1.1s var(--ease)}
+.scard:hover .im img{transform:scale(1.07)}
+.scard .im:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(8,18,31,.55));opacity:0;transition:.5s}
+.scard:hover .im:after{opacity:1}
+.scard .lb2{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 0}
+.scard h3{margin:0;font-family:"Noto Serif TC",serif;font-size:21px;letter-spacing:.08em}
+.scard .lb2 span{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.scard p{margin:6px 2px 0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.scards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.scards{grid-template-columns:1fr}}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tm .im{aspect-ratio:3/4;background:linear-gradient(160deg,#ddd5c4,#efe9dd);display:grid;place-items:center;text-align:center;padding:14px}
+.tm h4{margin:16px 0 2px;font-family:"Noto Serif TC",serif;font-size:19px}
+.tm p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:860px){.team{grid-template-columns:1fr 1fr}}
+.linesec{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.linesec ul{padding:0;margin:26px 0 30px;list-style:none;display:grid;gap:12px}
+.linesec li{padding-left:28px;position:relative}
+.linesec li:before{content:"";position:absolute;left:0;top:11px;width:14px;height:1px;background:var(--gold)}
+.qr{width:220px;height:220px;margin:0 auto;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.phone-mock{width:280px;height:540px;margin:0 auto;border-radius:36px;background:var(--ink);padding:14px;box-shadow:0 40px 80px rgba(12,26,43,.25)}
+.phone-mock div{width:100%;height:100%;border-radius:26px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+@media(max-width:860px){.linesec{grid-template-columns:1fr}}
+/* 分店頁 World Gym 式 hero */
+.chero{position:relative;min-height:620px;color:#fff;overflow:hidden;background:var(--ink);display:flex;align-items:center}
+.chero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-out forwards}
+.chero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,18,31,.92) 0%,rgba(8,18,31,.7) 45%,rgba(8,18,31,.15) 100%)}
+.chero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:60px}
+.chero .crumbs{font-size:13px;opacity:.75;letter-spacing:.1em;margin-bottom:22px}
+.chero h1{font-family:"Noto Serif TC",serif;font-size:clamp(40px,5.4vw,72px);margin:12px 0 22px;letter-spacing:.1em;line-height:1.15}
+.chero .facts{display:grid;gap:8px;font-size:17px;margin-bottom:20px}
+.chero .facts span{display:flex;gap:14px}
+.chero .facts i{font-style:normal;color:var(--gold-l);font-size:13px;letter-spacing:.2em;width:56px;padding-top:3px}
+.chero .feat{color:var(--gold-l);font-size:15px;letter-spacing:.1em;margin-bottom:28px}
+.chero .rule{width:280px;height:1px;background:rgba(255,255,255,.35);margin:0 0 28px}
+.locinfo h4{font-family:"Noto Serif TC",serif;font-size:18px;margin:0 0 6px;letter-spacing:.06em;color:var(--ink)}
+.locinfo p{margin:0 0 24px;color:var(--muted)}
+
+/* ===== v4 ===== */
+.logo-em{display:block;width:50px;height:50px;overflow:hidden;flex:none}
+.logo-em img{height:50px;width:auto;max-width:none}
+footer .logo-em{background:#fff;border-radius:50%;width:56px;height:56px;padding:3px}
+.hero{height:calc(100vh - 110px);min-height:560px;max-height:820px}
+.svcwrap{position:relative;z-index:5;margin-top:-56px}
+.svcbar{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;box-shadow:0 24px 60px rgba(12,26,43,.12)}
+.svcbar a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 8px 22px;border-right:1px solid var(--line);font-size:15px;letter-spacing:.06em;text-align:center;transition:.35s var(--ease);position:relative}
+.svcbar a:last-child{border-right:0}
+.svcbar a:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--gold);transition:.35s var(--ease)}
+.svcbar a:hover{color:var(--gold)}
+.svcbar a:hover:after{left:0;right:0}
+.svcbar .ico{position:static;width:40px;height:40px}
+@media(max-width:900px){.svcbar{grid-template-columns:repeat(3,1fr)}.svcbar a:nth-child(3){border-right:0}.svcbar a:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.svcbar a{font-size:13px;padding:18px 4px 16px}.svcbar .ico{width:32px;height:32px}.svcwrap{margin-top:-40px}}
+.qe{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;align-items:center;border:1px solid var(--line);padding:44px 48px;background:linear-gradient(120deg,#fff 0,#fbf8f1 100%)}
+.qe h3{font-family:"Noto Serif TC",serif;font-size:28px;margin:8px 0 6px;letter-spacing:.04em}
+.qe p{margin:0;color:var(--muted)}
+.qe-f{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end}
+.qe-f button{white-space:nowrap}
+.qe-f label{display:grid;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.08em}
+.qe-f select{font-family:inherit;font-size:15px;padding:13px 12px;border:1px solid var(--line);background:#fff;color:var(--text)}
+@media(max-width:1000px){.qe{grid-template-columns:1fr;padding:32px 24px;gap:24px}.qe-f{grid-template-columns:1fr 1fr}.qe-f button{grid-column:1/-1;justify-content:center}}
+@media(max-width:520px){.qe-f{grid-template-columns:1fr}.qe h3{font-size:23px}}
+.twmap{max-width:1020px}
+.ldr{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:3 3;opacity:.7;transition:.3s}
+.ldr.on{stroke-width:2;opacity:1;stroke-dasharray:none}
+.pcard{cursor:pointer}
+.pcard .rise{opacity:0;transform:translateY(24px);transition:none}
+.twmap.in .pcard .rise{animation:pcUp .9s var(--ease) forwards}
+@keyframes pcUp{to{opacity:1;transform:none}}
+.pc-bg{fill:#fff;stroke:var(--line);filter:drop-shadow(0 14px 24px rgba(12,26,43,.14));transition:.3s}
+.pcard:hover .pc-bg{stroke:var(--gold);stroke-width:2}
+.pcard image{transition:.6s}
+.pc-t{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:700;fill:var(--ink);letter-spacing:.06em}
+.pc-s{font-size:12px;fill:var(--gold);letter-spacing:.1em}
+.pstrip{display:none}
+@media(max-width:760px){.pcard,.ldr{display:none}.twmap{overflow:hidden}.twmap svg{margin:-38% -30% 0;width:160%}
+ .pstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -28px 0;padding:0 28px 10px}
+ .pstrip a{flex:0 0 62%;scroll-snap-align:start;background:#fff;border:1px solid var(--line)}
+ .pstrip img,.pstrip .noimg{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9e4d8}
+ .pstrip b{display:block;font-family:"Noto Serif TC",serif;padding:10px 12px 0}
+ .pstrip span{display:block;font-size:12.5px;color:var(--muted);padding:0 12px 12px}}
+.rvw{display:grid;grid-template-columns:280px 1fr;gap:40px}
+.rvw-score{background:var(--ink);color:#fff;padding:40px 30px;text-align:center;align-self:start}
+.rvw-score b{font-size:64px;line-height:1;display:block}
+.rvw-score span{font-size:13px;opacity:.8}
+.rvw-score p{font-size:13px;color:#a9b6c6;margin:18px 0 0}
+.rvw-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case{background:#fff;padding:28px;border-top:2px solid var(--gold)}
+.case .tag{font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.case h4{font-family:"Noto Serif TC",serif;font-size:19px;margin:10px 0 8px;line-height:1.55}
+.case p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.case>span{font-size:12px;color:#9aa3ad}
+@media(max-width:900px){.rvw{grid-template-columns:1fr}.rvw-list{grid-template-columns:1fr}}
+.team{grid-template-columns:repeat(5,1fr)}
+.tm .im{position:relative;aspect-ratio:3/4;background:linear-gradient(170deg,#dfe5ec 0,#c9d3de 100%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:0}
+.tm .im .sil{width:78%;fill:#8d9bab}
+.tm .im .sil .tie{fill:var(--gold)}
+.tm .im .ph{position:absolute;top:10px;left:10px}
+@media(max-width:1000px){.team{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.team{grid-template-columns:1fr 1fr}}
+.aisec{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.aisteps{list-style:none;counter-reset:a;padding:0;margin:0;display:grid;gap:18px}
+.aisteps li{counter-increment:a;display:grid;grid-template-columns:52px 1fr;gap:0 16px}
+.aisteps li:before{content:"0" counter(a);grid-row:span 2;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold-l)}
+.aisteps b{font-family:"Noto Serif TC",serif;font-size:19px}
+.aisteps span{color:#a9b6c6;font-size:14.5px}
+.chat-preview{background:#fff;color:var(--text);max-width:420px;margin:0 auto;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.cp-h{background:var(--ink-2);color:#fff;padding:14px 18px;font-size:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--gold)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3bd16f;display:inline-block}
+.cp-b{padding:20px 16px;display:grid;gap:10px;background:#f7f5f0}
+.cp-i{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#9aa3ad;font-size:14px;border-top:1px solid var(--line)}
+.cp-i button{background:var(--gold);color:#fff;border:0;padding:8px 16px;font-family:inherit;cursor:pointer}
+@media(max-width:900px){.aisec{grid-template-columns:1fr;gap:50px}}
+.m{max-width:85%;padding:10px 14px;font-size:14.5px;line-height:1.65;border-radius:14px}
+.m.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:3px;justify-self:start}
+.m.me{background:var(--ink);color:#fff;border-top-right-radius:3px;justify-self:end}
+.m.typing{display:flex;gap:4px;padding:14px}
+.m.typing i{width:6px;height:6px;border-radius:50%;background:#b9b2a1;animation:ty 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.4}}
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 18px;font-family:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer;box-shadow:0 14px 34px rgba(12,26,43,.35);transition:.3s}
+.chat-fab:before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--gold);animation:pulse2 2.4s infinite;opacity:0}
+@keyframes pulse2{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.15)}}
+.chat-fab.hide{opacity:0;pointer-events:none}
+.chat{position:fixed;right:24px;bottom:24px;z-index:95;width:380px;height:min(620px,calc(100vh - 48px));background:#f7f5f0;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(12,26,43,.35);opacity:0;transform:translateY(20px) scale(.98);pointer-events:none;transition:.35s var(--ease)}
+.chat.on{opacity:1;transform:none;pointer-events:auto}
+.chat-h{background:var(--ink);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}
+.chat-h b{font-family:"Noto Serif TC",serif;font-size:17px;letter-spacing:.06em;display:block}
+.chat-h span{font-size:12px;opacity:.8;display:flex;align-items:center;gap:6px}
+.chat-h button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.chat-b{flex:1;overflow-y:auto;padding:18px 14px;display:grid;align-content:start;gap:10px}
+.chat-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.chat-q button{background:#fff;border:1px solid var(--gold);color:var(--ink);padding:7px 12px;font-family:inherit;font-size:13.5px;cursor:pointer;border-radius:999px}
+.chat-q button:hover{background:var(--gold);color:#fff}
+.chat-i{display:flex;border-top:1px solid var(--line);background:#fff}
+.chat-i input{flex:1;border:0;padding:14px;font-family:inherit;font-size:15px;outline:none}
+.chat-i button{background:var(--gold);color:#fff;border:0;padding:0 18px;font-family:inherit;cursor:pointer}
+.chat-note{font-size:11px;color:#9aa3ad;padding:6px 12px;background:#fff;border-top:1px solid var(--line)}
+.rec{display:grid;gap:4px;min-width:230px}
+.rec img{width:100%;height:120px;object-fit:cover;margin-bottom:6px}
+.rec b{font-family:"Noto Serif TC",serif;font-size:16px}
+.rec span{font-size:13px;color:var(--muted)}
+.rec-a{display:grid;gap:6px;margin-top:8px}
+.rec-a .btn{padding:9px 12px;font-size:13px;justify-content:center}
+form.leadf{display:grid;gap:8px}
+form.leadf input{border:1px solid var(--line);padding:9px;font-family:inherit}
+form.leadf .btn{padding:10px;justify-content:center}
+.mbar{display:none}
+@media(max-width:760px){
+ .chat{right:0;bottom:0;width:100%;height:100%;max-height:none}
+ .chat-fab{display:none}
+ .mbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+ .mbar button,.mbar a{border:0;background:#fff;padding:15px 6px;font-family:inherit;font-size:14px;text-align:center;letter-spacing:.06em;border-left:1px solid var(--line)}
+ .mbar button{background:var(--gold);color:#fff;border-left:0}
+ footer{padding-bottom:90px}
+ section{padding:80px 0}.sh{margin-bottom:40px}
+ .hero h1{font-size:31px}.why{grid-template-columns:1fr 1fr}.why div{padding:24px 12px 24px 0}.why b{font-size:30px}.why h4{font-size:16.5px}.why p{font-size:13.5px}.hero p.lead{font-size:15.5px}.harr{display:none}.hero .dots{bottom:auto;top:24px;flex-direction:row;right:24px}.hero .dots i{width:24px;height:2px}.hero .dots i.on{width:40px;height:2px}
+ .hero .ctas .btn{padding:13px 18px;font-size:14px}
+ .brand-txt b{font-size:18px}.brand-txt small{font-size:9px}.logo-em,.logo-em img{height:42px}.logo-em{width:42px}
+ .mock-bar{font-size:11px}
+ .story .txt{padding:60px 24px}.story blockquote{font-size:22px}
+}
+
+/* ===== v5 溫暖紀錄片風格 ===== */
+:root{--ink:#2a211b;--ink-2:#3b2d23;--gold:#c08a4a;--gold-l:#e9c48e;--paper:#f7f0e4;--text:#2f2722;--muted:#7d7064;--line:#eadfce}
+body{background:#fffaf3}
+.serif,.sh h2,h1,h2,h3{font-weight:600}
+header.site{background:rgba(255,250,243,.96)}
+.hero{height:calc(100vh - 110px);min-height:560px;max-height:860px}
+.hero .slide img,.phero img.bgimg,.chero>img,.final .bg img{filter:sepia(.35) saturate(.85) brightness(.92) contrast(.95)}
+.hero:before{background:linear-gradient(90deg,rgba(38,22,10,.85) 0%,rgba(38,22,10,.5) 55%,rgba(38,22,10,.18) 100%)}
+.hero .slide.on img{transition:transform 20s linear}
+.hero h1{font-weight:700;letter-spacing:.08em}
+.hero .kicker{font-family:"Noto Serif TC",serif;font-size:16px;letter-spacing:.3em}
+.hero p.lead{font-family:"Noto Serif TC",serif;font-size:20px;line-height:2;font-weight:500}
+.grain{position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.music{position:absolute;z-index:5;left:28px;bottom:28px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 16px;font-family:inherit;font-size:13px;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(6px)}
+.music em{font-style:normal}.music .onl{display:none}.music.on .onl{display:inline}.music.on .off{display:none}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:2px;height:4px;background:var(--gold-l)}
+.music.on .bars i{animation:bar .9s ease-in-out infinite}
+.music.on .bars i:nth-child(2){animation-delay:.2s}.music.on .bars i:nth-child(3){animation-delay:.4s}.music.on .bars i:nth-child(4){animation-delay:.1s}
+@keyframes bar{50%{height:14px}}
+.warm-sec{background:#fffaf3}
+.find-head .big{font-weight:600;line-height:1.5}
+.m-only{display:none}
+.warm-sec .twmap,.light .twmap{max-width:1000px}
+.warm-sec .county,.light .county{fill:#f0e6d6;stroke:#fffaf3;stroke-width:1;vector-effect:non-scaling-stroke}
+.warm-sec .county.has,.light .county.has{fill:#c9a176;cursor:pointer}
+.warm-sec .county.has:hover,.warm-sec .county.hl,.light .county.hl{fill:var(--gold)}
+.warm-sec .county.other:hover{fill:#e8dcc8}
+.warm-sec .flag .pole,.light .flag .pole{stroke:var(--ink)}
+.warm-sec .flag .base,.light .flag .base{fill:var(--ink)}
+.warm-sec .flag .cloth,.light .flag .cloth{fill:#b5482f}
+.warm-sec .flag .pulse,.light .flag .pulse{stroke:#b5482f}
+.ldr{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8;fill:none}
+.ldr.on{stroke-width:2.2;stroke-dasharray:none;opacity:1}
+.pc-bg{fill:#fff;stroke:var(--line);filter:drop-shadow(0 12px 22px rgba(60,35,15,.12))}
+.pcard image{filter:sepia(.2) saturate(.9)}
+.pcard:hover .pc-bg{stroke:var(--gold);stroke-width:2}
+.pc-t{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:600;fill:var(--ink)}
+.pc-dot{fill:var(--gold)}
+.svcwrap2{padding:10px 28px 0}
+.svc-h{text-align:center;font-family:"Noto Serif TC",serif;font-size:22px;letter-spacing:.12em;margin:0 0 24px;color:var(--ink)}
+.svcbar{box-shadow:0 18px 50px rgba(60,35,15,.08);border:1px solid var(--line)}
+.trust{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:13.5px;color:var(--muted);letter-spacing:.15em;flex-wrap:wrap}
+.trust span:before{content:"✓";color:var(--gold);margin-right:6px}
+.qe{background:var(--paper);border:0;grid-template-columns:1fr;gap:22px}.qe-h h3 br{display:none}
+.qe h3{font-size:28px;line-height:1.55}
+.qe-f{grid-template-columns:1.2fr 1fr 1.2fr auto}
+.qe-f label{align-self:start}
+.qe-f input{font-family:inherit;font-size:14px;padding:11px 12px;border:1px dashed #d8c6ad;background:#fffdf9}
+.qe-f button{align-self:end}
+@media(max-width:1000px){.qe-f{grid-template-columns:1fr 1fr}}
+.story2{background:var(--paper);padding:110px 0}
+.s2{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+.gp{aspect-ratio:16/10;background:linear-gradient(160deg,#e2cfb3,#f1e6d4);display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.gp:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,220,170,.5),transparent 60%)}
+.cap2{display:block;margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.12em}
+.s2t h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,2.8vw,38px);line-height:1.6;margin:0 0 26px;letter-spacing:.06em}
+.s2t blockquote{font-family:"Noto Serif TC",serif;font-size:18px;line-height:2.1;color:#5a4a3d;margin:0 0 12px;border-left:2px solid var(--gold);padding-left:20px}
+.sig{color:var(--muted);font-size:14px;margin:0 0 30px}
+@media(max-width:900px){.s2{grid-template-columns:1fr;gap:40px}}
+.voices{background:var(--ink);color:#f3e7d6;padding:110px 0}
+.vh{font-family:"Noto Serif TC",serif;text-align:center;font-size:clamp(26px,3vw,40px);letter-spacing:.12em;margin:0 0 60px}
+.vq{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.vq figure{margin:0}
+.vq blockquote{margin:0 0 18px;font-family:"Noto Serif TC",serif;font-size:19px;line-height:2;position:relative;padding-top:40px}
+.vq blockquote:before{content:"“";position:absolute;top:-20px;left:-4px;font-family:"Cormorant Garamond",serif;font-size:80px;color:var(--gold)}
+.vq figcaption{font-size:13px;color:#bfae98;letter-spacing:.12em}
+.vq figcaption span{display:block;font-size:11.5px;color:#8f7f6c;margin-top:4px;letter-spacing:.04em}
+@media(max-width:900px){.vq{grid-template-columns:1fr}}
+.final{position:relative;overflow:hidden;padding:140px 0;background:linear-gradient(rgba(38,22,10,.78),rgba(38,22,10,.78)),#2a1a10;color:#fff7ea}
+.final h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,3.6vw,48px);line-height:1.6;letter-spacing:.1em;margin:0 0 18px}
+.final p{opacity:.85;margin:0 0 36px;font-size:17px}
+.final .wrap{position:relative;z-index:3}
+.phero:before,.chero:before{background:linear-gradient(90deg,rgba(38,22,10,.88) 0%,rgba(38,22,10,.6) 50%,rgba(38,22,10,.25) 100%)}
+.phero.noimg{background:radial-gradient(900px 400px at 80% 0,#5a3f2a 0,transparent 60%),var(--ink)}
+.cta{background:var(--ink)}
+footer{background:#1f1813;color:#b4a593}
+.chat{background:#fbf6ee}
+.chat-h{background:var(--ink)}
+.m.me{background:#6b4a32}
+.chat-fab{background:var(--ink)}
+.chat-q button{border-color:#d9bf98}
+.btn-gold{background:#b97f3f}
+.btn-gold:hover{background:#a06b30}
+@media(max-width:760px){.m-only{display:inline}.hero p.lead{font-size:16px}.music{left:16px;bottom:16px}.svc-h{font-size:18px}.qe h3{font-size:22px}.story2,.voices{padding:70px 0}.final{padding:90px 0}
+ .warm-sec .twmap svg,.light .twmap svg{width:150%;margin:-27% -25% -4%}
+ .pstrip{order:-1}}
+
+/* ===== v6：圓角、靜音鈕、可拖曳客服、地圖左側分店列 ===== */
+:root{--r:18px}
+.btn,.hdr-cta,.qe-f button,.chat-q button,.chat-i button,.mbar button{border-radius:999px!important}
+input,select,textarea{border-radius:12px!important}
+.svcbar,.qe,.gp,.group .gp,.mapbox,.mapbox iframe,.gal .g,.art,.scard,.scards>*,.notice,.locinfo,.sugg>*,.why>*,.team>*,.chat,.twmap .tip,.story .img,.collage>*,.linesec>*,.faq details,.proc>*,.kv,.infobar .wrap{border-radius:var(--r)}
+.svcbar,.gal .g,.mapbox,.gp,.art,.scard,.scards>*{overflow:hidden}
+.svcbar a:first-child{border-radius:var(--r) 0 0 var(--r)}.svcbar a:last-child{border-radius:0 var(--r) var(--r) 0}
+.ph{border-radius:6px}
+.chero>img,.phero img.bgimg{border-radius:0}
+.chat-h{border-radius:var(--r) var(--r) 0 0}
+.gm-link{display:inline-block;margin-top:8px;color:var(--gold);font-size:14px}
+.chero .facts a{color:inherit}
+.vnote{text-align:center;margin-top:40px}
+.pstrip em{font-style:normal}.m-only2{display:none}
+@media(max-width:760px){.mapwrap .d-only{display:none}.mapwrap .m-only2{display:inline}.mapwrap .pstrip b{font-size:15px;white-space:nowrap}.mapwrap .pstrip span{white-space:nowrap}}
+/* 靜音鈕 */
+.snd{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin-left:12px;flex:none;position:relative}
+.snd .s-on{display:none}.snd.on .s-on{display:block}.snd.on .s-off{display:none}
+.snd.on:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--gold);animation:pulse2 2.4s infinite}
+/* 可拖曳客服圓鈕 */
+.chat-fab{right:20px;bottom:auto;top:62vh;width:68px;height:68px;padding:0;border-radius:50%!important;flex-direction:column;justify-content:center;gap:2px;font-size:12px;letter-spacing:.1em;touch-action:none;user-select:none;box-shadow:0 12px 30px rgba(42,33,27,.35);background:linear-gradient(145deg,#c99856,#a8733a)!important}
+.chat-fab:before{border-radius:50%}
+.chat-fab.snap{transition:left .4s cubic-bezier(.2,.9,.3,1.2),top .4s cubic-bezier(.2,.9,.3,1.2)}
+.chat-fab.dragging{transform:scale(1.08);cursor:grabbing;box-shadow:0 18px 40px rgba(42,33,27,.45)}
+@media(max-width:760px){.chat-fab{display:flex!important;width:60px;height:60px;top:58vh;right:14px}}
+/* 地圖＋分店列 */
+.mapwrap{position:relative}
+@media(max-width:760px){
+ .mapwrap{display:grid;grid-template-columns:44% 56%;gap:10px;align-items:center;margin-top:18px}
+ .mapwrap .pstrip{order:-1;display:flex;flex-direction:column;gap:8px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+ .mapwrap .pstrip a{flex:none;display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;padding:6px;border-radius:14px;background:#fff;border:1px solid #eadfcd}
+ .mapwrap .pstrip img,.mapwrap .pstrip .noimg{grid-row:1/3;width:46px;height:46px;aspect-ratio:auto;border-radius:10px}
+ .mapwrap .pstrip b{padding:0;font-size:13.5px;line-height:1.3;align-self:end}
+ .mapwrap .pstrip span{padding:0;font-size:11px;align-self:start}
+ .mapwrap .twmap{overflow:hidden;max-width:none}
+ .warm-sec .mapwrap .twmap svg,.mapwrap .twmap svg{width:217%!important;margin:-33% 0 -6% -65%!important}
+}
+
+/* ===== v7 ===== */
+.qe{grid-template-columns:1fr 1.25fr!important;gap:36px!important;padding:30px 36px!important;align-items:center}
+.qe h3{font-size:24px!important;line-height:1.5!important;margin:0 0 4px!important}
+.qe-f{grid-template-columns:1fr 1fr auto!important;gap:12px!important;align-items:end}
+.qe-f input{margin-top:6px}
+@media(max-width:1000px){.qe{grid-template-columns:1fr!important;padding:24px 20px!important;gap:16px!important}.qe-f{grid-template-columns:1fr 1fr!important}.qe-f button{grid-column:1/-1}}
+@media(max-width:520px){.qe-f{grid-template-columns:1fr 1fr!important}.qe h3{font-size:20px!important}}
+.mbar{display:none!important}
+.hdr-tap{cursor:pointer}
+/* 分店頁 */
+.btop{padding:56px 0 70px;background:var(--paper)}
+.btop .crumbs{font-size:13px;color:var(--muted);letter-spacing:.1em;margin-bottom:18px}.btop .crumbs a{color:inherit}
+.btop .bt{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:stretch}
+.btop .tag{display:inline-block;font-size:12px;letter-spacing:.2em;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px}
+.btop h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,4.2vw,54px);letter-spacing:.08em;margin:14px 0 6px;color:var(--ink)}
+.btop .slogan{font-family:"Noto Serif TC",serif;font-size:19px;color:var(--gold);margin:0 0 26px;letter-spacing:.04em}
+.btop dl{display:grid;grid-template-columns:72px 1fr;gap:12px 10px;margin:0 0 26px;font-size:15.5px}
+.btop dt{color:var(--muted);font-size:13px;letter-spacing:.16em;padding-top:2px}.btop dd{margin:0;color:var(--ink)}.btop dd a{color:inherit}
+.btop .intro{color:var(--muted);line-height:1.9;margin:0 0 26px}
+.btop .mapbox{min-height:460px;border-radius:var(--r);overflow:hidden}
+.btop .dual{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin:0}
+@media(max-width:900px){.btop{padding:28px 0 50px}.btop .bt{grid-template-columns:1fr;gap:28px}.btop .mapbox{min-height:300px}}
+.bsvc{padding:80px 0}.bsvc .svc-h{margin-bottom:22px}
+/* 品牌故事 */
+.tale{max-width:760px;margin:0 auto}
+.tale .open{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,34px);line-height:1.7;color:var(--ink);text-align:center;margin:0 0 70px}
+.tale h3{font-family:"Noto Serif TC",serif;font-size:22px;letter-spacing:.08em;color:var(--ink);margin:56px 0 16px;display:flex;align-items:center;gap:14px}
+.tale h3 i{font-style:normal;font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:28px}
+.tale p{font-size:17px;line-height:2.1;color:#4b3f35;margin:0 0 18px}
+.tale .pull{font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.9;color:var(--ink);border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:30px 0}
+.tale ul.promise{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.tale ul.promise li{background:#fff;border-radius:var(--r);padding:18px 22px;line-height:1.8;color:#4b3f35;box-shadow:0 8px 24px rgba(42,33,27,.06)}
+.tale ul.promise b{color:var(--ink);display:block;font-family:"Noto Serif TC",serif;font-size:17px}
+.tale .sign{text-align:right;color:var(--muted);margin-top:40px}
+.helps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.helps div{background:#fff;border-radius:var(--r);padding:26px 22px}.helps b{font-family:"Noto Serif TC",serif;font-size:18px;display:block;margin-bottom:8px;color:var(--ink)}.helps p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8}
+@media(max-width:900px){.helps{grid-template-columns:1fr 1fr}}
+.portrait{max-width:760px;margin:0 auto 60px;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#efe3cf,#e2cfb2)}
+/* 選歌面板 */
+.mpick-btn{background:none;border:1px solid #e9d9a8;color:#e9d9a8;border-radius:999px;padding:2px 12px;font:inherit;cursor:pointer}
+.mpick{position:fixed;inset:0;z-index:200;background:rgba(30,22,16,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.mpick.on{display:flex}
+.mp-box{background:#fffaf2;border-radius:22px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:28px 28px 20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.mp-box h3{font-family:"Noto Serif TC",serif;margin:0 0 4px;font-size:22px}.mp-box .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.7}
+.mp-g{font-size:12.5px;letter-spacing:.16em;color:var(--gold);margin:18px 0 8px}
+.mp-i{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#fff;margin-bottom:8px;border:1px solid #efe4d2}
+.mp-i.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(192,138,74,.2)}
+.mp-play{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:15px;cursor:pointer}
+.mp-i b{display:block;font-size:15px;color:var(--ink)}.mp-i span{font-size:12.5px;color:var(--muted)}
+.mp-set{border:1px solid var(--gold);background:none;color:var(--gold);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.mp-set.cur{background:var(--gold);color:#fff}
+.mp-yt{grid-column:1/-1;aspect-ratio:16/9;border-radius:12px;overflow:hidden;display:none}.mp-yt iframe{width:100%;height:100%;border:0}
+.mp-i.on .mp-yt{display:block}
+.mp-close{float:right;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+@media(max-width:600px){.mp-box{padding:20px 16px}.mp-i{grid-template-columns:40px 1fr}.mp-set{grid-column:2;justify-self:start}}
+
+/* 流當品 */
+.ffsec{padding:90px 0;background:#fffaf2}
+.ffh{text-align:center;margin-bottom:36px}.ffh h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,34px);letter-spacing:.06em;margin:0 0 10px;color:var(--ink)}.ffh p{color:var(--muted);margin:0}
+.ff{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ffc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(42,33,27,.07);color:inherit;transition:transform .3s}
+.ffc:hover{transform:translateY(-4px)}
+.ffi{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#f4e8d4,#e6d1ae);position:relative}
+.ffi .ico{width:64px;height:64px}.ffi em{position:absolute;left:10px;bottom:10px;font-style:normal}
+.fft{padding:16px 18px 18px}.fft b{display:block;font-size:15.5px;color:var(--ink);margin:6px 0 4px;font-family:"Noto Serif TC",serif}.fft p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.ffb{display:inline-block;font-size:11.5px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px}
+.ffp{font-size:13.5px;color:var(--gold);font-weight:500}
+.ffnote{text-align:center;margin-top:26px}
+@media(max-width:900px){.ff{grid-template-columns:1fr 1fr;gap:12px}.fft{padding:12px}.fft b{font-size:14px}}
+.mp-msg{grid-column:1/-1;font-size:12.5px;color:#b5482f;display:none}.mp-i.err .mp-msg{display:block}
+.btoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);background:rgba(42,33,27,.85);color:#fff;padding:12px 22px;border-radius:999px;font-size:15px;letter-spacing:.1em;z-index:300;opacity:0;pointer-events:none;transition:.25s}.btoast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+html{overscroll-behavior-x:none;overflow-anchor:none}
+.bhead{margin-bottom:28px}.btop{padding-bottom:50px!important}.galnote{color:var(--muted);font-size:13px;margin:12px 0 0;text-align:right}
+.kbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px}.kchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
+.kchips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kq{flex:1;min-width:220px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;outline:none;background:#fff}
+.kcount{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.klist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kit{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.kit:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(60,40,20,.08)}
+.kit .kt{grid-row:1/3;font-size:12px;color:var(--gold);border:1px solid var(--gold-l);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.kit b{font-weight:600;font-size:15.5px;line-height:1.5}.kit .kb{font-size:12.5px;color:var(--muted)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 24px}
+.steps4 div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.steps4 b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em;margin-bottom:6px}
+.fee{background:var(--paper);border-radius:18px;padding:22px 24px;line-height:1.9;color:var(--text)}
+@media(max-width:900px){.klist{grid-template-columns:1fr}.steps4{grid-template-columns:1fr 1fr}}
+.binfo{padding:70px 0}.binfo .bt{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:stretch}
+.bh2{font-family:"Noto Serif TC",serif;font-size:26px;letter-spacing:.08em;margin:0 0 22px;color:var(--ink)}
+.binfo dl{display:grid;grid-template-columns:72px 1fr;gap:12px 10px;margin:0 0 26px;font-size:15.5px}
+.binfo dt{color:var(--muted);font-size:13px;letter-spacing:.16em;padding-top:2px}.binfo dd{margin:0;color:var(--ink)}.binfo dd a{color:inherit}
+.binfo .intro{color:var(--muted);line-height:1.9;margin:0 0 26px}.binfo .mapbox{min-height:460px}
+.binfo .dual{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin:0}
+@media(max-width:900px){.binfo{padding:50px 0}.binfo .bt{grid-template-columns:1fr;gap:28px}.binfo .mapbox{min-height:300px}}
+header.site .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+header.site .brand{grid-column:2;grid-row:1;justify-self:center}
+header.site nav.main{grid-column:1;grid-row:1;justify-self:start;gap:22px;font-size:14px;white-space:nowrap}
+header.site .menu-btn{grid-column:1;grid-row:1;justify-self:start;padding:0}
+header.site .hdr-r{grid-column:3;grid-row:1;justify-self:end}
+header.site .snd{margin-left:0}
+@media(max-width:1120px) and (min-width:981px){header.site nav.main{gap:18px;font-size:13.5px}header.site .brand-txt small{display:none}}
+@media(max-width:980px){header.site nav.main{grid-column:auto;grid-row:auto}header.site .brand-txt small{letter-spacing:.2em;font-size:9px}}
+
+.qe-f{grid-template-columns:1fr 1fr!important}
+.qe-f input:not(#qeAmtT){font-family:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line)!important;background:#fff!important;border-radius:14px;margin-top:0}
+.qe-line,.qe-err,.qe-go,.qe-pv{grid-column:1/-1}
+.qe-f>*{min-width:0}.qe-f input,.qe-f select{width:100%;min-width:0;box-sizing:border-box}.qe-pv .ph{white-space:normal;display:inline}
+.qe-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-lineg{background:#06c755;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-size:15px;cursor:pointer}.btn-lineg b{font-weight:800;margin-right:4px}
+.qe-tip{font-size:13px;color:var(--muted)}.qe-ok{color:#078a3e;font-size:14.5px}
+.qe-err{margin:0!important;color:#b3402a!important;font-size:14px}
+.qe-go{justify-content:center}.qe-pv{font-size:12.5px!important;color:var(--muted)}
+
+/* ===== v9 ===== */
+.fxcv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero .cap{z-index:2}.final .grain{z-index:1}
+.ffi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ffi em{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:11px;background:rgba(255,255,255,.85);color:#7d7064;border-radius:999px;padding:2px 9px}
+.vimg{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;margin-bottom:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vimg img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9);transform:scale(1.04);transition:transform 6s ease}
+.vq figure:hover .vimg img{transform:scale(1.1)}
+.vimg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(30,18,10,.55))}
+.vimg span{position:absolute;left:12px;bottom:10px;z-index:1;font-size:11px;letter-spacing:.1em;color:#f3e7d6;opacity:.85}
+.vq blockquote{padding-top:30px}
+.mapwrap .pstrip img.av{border-radius:50%!important;border:2px solid #e9c48e;object-fit:cover}
+.pstrip img.av{aspect-ratio:1/1}
+/* brand animations */
+.bfx .logo-em{position:relative}
+.bfx .logo-em:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+@keyframes bSheen{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+@keyframes bEmb{0%,100%{text-shadow:0 0 0 rgba(0,0,0,0),0 0 0 rgba(255,255,255,0);transform:translateY(0)}50%{text-shadow:0 2px 0 rgba(120,80,30,.35),0 -1px 0 rgba(255,255,255,.7),0 6px 12px rgba(80,50,20,.25);transform:translateY(-1px)}}
+@keyframes bEmbI{0%,100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}50%{filter:drop-shadow(0 3px 3px rgba(90,60,20,.35))}}
+@keyframes bFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes bGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(233,196,142,0))}50%{filter:drop-shadow(0 0 8px rgba(233,196,142,.9))}}
+@keyframes bTrack{0%,100%{letter-spacing:.28em;opacity:.75}50%{letter-spacing:.42em;opacity:1}}
+@keyframes bSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bTilt{0%,100%{transform:perspective(500px) rotateY(-10deg)}50%{transform:perspective(500px) rotateY(10deg)}}
+@keyframes bRise{0%{opacity:0;transform:translateY(8px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+.fx1 .brand-txt b,.fx1 .brand-txt small{background:linear-gradient(110deg,currentColor 42%,#f6d9a6 50%,currentColor 58%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bSheen 4.5s ease-in-out infinite}
+.fx1 .logo-em:after{opacity:1;background:linear-gradient(110deg,transparent 42%,rgba(255,250,235,.95) 50%,transparent 58%);background-size:260% 100%;animation:bSheen 4.5s ease-in-out infinite;-webkit-mask:url(img/emblem.png) center/contain no-repeat;mask:url(img/emblem.png) center/contain no-repeat}
+.fx2 .brand-txt b,.fx2 .brand-txt small{animation:bEmb 3.6s ease-in-out infinite}.fx2 .logo-em img{animation:bEmbI 3.6s ease-in-out infinite}
+.fx3 .logo-em,.fx3 .brand-txt{animation:bFloat 4s ease-in-out infinite}.fx3 .brand-txt{animation-delay:.25s}
+.fx4 .logo-em img,.fx4 .brand-txt b{animation:bGlow 3.2s ease-in-out infinite}
+.fx5 .brand-txt small{animation:bTrack 5s ease-in-out infinite}.fx5 .logo-em img{animation:bFloat 5s ease-in-out infinite}
+.fx6 .logo-em img,.fx8 .logo-em img{transform-origin:50% 92%;animation:bSway 5s ease-in-out infinite}
+.fx7 .logo-em,.fx7 .brand-txt{animation:bTilt 6s ease-in-out infinite}
+.fx8 .brand-txt b{background:linear-gradient(90deg,#8a5a24,#e9c48e,#b9853f,#f6d9a6,#8a5a24);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bSheen 6s linear infinite}.fx8 .brand-txt small{animation:bTrack 6s ease-in-out infinite}
+.fx9 .logo-em,.fx9 .brand-txt b,.fx9 .brand-txt small{animation:bRise 1.4s cubic-bezier(.2,.7,.2,1) both}.fx9 .brand-txt b{animation-delay:.25s}.fx9 .brand-txt small{animation-delay:.5s}
+@media (prefers-reduced-motion:reduce){.bfx *,.bfx .logo-em:after{animation:none!important}}
+.fxsel{display:inline-flex;align-items:center;gap:6px;margin-right:12px}.fxsel select{font:inherit;font-size:12px;border-radius:999px;padding:3px 8px;background:#2b2b2b;color:#f3e7d6;border:1px solid #6b5a45}
+/* splash */
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3b2716,#160d07);color:#f6e7cf;text-align:center;cursor:pointer;transition:opacity 1s ease,visibility 1s}
+#splash.out{opacity:0;visibility:hidden}
+#splash img{display:block;margin:0 auto;width:84px;transform-origin:50% 92%;animation:bSway 4.5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(233,196,142,.45))}
+#splash h2{font-family:"Noto Serif TC",serif;font-weight:500;letter-spacing:.3em;font-size:clamp(22px,4vw,34px);margin:22px 0 10px}
+#splash p{margin:0;opacity:.75;letter-spacing:.16em;font-size:14px}
+#splash .tap{margin-top:34px;display:inline-block;border:1px solid rgba(233,196,142,.6);border-radius:999px;padding:12px 30px;letter-spacing:.24em;font-size:15px;animation:bGlow 2.4s ease-in-out infinite}
+#splash small{display:block;margin-top:14px;opacity:.5;font-size:12px;letter-spacing:.1em}
+
+.amb{position:relative;overflow:hidden}.amb>.wrap{position:relative;z-index:1}.amb>.fxcv{pointer-events:none}
+
+.vq blockquote{padding-top:0!important;font-size:17px!important;line-height:1.95!important}.vq blockquote:before{content:none!important;display:none!important}
+
+html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}
+body{touch-action:pan-y pinch-zoom}
+.story2 .s2{grid-template-columns:1fr!important;max-width:820px;text-align:center}.story2 .s2t blockquote{text-align:left}
+.advs{position:relative;overflow:hidden;background:#140d08;height:clamp(420px,62vw,720px)}
+.advp{position:absolute;inset:0;display:flex;margin:0 -3%}
+.advp figure{position:relative;flex:1;margin:0 -2.2%;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);overflow:hidden}
+.advp figure img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;filter:sepia(.18) saturate(.92) contrast(1.03);transform:scale(1.06);animation:advz 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-3s)}
+@keyframes advz{to{transform:scale(1.14) translateY(-1.5%)}}
+.advp figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,8,0) 45%,rgba(20,13,8,.78) 100%)}
+.advp figcaption{position:absolute;left:0;right:0;text-align:center;bottom:4%;z-index:1;color:#f3e2c4;font-size:12px;letter-spacing:.24em;opacity:.8}
+.advp em{position:absolute;top:44%;left:0;right:0;text-align:center;z-index:1;font-style:normal;font-size:12px;color:#f3e2c4;opacity:.7;letter-spacing:.12em}
+.advt{position:absolute;left:0;right:0;bottom:12%;z-index:3;text-align:center;color:#fff;pointer-events:none}
+.advt h2{margin:0;font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-weight:700;font-size:clamp(40px,7.4vw,96px);letter-spacing:.14em;line-height:1.1;text-shadow:0 6px 30px rgba(0,0,0,.55);background:linear-gradient(100deg,#fff 30%,#f3d39a 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bSheen 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.advt p{margin:14px 0 0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.3em;color:#f3e2c4;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.advs .grain{z-index:2}.advt small{display:block;margin-top:8px;font-size:11px;color:#cdb898;letter-spacing:.14em;opacity:.75}
+@media(max-width:760px){.advp figure{margin:0 -3.5%}.advp figcaption{font-size:10px;letter-spacing:.1em}.advp em{font-size:10px}}
+
+/* top bar → plan entry */
+.mock-bar{background:linear-gradient(90deg,#1a130e,#2a1f16 50%,#1a130e);padding:8px 0}
+.mock-bar .wrap{justify-content:center;gap:14px 22px}
+.mb-t{opacity:.7;letter-spacing:.08em}
+.mb-plan{text-decoration:none!important;display:inline-flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:999px;border:1px solid rgba(233,196,142,.55);color:#f3e2c0;letter-spacing:.08em;position:relative;overflow:hidden}
+.mb-plan b{font-weight:500;background:linear-gradient(90deg,#c08a4a,#e9c48e);color:#2a1f16;border-radius:999px;padding:3px 12px;font-size:12px}
+.mb-plan:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,236,200,.35) 50%,transparent 70%);transform:translateX(-100%);animation:mbS 4.5s ease-in-out infinite}
+@keyframes mbS{60%,100%{transform:translateX(100%)}}
+@media(max-width:600px){.mb-t{display:none}}
+/* plan page */
+.plan{color:var(--text)}
+.plan .wrap{max-width:1080px}
+.plan h3{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3vw,28px);margin:0 0 8px;letter-spacing:.06em}
+.plan .lead{color:var(--muted);margin:0 0 28px;font-size:15px}
+.plan .sec{padding:64px 0;border-bottom:1px solid var(--line)}
+.plan .sec:last-child{border:0}
+.plan .num{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.kpis div{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(60,40,20,.06)}
+.kpis b{display:block;font-family:"Noto Serif TC",serif;font-size:30px;color:var(--gold);line-height:1.1}
+.kpis span{font-size:13.5px;color:var(--muted)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(60,40,20,.06)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border:0}
+.cmp th{background:#2a1f16;color:#f3e2c0;font-weight:500;letter-spacing:.1em;font-size:13px}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:nth-child(3){color:#3c5a2e}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pc>div{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 10px 30px rgba(60,40,20,.06)}
+.pc h4{margin:0 0 12px;font-size:17px;letter-spacing:.08em}
+.pc ul{margin:0;padding-left:1.2em}.pc li{margin:6px 0;font-size:14.5px}
+.pc .good h4{color:#3c6b2e}.pc .todo h4{color:#a8642a}
+.tree{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 10px 30px rgba(60,40,20,.06);display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}
+.tree div b{display:block;font-size:15px;margin-bottom:6px;color:var(--ink)}
+.tree div p{margin:0;font-size:13.5px;color:var(--muted)}
+.tree code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--paper);padding:1px 6px;border-radius:6px;color:var(--ink-2)}
+.pcap{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pcap>div{background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 10px 30px rgba(60,40,20,.06);border-top:3px solid var(--gold)}
+.pcap h4{margin:0 0 4px;font-size:17px}
+.pcap .lv{font-size:12px;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+.pcap p{margin:0;font-size:14.5px;color:var(--muted)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:r}
+.road>div{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(60,40,20,.06);position:relative}
+.road .wk{font-size:12px;color:var(--gold);letter-spacing:.1em}
+.road h4{margin:4px 0 10px;font-size:16px}
+.road ul{margin:0;padding-left:1.1em;font-size:13.5px;color:var(--muted)}.road li{margin:4px 0}
+.need{columns:2;column-gap:28px;margin:0;padding-left:1.2em;font-size:14.5px}.need li{margin:0 0 8px;break-inside:avoid}
+.plan .back{display:inline-block;margin-top:30px;padding:12px 26px;border-radius:999px;background:var(--ink);color:#f3e2c0;text-decoration:none}
+@media(max-width:820px){.kpis,.road{grid-template-columns:1fr 1fr}}@media(max-width:700px){.pc,.pcap{grid-template-columns:1fr}.tree{grid-template-columns:1fr 1fr}.need{columns:1}.cmp td:first-child{white-space:normal}}
+@media(max-width:520px){.kpis,.road,.tree{grid-template-columns:1fr}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:11px 10px}}
+
+.advposter{height:auto!important;background:#140d08;padding:0!important}
+.advposter img{display:block;width:100%;height:auto}
+.advposter small{position:absolute;right:14px;bottom:10px;font-size:11px;color:#e8d6b8;opacity:.75;letter-spacing:.12em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.story2 .s2{grid-template-columns:minmax(240px,380px) 1fr!important;max-width:1040px;text-align:left;gap:56px;align-items:center}
+.founder{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(60,40,20,.22)}
+.founder img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.founder figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(180deg,transparent,rgba(30,20,12,.75));color:#f3e2c4;font-size:13px;letter-spacing:.2em}
+.portrait.fp{aspect-ratio:auto;max-width:440px;display:block;background:none;margin:0 auto 60px;position:relative;box-shadow:0 24px 60px rgba(60,40,20,.18)}
+.portrait.fp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.portrait.fp figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 16px;background:linear-gradient(180deg,transparent,rgba(30,20,12,.78));color:#f3e2c4;letter-spacing:.2em;font-size:14px;text-align:center}
+.portrait.fp small{display:block;font-size:10.5px;opacity:.7;margin-top:4px;letter-spacing:.12em}
+@media(max-width:760px){.story2 .s2{grid-template-columns:1fr!important;gap:32px}.founder{max-width:320px;margin:0 auto}.advposter small{font-size:9px;right:8px;bottom:6px}}
+</style>
+</head>
+<body>
+
+<div class="mock-bar"><div class="wrap">
+  <span class="mb-t">星展典當機構 官網示意稿・2026 年 12 月</span>
+  <a class="mb-plan" href="#/proposal">網站規劃與行銷建議<b>點我查看 →</b></a>
+</div></div>
+
+<header class="site" id="hdr" onclick="if(event.target===this||event.target===this.firstElementChild)toTop(event)"><div class="wrap">
+  <a href="javascript:void 0" class="brand bfx" onclick="toTop(event)" title="回到頁面最上方"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
+  <nav class="main" id="nav">
+    <a href="#/" data-nav="home">首頁</a>
+    <a href="#/about" data-nav="about">關於星展</a>
+    <a href="#/services" data-nav="services">營業項目</a>
+    <a href="#/locations" data-nav="locations">分店據點</a>
+    <a href="#/story" data-nav="story">品牌故事</a>
+    <a href="#/knowledge" data-nav="knowledge">財務知識</a>
+  </nav>
+  <div class="hdr-r"><button class="snd" id="snd" onclick="toggleMusic()" aria-label="靜音／取消靜音" title="背景音樂"><svg class="s-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="s-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+  <button class="menu-btn" aria-label="選單" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a href="#/" class="brand"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
+      <p>政府合法立案當舖・北中部五大據點。<br>以專業與同理，陪每一位客戶重新整理財務。</p>
+      <p><span class="ph">品牌統一客服專線・品牌 LINE 官方帳號</span></p>
+    </div>
+    <div><h5>分店據點</h5><ul id="fB"></ul></div>
+    <div><h5>營業項目</h5><ul id="fS"></ul></div>
+    <div><h5>關於星展</h5><ul><li><a href="#/about">集團介紹</a></li><li><a href="#/story">品牌故事</a></li><li><a href="#/knowledge">財務知識</a></li><li><a href="#/faq">常見問題</a></li><li><a href="#/franchise">加盟合作</a></li></ul></div>
+  </div>
+  <div class="disc">
+    各分店均依《當舖業法》合法立案營業，許可字號詳見各分店頁 <span class="ph">字號待提供</span>。<br>
+    費用揭露：月息最低 1%～最高 2.5%（年利率最低 12%～最高 30%，以《當舖業法》規定為準）；無代辦手續費、無開辦手續費；提早結清以日計算，無違約金。實際利率依個人條件評估。<span class="ph">此段引用台中舊站揭露，需全店統一確認</span><br>
+    © 星展典當機構 Xing Zhan Pawn Group
+  </div>
+</div></footer>
+
+<div class="mbar"><button onclick="openChat()">24h 客服</button><a href="javascript:jumpTo('map')">找分店</a><a href="#/services">服務項目</a></div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""></div>
+
+<script>
+/* ================= 資料 ================= */
+const CH_='https://xc7202000.com.tw/assets/images/', LZ='https://82852777.com.tw/fimgs/', TC='https://23802400.com.tw/fimgs/', TY='http://xz3610022.com.tw/fimgs/', ML='https://037355533.com.tw/fimgs/';
+
+const SERVICES=[
+ {slug:'car-loan',img:'img/s1.jpg',name:'汽機車借款',en:'Auto Loan',desc:'汽車、機車、貸款車、分期車皆可評估，免留車、原車照開，當日撥款。',ico:'car'},
+ {slug:'cheque',img:'img/s2.jpg',name:'支票客票貼現',en:'Cheque Discount',desc:'企業與商號支票、客票週轉，免保人，手續簡便、快速兌現。',ico:'doc'},
+ {slug:'real-estate',img:'img/s3.jpg',name:'房屋土地融資',en:'Property Finance',desc:'房屋二胎、土地融資代辦，專業評估資產條件，大額資金規劃。',ico:'home'},
+ {slug:'consolidation',img:'img/s5.jpg',name:'代償降息・債務整合',en:'Debt Consolidation',desc:'多筆負擔整併為一，重新規劃月付金與還款期數，降低壓力。',ico:'down'},
+ {slug:'business',img:'img/s6.jpg',name:'工商企業週轉',en:'Business Finance',desc:'中小企業營運週轉、設備採購，不佔銀行額度，並可媒合融資資源。',ico:'build'},
+ {slug:'luxury',img:'img/s4.jpg',name:'黃金精品典當',en:'Gold & Luxury',desc:'黃金、鑽石、名錶、精品包與 3C，專業鑑價，透明安心。',ico:'gem'}
+];
+const ICONS={
+ car:'<path d="M8 34h38M12 34l4-12h22l4 12M14 40a3 3 0 1 0 0 .1M40 40a3 3 0 1 0 0 .1M8 34v6h4M46 34v6h-4"/>',
+ doc:'<path d="M14 8h20l8 8v30H14zM34 8v8h8M20 26h16M20 32h16M20 38h10"/>',
+ home:'<path d="M8 26 27 10l19 16M14 22v24h26V22M23 46V34h8v12"/>',
+ down:'<path d="M10 14h34M10 24h24M10 34h14M40 24v20m-7-7 7 7 7-7"/>',
+ build:'<path d="M10 46V16l16-6v36M26 20l18 6v20M16 22h4M16 30h4M16 38h4M32 30h6M32 38h6M6 46h42"/>',
+ watch:'<path d="M20 6h14l2 10M20 6l-2 10M18 38l2 10h14l2-10"/><circle cx="27" cy="27" r="12"/><path d="M27 20v7l5 3"/>',
+ bag:'<path d="M10 20h34l-3 26H13zM19 20v-4a8 8 0 0 1 16 0v4"/>',
+ phone:'<rect x="17" y="6" width="20" height="42" rx="4"/><path d="M24 42h6"/>',
+ moto:'<circle cx="13" cy="38" r="6"/><circle cx="41" cy="38" r="6"/><path d="M13 38l8-14h10l6 14M31 24l4-8h6M21 24h-6"/>',
+ gem:'<path d="M14 12h26l8 10-21 24L6 22zM6 22h42M20 12l-4 10 11 24 11-24-4-10"/>'
+};
+
+const GP=(id,w=1600,h=1000)=>`https://lh3.googleusercontent.com/gps-cs-s/${id}=w${w}-h${h}-k-no`;
+const BRANCHES=[
+ {slug:'luzhou',name:'蘆洲星展當舖',short:'蘆洲',city:'新北市',county:'新北市',type:'直營',
+  address:'新北市蘆洲區中山一路250號',phone:'02-8285-2777',line:'@a82852777',lineUrl:'https://lin.ee/7uw3v4e',tax:'34314395',reg:'星展當舖',transit:'捷運中和新蘆線徐匯中學站步行約 11 分鐘（800 公尺）、三民高中站步行約 12 分鐘；附近公車站：民生街口',avatar:'img/av_luzhou.jpg',hours:'24 小時營業（晚上 8 點後採預約制）',
+  areas:['蘆洲','三重','五股'],old:'82852777.com.tw',articles:147,
+  hero:'img/p00.jpg',
+  gmap:'https://www.google.com/maps?cid=17967465874635707127',rating:'4.9',reviews:94,
+  photos:[['img/p01.jpg','店內一隅'],['img/p02.jpg','洽談空間'],['img/p03.jpg','服務櫃台'],['img/p04.jpg','等候區'],['img/p05.jpg','門市外觀']],
+  intro:'蘆洲星展當舖位於蘆洲中山一路，服務蘆洲、三重、五股一帶的個人與中小企業客戶。門市明亮寬敞，設有獨立洽談區與休息區，全年無休、24 小時提供諮詢。'},
+ {slug:'taichung',name:'台中星展當舖',short:'台中',city:'台中市南屯區',county:'台中市',type:'直營',
+  address:'台中市南屯區五權西路二段712號',phone:'04-2380-2400',line:'@sses101083',lineUrl:'https://line.me/R/ti/p/@sses101083',tax:'87618121',reg:'星展當舖',transit:'台中捷運綠線文心森林公園站步行約 17 分鐘（1.2 公里），建議開車或搭計程車前往',avatar:'img/av_taichung.jpg',hours:'24 小時營業（採預約制）',
+  areas:['南屯','西屯','烏日','南區','大里'],old:'23802400.com.tw',articles:97,
+  hero:'img/p06.jpg',
+  gmap:'https://www.google.com/maps?cid=12287006790955271014',rating:'5.0',reviews:122,
+  photos:[['img/p07.jpg','店內一隅'],['img/p08.jpg','洽談空間'],['img/p09.jpg','服務櫃台'],['img/p10.jpg','等候區'],['img/p11.jpg','門市外觀']],
+  intro:'台中星展當舖位於南屯區五權西路二段，以飯店式的明亮空間打造安心的諮詢環境，設有獨立 VIP 洽談室，服務大台中地區的個人與企業客戶。'},
+ {slug:'taoyuan',name:'桃園星展當舖',short:'桃園',city:'桃園市八德區',county:'桃園市',type:'加盟',
+  address:'桃園市八德區介壽路一段784號',phone:'03-361-0022',line:'@830qhutz',lineUrl:'https://line.me/R/ti/p/@830qhutz',tax:'31454940',reg:'星展當舖',transit:'桃園火車站開車約 9 分鐘（3.9 公里）',avatar:'img/av_taoyuan.jpg',hours:'週一至週五 09:00–21:00・週六日 10:00–17:00',
+  areas:['八德','桃園','中壢','大溪'],old:'xz3610022.com.tw',articles:16,
+  hero:'img/p12.jpg',
+  gmap:'https://www.google.com/maps?cid=1746606402637427274',rating:'5.0',reviews:57,
+  photos:[['img/p13.jpg','店內一隅'],['img/p14.jpg','洽談空間'],['img/p15.jpg','服務櫃台'],['img/p16.jpg','等候區'],['img/p17.jpg','門市外觀']],
+  intro:'桃園星展當舖位於八德區介壽路一段，實體店面、合法立案，提供汽機車、支客票、房地與企業融資等借款服務，24 小時救急專線隨時諮詢。'},
+ {slug:'miaoli',name:'苗栗星展當舖',short:'苗栗',city:'苗栗縣苗栗市',county:'苗栗縣',type:'加盟',
+  address:'苗栗縣苗栗市國華路895號',phone:'03-735-5533',line:'@528hbaru',lineUrl:'https://line.me/R/ti/p/@528hbaru',tax:'98165814',reg:'星展當舖',transit:'苗栗火車站開車約 5 分鐘（2.3 公里）',avatar:'img/av_miaoli.jpg',hours:'週一至週五 09:00–21:00・週六 10:00–17:00・週日公休',
+  areas:['苗栗市','頭份','竹南','公館'],old:'037355533.com.tw',articles:0,
+  hero:'img/p18.jpg',
+  gmap:'https://www.google.com/maps?cid=13563610066739897368',rating:'5.0',reviews:22,
+  photos:[['img/p19.jpg','店內一隅'],['img/p20.jpg','洽談空間'],['img/p21.jpg','服務櫃台'],['img/p22.jpg','等候區'],['img/p23.jpg','門市外觀']],
+  intro:'苗栗星展當舖位於苗栗市國華路，手續簡便、放款快速，提供房地借貸、代償二胎與汽機車借款等服務，重視每一位客戶的隱私。'},
+ {slug:'changhua',name:'彰化星展當舖',short:'彰化',city:'彰化縣彰化市',county:'彰化縣',type:'直營',
+  address:'彰化縣彰化市中正路二段127號',phone:'04-720-2000',line:'@xc7202000',lineUrl:'https://lin.ee/UgxH9UO',tax:'59796124',reg:'星辰當舖',transit:'彰化火車站步行約 4 分鐘（300 公尺）',avatar:'img/av_changhua.jpg',hours:'24 小時營業',
+  areas:['彰化市','員林','和美','鹿港'],old:'xc7202000.com.tw',articles:0,
+  hero:'img/p24.jpg',
+  gmap:'https://www.google.com/maps?cid=1857612528312956930',rating:'5.0',reviews:65,
+  photos:[['img/p25.jpg','店內一隅'],['img/p26.jpg','洽談空間'],['img/p27.jpg','服務櫃台'],['img/p28.jpg','等候區'],['img/p29.jpg','門市外觀']],
+  intro:'彰化星展當舖（現名：彰化星辰當舖）位於彰化市中正路二段，提供汽機車、支客票、企業融資、房屋土地與精品借款，以快速、安全、保密的流程服務在地客戶。'}
+];
+/* 地圖插旗位置（依門市經緯度投影） */
+const PINS={luzhou:[471,61,'r'],taoyuan:[433,92,'l'],miaoli:[334,182,'l'],taichung:[294,279,'r'],changhua:[275,293,'l']};
+
+/* 舊站 SEO 文章（標題為原文） */
+const ARTS=[["方案介紹", "蘆洲星展當舖第一支形象廣告出來啦", "蘆洲", "https://82852777.com.tw/news.php?listno=1"], ["知識", "支票借款是什麼？", "蘆洲", "https://82852777.com.tw/news.php?listno=3"], ["節慶公告", "年終 尾牙 紅包 過年救濟金找星展", "蘆洲", "https://82852777.com.tw/news.php?listno=4"], ["節慶公告", "恭賀新春 需要資金找星展", "蘆洲", "https://82852777.com.tw/news.php?listno=5"], ["節慶公告", "櫻花盛開，旅遊季開跑", "蘆洲", "https://82852777.com.tw/news.php?listno=6"], ["方案介紹", "投資創業，企業籌備金", "蘆洲", "https://82852777.com.tw/news.php?listno=7"], ["方案介紹", "優質借款，找星展", "蘆洲", "https://82852777.com.tw/news.php?listno=8"], ["方案介紹", "最親民，最快速便利的夥伴", "蘆洲", "https://82852777.com.tw/news.php?listno=9"], ["方案介紹", "支票居然可以換現金？", "蘆洲", "https://82852777.com.tw/news.php?listno=10"], ["方案介紹", "即刻救援，火速放款", "蘆洲", "https://82852777.com.tw/news.php?listno=11"], ["知識", "資金鎖住，怎麼辦？", "蘆洲", "https://82852777.com.tw/news.php?listno=12"], ["方案介紹", "汽車借款三大保證", "蘆洲", "https://82852777.com.tw/news.php?listno=13"], ["方案介紹", "蘆洲汽車、機車借款最便宜！", "蘆洲", "https://82852777.com.tw/news.php?listno=14"], ["方案介紹", "三重借款標榜！超好貸！", "蘆洲", "https://82852777.com.tw/news.php?listno=15"], ["方案介紹", "您值得信賴的資金夥伴", "蘆洲", "https://82852777.com.tw/news.php?listno=17"], ["方案介紹", "社會在走，行情要有，輕鬆ㄏㄞˊ方案", "蘆洲", "https://82852777.com.tw/news.php?listno=18"], ["節慶公告", "開學季，免煩惱交給星展減輕您的負擔", "蘆洲", "https://82852777.com.tw/news.php?listno=19"], ["方案介紹", "缺資金，找星展 24小時火速救援", "蘆洲", "https://82852777.com.tw/news.php?listno=20"], ["節慶公告", "中秋佳節快樂呦～", "蘆洲", "https://82852777.com.tw/news.php?listno=21"], ["方案介紹", "需要資金要找誰?", "蘆洲", "https://82852777.com.tw/news.php?listno=22"], ["方案介紹", "告別2023迎接新2024 優惠開跑囉", "蘆洲", "https://82852777.com.tw/news.php?listno=23"], ["方案介紹", "星展企業貸", "蘆洲", "https://82852777.com.tw/news.php?listno=24"], ["節慶公告", "迎新年，春節營業時間，星展給您新展望", "蘆洲", "https://82852777.com.tw/news.php?listno=25"], ["方案介紹", "黃金轉資金，只要是真金", "蘆洲", "https://82852777.com.tw/news.php?listno=26"], ["節慶公告", "星展祝各位龍年行大運", "蘆洲", "https://82852777.com.tw/news.php?listno=27"], ["方案介紹", "企業缺資金，週轉看過來", "蘆洲", "https://82852777.com.tw/news.php?listno=28"], ["節慶公告", "星展當舖祝各位元宵佳節愉快", "蘆洲", "https://82852777.com.tw/news.php?listno=29"], ["方案介紹", "年節過完是不是被錢壓的喘不過氣？", "蘆洲", "https://82852777.com.tw/news.php?listno=30"], ["方案介紹", "資金週轉超便利", "蘆洲", "https://82852777.com.tw/news.php?listno=31"], ["方案介紹", "還在為牌照稅煩惱嗎？", "蘆洲", "https://82852777.com.tw/news.php?listno=32"], ["方案介紹", "星展當鋪輕鬆貸", "蘆洲", "https://82852777.com.tw/news.php?listno=33"], ["方案介紹", "星展發紅包啦！", "蘆洲", "https://82852777.com.tw/news.php?listno=34"], ["方案介紹", "星展審核超快速", "蘆洲", "https://82852777.com.tw/news.php?listno=35"], ["方案介紹", "星展企貸 免費評估", "蘆洲", "https://82852777.com.tw/news.php?listno=36"], ["節慶公告", "清明連假 星展客服不打烊", "蘆洲", "https://82852777.com.tw/news.php?listno=37"], ["知識", "地震過後如何申請修繕房屋資金呢？", "蘆洲", "https://82852777.com.tw/news.php?listno=38"], ["方案介紹", "小額貸款 超級簡單", "蘆洲", "https://82852777.com.tw/news.php?listno=39"], ["方案介紹", "星展娃娃機來啦", "蘆洲", "https://82852777.com.tw/news.php?listno=40"], ["知識", "銀行貸款貸不過怎麼辦？", "蘆洲", "https://82852777.com.tw/news.php?listno=41"], ["方案介紹", "汽機車貸款超簡單", "蘆洲", "https://82852777.com.tw/news.php?listno=42"], ["方案介紹", "竟然有這麼多種配合方式", "蘆洲", "https://82852777.com.tw/news.php?listno=43"], ["方案介紹", "老闆們的救星", "蘆洲", "https://82852777.com.tw/news.php?listno=45"], ["方案介紹", "挑戰最低利率", "蘆洲", "https://82852777.com.tw/news.php?listno=46"], ["方案介紹", "星展做您資金的後盾", "蘆洲", "https://82852777.com.tw/news.php?listno=47"], ["知識", "當鋪的5大優點？", "蘆洲", "https://82852777.com.tw/news.php?listno=48"], ["方案介紹", "車貸貸款申請好簡單", "蘆洲", "https://82852777.com.tw/news.php?listno=49"], ["方案介紹", "企業貸款超方便", "蘆洲", "https://82852777.com.tw/news.php?listno=50"], ["方案介紹", "房屋貸款方案來啦！", "蘆洲", "https://82852777.com.tw/news.php?listno=51"], ["知識", "還在煩惱稅金怎麼辦？", "蘆洲", "https://82852777.com.tw/news.php?listno=52"], ["節慶公告", "祝全天下的媽咪母親節快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=53"], ["方案介紹", "貸款選擇 找星展", "蘆洲", "https://82852777.com.tw/news.php?listno=54"], ["知識", "星展申辦貸款4步驟", "蘆洲", "https://82852777.com.tw/news.php?listno=55"], ["方案介紹", "老闆們的福星", "蘆洲", "https://82852777.com.tw/news.php?listno=56"], ["節慶公告", "520情人節快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=57"], ["方案介紹", "週轉找星展", "蘆洲", "https://82852777.com.tw/news.php?listno=58"], ["方案介紹", "選擇星展的五大原因", "蘆洲", "https://82852777.com.tw/news.php?listno=59"], ["方案介紹", "買房資金也可以找星展？！", "蘆洲", "https://82852777.com.tw/news.php?listno=60"], ["方案介紹", "星展當鋪代償方案", "蘆洲", "https://82852777.com.tw/news.php?listno=61"], ["方案介紹", "月底手頭空空", "蘆洲", "https://82852777.com.tw/news.php?listno=62"], ["方案介紹", "企業貸款申請", "蘆洲", "https://82852777.com.tw/news.php?listno=63"], ["方案介紹", "被貸款壓的喘不過氣", "蘆洲", "https://82852777.com.tw/news.php?listno=64"], ["節慶公告", "端午佳節愉快", "蘆洲", "https://82852777.com.tw/news.php?listno=65"], ["方案介紹", "支票輕鬆貸", "蘆洲", "https://82852777.com.tw/news.php?listno=66"], ["方案介紹", "房屋貸款超便利", "蘆洲", "https://82852777.com.tw/news.php?listno=67"], ["知識", "辦理汽機車貸款流程", "蘆洲", "https://82852777.com.tw/news.php?listno=68"], ["方案介紹", "Ai股熱潮您跟上了嗎", "蘆洲", "https://82852777.com.tw/news.php?listno=69"], ["方案介紹", "最高額度3000萬？", "蘆洲", "https://82852777.com.tw/news.php?listno=70"], ["方案介紹", "星展給您最優質的服務", "蘆洲", "https://82852777.com.tw/news.php?listno=71"], ["方案介紹", "月底公司資金不用夠用？", "蘆洲", "https://82852777.com.tw/news.php?listno=72"], ["方案介紹", "星展做您的靠山", "蘆洲", "https://82852777.com.tw/news.php?listno=73"], ["方案介紹", "領薪後手頭又沒資金了嗎？", "蘆洲", "https://82852777.com.tw/news.php?listno=74"], ["方案介紹", "辦理房貸好簡單", "蘆洲", "https://82852777.com.tw/news.php?listno=75"], ["方案介紹", "房產土地借貸", "蘆洲", "https://82852777.com.tw/news.php?listno=76"], ["方案介紹", "支票貼現專屬方案", "蘆洲", "https://82852777.com.tw/news.php?listno=77"], ["知識", "房子有貸款還可以再貸嗎?", "蘆洲", "https://82852777.com.tw/news.php?listno=78"], ["知識", "支票借款利息很高嗎?", "蘆洲", "https://82852777.com.tw/news.php?listno=79"], ["節慶公告", "鬼月該注意什麼呢？", "蘆洲", "https://82852777.com.tw/news.php?listno=80"], ["節慶公告", "父親節快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=81"], ["方案介紹", "辦理企業貸款", "蘆洲", "https://82852777.com.tw/news.php?listno=82"], ["方案介紹", "企業貸款超高額度", "蘆洲", "https://82852777.com.tw/news.php?listno=83"], ["節慶公告", "中秋節快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=84"], ["節慶公告", "颱風天正常營業", "蘆洲", "https://82852777.com.tw/news.php?listno=85"], ["方案介紹", "房屋借款首選", "蘆洲", "https://82852777.com.tw/news.php?listno=86"], ["方案介紹", "彈性還款方案", "蘆洲", "https://82852777.com.tw/news.php?listno=87"], ["方案介紹", "汽車借貸利率超低", "蘆洲", "https://82852777.com.tw/news.php?listno=88"], ["節慶公告", "中華隊冠軍", "蘆洲", "https://82852777.com.tw/news.php?listno=89"], ["知識", "企業貸款怎麼貸", "蘆洲", "https://82852777.com.tw/news.php?listno=90"], ["知識", "三點半票沒過怎麼辦?", "蘆洲", "https://82852777.com.tw/news.php?listno=91"], ["節慶公告", "聖誕節快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=92"], ["方案介紹", "年前救濟金", "蘆洲", "https://82852777.com.tw/news.php?listno=93"], ["節慶公告", "過年必要支出", "蘆洲", "https://82852777.com.tw/news.php?listno=94"], ["方案介紹", "利率超低的當舖", "蘆洲", "https://82852777.com.tw/news.php?listno=95"], ["方案介紹", "介紹紅包無上限！", "蘆洲", "https://82852777.com.tw/news.php?listno=96"], ["方案介紹", "汽車貸款利率超低", "蘆洲", "https://82852777.com.tw/news.php?listno=97"], ["方案介紹", "免留車方案！", "蘆洲", "https://82852777.com.tw/news.php?listno=98"], ["方案介紹", "輕鬆借，放心還", "蘆洲", "https://82852777.com.tw/news.php?listno=99"], ["方案介紹", "股票再跌 生活不能停", "蘆洲", "https://82852777.com.tw/news.php?listno=100"], ["方案介紹", "有車就能借", "蘆洲", "https://82852777.com.tw/news.php?listno=101"], ["節慶公告", "母親節優惠活動開跑", "蘆洲", "https://82852777.com.tw/news.php?listno=102"], ["方案介紹", "新貴賓好禮！", "蘆洲", "https://82852777.com.tw/news.php?listno=103"], ["方案介紹", "汽車借貸好划算", "蘆洲", "https://82852777.com.tw/news.php?listno=104"], ["方案介紹", "汽機車貸款首選", "蘆洲", "https://82852777.com.tw/news.php?listno=105"], ["方案介紹", "企業貸款火速撥款", "蘆洲", "https://82852777.com.tw/news.php?listno=106"], ["方案介紹", "汽車借款 免留車", "蘆洲", "https://82852777.com.tw/news.php?listno=107"], ["方案介紹", "現金週轉沒門路？星展讓你過關！", "蘆洲", "https://82852777.com.tw/news.php?listno=109"], ["方案介紹", "誰能借我錢？星展幫你挺過每個月低潮！", "蘆洲", "https://82852777.com.tw/news.php?listno=110"], ["方案介紹", "撐起家的你，也值得被撐住", "蘆洲", "https://82852777.com.tw/news.php?listno=111"], ["方案介紹", "企業突圍神器，助你輕鬆過關", "蘆洲", "https://82852777.com.tw/news.php?listno=112"], ["方案介紹", "深陷無路？還有我們能拉你一把", "蘆洲", "https://82852777.com.tw/news.php?listno=113"], ["方案介紹", "貸款不用煩，專屬方案量身打造！", "蘆洲", "https://82852777.com.tw/news.php?listno=114"], ["方案介紹", "隨手貸，快速解決資金需求！", "蘆洲", "https://82852777.com.tw/news.php?listno=115"], ["方案介紹", "靈活貸款，快速到位！", "蘆洲", "https://82852777.com.tw/news.php?listno=116"], ["方案介紹", "想換新機，錢不夠？", "蘆洲", "https://82852777.com.tw/news.php?listno=117"], ["知識", "需要資金？怎麼辦", "蘆洲", "https://82852777.com.tw/news.php?listno=118"], ["方案介紹", "星展照亮月夜 幸福圓滿相隨", "蘆洲", "https://82852777.com.tw/news.php?listno=119"], ["知識", "汽機車貸款超簡單！4步驟輕鬆搞定", "蘆洲", "https://82852777.com.tw/news.php?listno=121"], ["方案介紹", "挑戰全台最低月息 比您想的還省！", "蘆洲", "https://82852777.com.tw/news.php?listno=122"], ["方案介紹", "誰懂月底的痛:(", "蘆洲", "https://82852777.com.tw/news.php?listno=123"], ["方案介紹", "財務智選！安心無憂", "蘆洲", "https://82852777.com.tw/news.php?listno=124"], ["節慶公告", "普發1萬元開領囉！", "蘆洲", "https://82852777.com.tw/news.php?listno=126"], ["方案介紹", "資金週轉不卡關 就找星展 !", "蘆洲", "https://82852777.com.tw/news.php?listno=127"], ["方案介紹", "讓您資金需求不再卡關！", "蘆洲", "https://82852777.com.tw/news.php?listno=128"], ["方案介紹", "外送師救急專案，一通電話立刻到！", "蘆洲", "https://82852777.com.tw/news.php?listno=129"], ["節慶公告", "Merry Christmas｜星展當舖祝你聖誕快樂", "蘆洲", "https://82852777.com.tw/news.php?listno=130"], ["節慶公告", "元旦快樂・馬上如意", "蘆洲", "https://82852777.com.tw/news.php?listno=131"], ["方案介紹", "老闆必看｜資金加速方案", "蘆洲", "https://82852777.com.tw/news.php?listno=132"], ["方案介紹", "訂單來了，資金不能慢", "蘆洲", "https://82852777.com.tw/news.php?listno=134"], ["方案介紹", "合法安心借款｜讓你輕鬆撐過資金壓力", "蘆洲", "https://82852777.com.tw/news.php?listno=135"], ["方案介紹", "精品的價值，不該被埋沒", "蘆洲", "https://82852777.com.tw/news.php?listno=136"], ["方案介紹", "稅單來襲 你的資金準備好了嗎？", "蘆洲", "https://82852777.com.tw/news.php?listno=137"], ["方案介紹", "車有價，錢好借！星展幫您渡難關", "蘆洲", "https://82852777.com.tw/news.php?listno=140"], ["節慶公告", "世界盃開踢 資金不落後！", "蘆洲", "https://82852777.com.tw/news.php?listno=143"], ["方案介紹", "善用資產；創造更多可能", "蘆洲", "https://82852777.com.tw/news.php?listno=144"], ["知識", "蘆洲借款救急 測量師不藏私經驗分享", "蘆洲", "https://82852777.com.tw/news.php?listno=145"], ["客戶故事", "三重加油站站長借款經驗談 快速週轉免煩惱", "蘆洲", "https://82852777.com.tw/news.php?listno=146"], ["客戶故事", "五股造紙工程師熱血翻身 合法借款不踩雷", "蘆洲", "https://82852777.com.tw/news.php?listno=147"], ["方案介紹", "新方案上線｜汽車分期付款正式推出！", "蘆洲", "https://82852777.com.tw/news.php?listno=148"], ["節慶公告", "暑假想出遊，資金安排好了嗎？", "蘆洲", "https://82852777.com.tw/news.php?listno=149"], ["方案介紹", "汽機車週轉｜彈性運用更安心", "蘆洲", "https://82852777.com.tw/news.php?listno=150"], ["知識", "房屋土地怎麼規劃｜專業評估・安心未來", "蘆洲", "https://82852777.com.tw/news.php?listno=151"], ["知識", "多筆負擔怎麼安排？帶你了解財務整合", "蘆洲", "https://82852777.com.tw/news.php?listno=152"], ["方案介紹", "年底了，你的財務也準備好了嗎？", "蘆洲", "https://82852777.com.tw/news.php?listno=153"], ["方案介紹", "台中市汽機車借款免留車、勞力士手錶高價典當，大小額週轉借貸、支票貼現借款找台中星展當舖最快速！", "台中", "https://23802400.com.tw/news.php?listno=1"], ["方案介紹", "台中黃金借款 星展當舖正優惠中", "台中", "https://23802400.com.tw/news.php?listno=4"], ["方案介紹", "星展企業貸款・周轉・融資・快速借款成為您有力的靠山", "台中", "https://23802400.com.tw/news.php?listno=5"], ["方案介紹", "星展最挺您－台中當舖推薦首選", "台中", "https://23802400.com.tw/news.php?listno=6"], ["節慶公告", "婦女節快樂～汽機車借款免留車免押車", "台中", "https://23802400.com.tw/news.php?listno=7"], ["方案介紹", "千萬額度由您決定：房屋借款・土地借款・大額企業借款", "台中", "https://23802400.com.tw/news.php?listno=8"], ["方案介紹", "介紹客戶有介紹費唷", "台中", "https://23802400.com.tw/news.php?listno=9"], ["方案介紹", "支票借款借貸、支票貼現、票貼首選星展", "台中", "https://23802400.com.tw/news.php?listno=10"], ["知識", "清明連假注意行車安全 台中支票貼現借款找星展", "台中", "https://23802400.com.tw/news.php?listno=11"], ["方案介紹", "屬於您專屬的台中企業貸款", "台中", "https://23802400.com.tw/news.php?listno=12"], ["方案介紹", "房屋修繕大優惠－台中房屋土地快速借款", "台中", "https://23802400.com.tw/news.php?listno=13"], ["方案介紹", "小額貸款，找我們就對啦～", "台中", "https://23802400.com.tw/news.php?listno=14"], ["方案介紹", "給您多元化的選擇", "台中", "https://23802400.com.tw/news.php?listno=15"], ["方案介紹", "煩惱通通丟掉 台中最便宜的當舖就在星展", "台中", "https://23802400.com.tw/news.php?listno=16"], ["方案介紹", "台中汽機車借款免留車免押車超低利率", "台中", "https://23802400.com.tw/news.php?listno=17"], ["方案介紹", "台中星展是大家有力的救星～快速借款首選", "台中", "https://23802400.com.tw/news.php?listno=18"], ["方案介紹", "專屬於您企業借款的好夥伴", "台中", "https://23802400.com.tw/news.php?listno=19"], ["方案介紹", "目前推支票貼現息低優惠：台中支票借款、台中支票貼現", "台中", "https://23802400.com.tw/news.php?listno=20"], ["方案介紹", "汽機車借款輕鬆貸", "台中", "https://23802400.com.tw/news.php?listno=21"], ["方案介紹", "台中星展當鋪做您資金強大的後盾", "台中", "https://23802400.com.tw/news.php?listno=22"], ["方案介紹", "關於您不曉得的台中當舖", "台中", "https://23802400.com.tw/news.php?listno=23"], ["方案介紹", "嬤嬤們辛苦了 台中當舖推薦首選星展", "台中", "https://23802400.com.tw/news.php?listno=24"], ["方案介紹", "企業貸款超好貸！台中星展金融", "台中", "https://23802400.com.tw/news.php?listno=25"], ["方案介紹", "台中房屋借款輕鬆貸", "台中", "https://23802400.com.tw/news.php?listno=26"], ["方案介紹", "520讓愛不再有財務壓力～", "台中", "https://23802400.com.tw/news.php?listno=27"], ["方案介紹", "繳稅季來臨還在擔心周轉不靈嗎？台中星展當舖幫您解決", "台中", "https://23802400.com.tw/news.php?listno=28"], ["方案介紹", "提供您客製化的服務～", "台中", "https://23802400.com.tw/news.php?listno=29"], ["方案介紹", "快速申辦貸款，就是這麼簡單！", "台中", "https://23802400.com.tw/news.php?listno=30"], ["方案介紹", "台中星展金融有貸款可再貸", "台中", "https://23802400.com.tw/news.php?listno=31"], ["方案介紹", "多元放款方案，台中快速撥款，星展當舖滿足您的資金需求！", "台中", "https://23802400.com.tw/news.php?listno=32"], ["方案介紹", "專業台中企業融資服務，助您實現財務目標！", "台中", "https://23802400.com.tw/news.php?listno=33"], ["方案介紹", "想買房但缺資金？找台中星展金融當舖", "台中", "https://23802400.com.tw/news.php?listno=34"], ["方案介紹", "代償、轉當降息服務活動優惠開跑中～", "台中", "https://23802400.com.tw/news.php?listno=35"], ["方案介紹", "企業周轉應急資金，我們為您保駕護航！", "台中", "https://23802400.com.tw/news.php?listno=36"], ["方案介紹", "高負債整合貸款？讓我們助您脫困！", "台中", "https://23802400.com.tw/news.php?listno=37"], ["方案介紹", "為您提供專業的支票借款服務！", "台中", "https://23802400.com.tw/news.php?listno=38"], ["節慶公告", "鬼門開，不必擔心資金困擾！", "台中", "https://23802400.com.tw/news.php?listno=39"], ["方案介紹", "給父親最好的禮物，讓愛不再有壓力", "台中", "https://23802400.com.tw/news.php?listno=40"], ["方案介紹", "釋放房產價值，解決財務需求！", "台中", "https://23802400.com.tw/news.php?listno=41"], ["知識", "星展貸款簡單只要三步驟", "台中", "https://23802400.com.tw/news.php?listno=42"], ["方案介紹", "還沒搭上AI股熱潮嗎？資金不用等！", "台中", "https://23802400.com.tw/news.php?listno=43"], ["方案介紹", "還在尋找既彈性又快速的貸款方案，解決企業的資金週轉？", "台中", "https://23802400.com.tw/news.php?listno=44"], ["知識", "颱風天來襲，您是否還在擔心臨時需要現金怎麼辦？", "台中", "https://23802400.com.tw/news.php?listno=45"], ["方案介紹", "急需資金卻不想賣掉愛車？您知道汽機車也能輕鬆借款嗎？", "台中", "https://23802400.com.tw/news.php?listno=46"], ["方案介紹", "企業運營資金不足，是否正在影響您的業務發展？", "台中", "https://23802400.com.tw/news.php?listno=47"], ["方案介紹", "想要輕鬆借款卻擔心還款壓力大嗎？", "台中", "https://23802400.com.tw/news.php?listno=48"], ["方案介紹", "週轉金不夠影響資金流動？我們隨時為您提供靈活的資金解決方案", "台中", "https://23802400.com.tw/news.php?listno=49"], ["知識", "房子有貸款？還可以再貸！找台中星展當舖", "台中", "https://23802400.com.tw/news.php?listno=50"], ["方案介紹", "正在尋找穩健且靈活的資金解決方案？", "台中", "https://23802400.com.tw/news.php?listno=51"], ["節慶公告", "中華隊奪冠，全民同慶！貸款降息優惠1%", "台中", "https://23802400.com.tw/news.php?listno=52"], ["方案介紹", "急需資金週轉？天天利息竟然只要1元起！", "台中", "https://23802400.com.tw/news.php?listno=53"], ["知識", "老闆，資金不夠怎麼辦？別擔心，星展客製貸款來幫你！", "台中", "https://23802400.com.tw/news.php?listno=54"], ["知識", "汽車貸款哪種適合你？星展幫你解答！", "台中", "https://23802400.com.tw/news.php?listno=55"], ["知識", "【台中當舖融資】金蛇迎春，資金規劃圓夢！", "台中", "https://23802400.com.tw/news.php?listno=56"], ["知識", "【台中當舖周轉】新年資金圓夢規劃！", "台中", "https://23802400.com.tw/news.php?listno=57"], ["方案介紹", "【台中汽車借款】車來就借！汽機車免留車", "台中", "https://23802400.com.tw/news.php?listno=58"], ["節慶公告", "【台中企業週轉】元宵佳節圓滿您的財務缺口！", "台中", "https://23802400.com.tw/news.php?listno=59"], ["方案介紹", "推薦朋友辦貸款，現金回饋拿不完！", "台中", "https://23802400.com.tw/news.php?listno=60"], ["方案介紹", "【台中當舖介紹獎勵】推薦好友借款拿紅包！", "台中", "https://23802400.com.tw/news.php?listno=61"], ["方案介紹", "【台中當舖借款】每月利息100元起！", "台中", "https://23802400.com.tw/news.php?listno=62"], ["方案介紹", "【台中汽車借款】資金煩惱解決方案！", "台中", "https://23802400.com.tw/news.php?listno=63"], ["方案介紹", "【台中當舖汽車貸款】有車就能貸！", "台中", "https://23802400.com.tw/news.php?listno=64"], ["方案介紹", "【台中汽車借款】有車就能借！最高核貸300萬當日撥款", "台中", "https://23802400.com.tw/news.php?listno=65"], ["方案介紹", "【台中支票借款】資金卡住不用等！公司票貼專業服務", "台中", "https://23802400.com.tw/news.php?listno=66"], ["方案介紹", "【台中汽車借款】貸款卡關沒關係！", "台中", "https://23802400.com.tw/news.php?listno=67"], ["方案介紹", "【台中當舖報稅週轉】繳稅季資金卡卡？", "台中", "https://23802400.com.tw/news.php?listno=68"], ["方案介紹", "【台中汽車借款】車子在現金來！", "台中", "https://23802400.com.tw/news.php?listno=69"], ["方案介紹", "【台中當舖救急】還沒領薪水開銷大？", "台中", "https://23802400.com.tw/news.php?listno=70"], ["方案介紹", "【台中當舖免留車】不讓家人擔心的週轉選擇！", "台中", "https://23802400.com.tw/news.php?listno=71"], ["方案介紹", "【台中當舖免息救急】7天還款免利息！", "台中", "https://23802400.com.tw/news.php?listno=72"], ["方案介紹", "【台中當舖借款】手頭緊別慌！", "台中", "https://23802400.com.tw/news.php?listno=73"], ["方案介紹", "【台中當舖融資】報稅季與企業週轉急用錢？", "台中", "https://23802400.com.tw/news.php?listno=74"], ["方案介紹", "【台中當舖周轉】有車有物就能行！", "台中", "https://23802400.com.tw/news.php?listno=75"], ["客戶故事", "台中星展當舖－您的資金週轉專家（林業大亨15分鐘渡過斷鏈危機）", "台中", "https://23802400.com.tw/news.php?listno=76"], ["方案介紹", "【台中當舖周轉】臨時缺現金、老闆要周轉？", "台中", "https://23802400.com.tw/news.php?listno=77"], ["方案介紹", "【台中當舖免留車】萬元月息100元！", "台中", "https://23802400.com.tw/news.php?listno=78"], ["方案介紹", "【台中企業融資周轉】不用排隊跑銀行！", "台中", "https://23802400.com.tw/news.php?listno=79"], ["方案介紹", "【台中當舖借款】有車就能行！", "台中", "https://23802400.com.tw/news.php?listno=80"], ["節慶公告", "【台中當舖】父親節替爸爸分憂！", "台中", "https://23802400.com.tw/news.php?listno=81"], ["方案介紹", "【台中當舖周轉】銀行不借沒關係！", "台中", "https://23802400.com.tw/news.php?listno=82"], ["方案介紹", "【台中汽車借款免留車】不限車種車齡！", "台中", "https://23802400.com.tw/news.php?listno=83"], ["方案介紹", "【台中當舖推薦】約會週年開銷大？", "台中", "https://23802400.com.tw/news.php?listno=84"], ["知識", "【普發1萬怎麼用】善用政府普發理財！3招靈活周轉與債務整合", "台中", "https://23802400.com.tw/news.php?listno=85"], ["方案介紹", "【台中房屋二胎】銀行審核太慢？土地房屋二胎借款", "台中", "https://23802400.com.tw/news.php?listno=87"], ["方案介紹", "南屯區最值得信賴的合法融資首選", "台中", "https://23802400.com.tw/news.php?listno=88"], ["客戶故事", "烏日區鄉親力推！油漆師傅翻身故事", "台中", "https://23802400.com.tw/news.php?listno=89"], ["知識", "【台中當舖周轉】世足賽期間開銷大？3招看懂合法汽機車借款", "台中", "https://23802400.com.tw/news.php?listno=90"], ["知識", "【台中黃金借款】黃金借款是什麼？流程、注意事項與常見問題", "台中", "https://23802400.com.tw/news.php?listno=91"], ["知識", "黃金典當後會被賣掉嗎？黃金借款常見問題一次看懂", "台中", "https://23802400.com.tw/news.php?listno=92"], ["知識", "汽機車借款一定要留車嗎？一次搞懂常見問題", "台中", "https://23802400.com.tw/news.php?listno=93"], ["知識", "工商融資是什麼？企業資金周轉、申請方式、優點與常見問題（2026 最新完整指南）", "台中", "https://23802400.com.tw/news.php?listno=94"], ["知識", "台中債務整合｜多筆款項怎麼整理？先了解適合自己的資金規劃方式", "台中", "https://23802400.com.tw/news.php?listno=95"], ["知識", "轉貸降息是什麼？一次了解貸款轉貸、降低利率、月付金與債務整合", "台中", "https://23802400.com.tw/news.php?listno=96"], ["知識", "車子已經有貸款，還能再借嗎？有車貸也可以先評估", "台中", "https://23802400.com.tw/news.php?listno=97"], ["方案介紹", "台中企業融資｜企業週轉・營運資金・設備採購", "台中", "https://23802400.com.tw/news.php?listno=98"], ["知識", "名牌包、3C精品到底適合典當還是買賣？10個常見Q&A一次搞懂", "台中", "https://23802400.com.tw/news.php?listno=99"], ["知識", "台中南屯機車借款｜機車免留車評估與常見問題", "台中", "https://23802400.com.tw/news.php?listno=100"], ["方案介紹", "借錯地方太可怕！桃園星展融資當舖合法經營、政府立案", "桃園", "http://xz3610022.com.tw/news.php?listno=1"], ["節慶公告", "歡慶開幕", "桃園", "http://xz3610022.com.tw/news.php?listno=3"], ["方案介紹", "桃園優質當舖！合法立案，有工作來就借！", "桃園", "http://xz3610022.com.tw/news.php?listno=4"], ["方案介紹", "星展當舖 汽機車借款方案", "桃園", "http://xz3610022.com.tw/news.php?listno=5"], ["知識", "當舖借款常見Q&A", "桃園", "http://xz3610022.com.tw/news.php?listno=6"], ["方案介紹", "星展融資好評不斷！", "桃園", "http://xz3610022.com.tw/news.php?listno=7"], ["方案介紹", "年終大優惠", "桃園", "http://xz3610022.com.tw/news.php?listno=8"], ["方案介紹", "新的一年新的優惠！", "桃園", "http://xz3610022.com.tw/news.php?listno=9"], ["節慶公告", "來「典」福氣，金蛇送暖過好年！", "桃園", "http://xz3610022.com.tw/news.php?listno=10"], ["節慶公告", "元宵加碼！圓滿財運來！", "桃園", "http://xz3610022.com.tw/news.php?listno=11"], ["節慶公告", "情人節特輯：你的週轉靈魂伴侶是哪一款？", "桃園", "http://xz3610022.com.tw/news.php?listno=12"], ["方案介紹", "年度最強活動來囉！", "桃園", "http://xz3610022.com.tw/news.php?listno=13"], ["方案介紹", "舊客回鍋優惠", "桃園", "http://xz3610022.com.tw/news.php?listno=14"], ["知識", "愛車不是只能載你出門，也能陪你做好資金規劃！", "桃園", "http://xz3610022.com.tw/news.php?listno=15"], ["節慶公告", "端午節快樂", "桃園", "http://xz3610022.com.tw/news.php?listno=16"], ["方案介紹", "公司週轉GO！資金調度不用自己硬衝", "桃園", "http://xz3610022.com.tw/news.php?listno=17"]];
+
+const MAP={"雲林縣": "M189,419L188,419L188,415L190,416L189,419ZM182,421L180,418L182,416L183,417L182,421ZM174,428L171,431L167,430L166,432L166,435L162,435L160,433L164,429L178,420L180,421L181,423L178,423L176,425L174,428ZM315,400L314,402L315,403L315,408L312,410L310,408L307,408L304,409L302,408L298,409L297,407L298,404L293,405L291,406L282,406L278,404L274,404L270,400L268,396L267,394L263,396L262,395L258,396L255,396L252,398L246,396L242,398L241,400L238,401L236,404L231,404L231,408L226,411L223,411L222,414L219,416L218,418L216,418L215,415L212,416L213,422L212,423L208,424L202,422L199,423L196,422L192,421L193,418L190,414L191,400L190,398L192,390L193,390L195,383L199,379L197,378L198,371L199,366L197,366L196,363L197,363L199,357L198,355L203,352L206,351L208,348L207,347L209,346L212,347L215,349L226,352L237,351L239,350L248,350L252,350L256,352L263,355L269,356L277,356L286,359L294,359L296,360L299,367L299,371L296,372L296,377L298,383L297,386L295,391L294,394L295,398L297,395L299,396L298,399L300,400L305,400L307,398L310,399L312,396L315,398L315,400Z", "桃園市": "M431,54L431,55L433,57L434,56L435,58L440,59L443,61L445,61L446,66L451,65L454,66L453,68L456,69L456,74L458,76L455,77L456,81L449,86L444,85L441,86L441,88L441,92L438,95L440,98L438,100L440,101L439,104L442,105L444,105L444,108L446,110L444,111L446,113L445,116L450,118L454,116L456,116L459,118L460,121L461,121L464,124L464,128L466,130L461,134L461,135L463,142L466,148L472,150L471,152L473,156L468,156L466,159L467,161L464,164L462,171L459,172L456,174L453,176L450,174L448,172L447,168L449,165L447,165L446,162L446,157L443,156L443,154L441,152L439,150L436,151L435,150L436,145L434,142L436,137L435,135L430,133L426,131L427,129L424,127L423,125L418,127L417,124L415,125L414,122L408,120L409,119L404,116L406,113L404,108L401,108L400,109L394,107L395,104L391,105L389,104L387,104L384,102L384,99L384,96L380,93L376,94L373,93L372,94L369,94L370,92L372,90L374,86L374,83L377,78L382,71L389,68L391,66L397,63L408,61L416,56L423,54L426,52L431,54Z", "台東縣": "M477,622L478,625L476,625L475,623L471,622L472,619L470,616L469,614L476,615L479,614L479,618L477,622ZM476,440L472,449L471,455L470,464L469,468L466,469L464,472L462,476L459,487L460,488L458,491L455,493L455,498L458,502L456,507L456,510L458,512L456,514L455,514L453,517L449,518L445,525L444,529L443,532L442,536L441,537L438,545L435,550L432,551L428,561L427,562L424,568L422,568L421,572L419,571L415,572L412,575L411,580L412,581L414,588L410,589L410,594L408,597L405,599L399,605L393,608L388,610L384,615L379,617L376,621L374,628L374,635L368,640L366,644L363,655L360,665L355,679L354,682L352,688L351,689L350,694L349,697L349,707L350,714L346,717L344,718L342,715L338,714L333,710L330,711L329,707L327,703L325,702L325,700L328,699L329,697L328,694L326,691L323,691L322,688L320,688L318,686L319,683L320,681L320,680L321,677L322,676L325,676L327,674L324,668L325,667L321,665L319,665L320,662L319,660L322,658L322,655L320,653L319,648L317,644L317,640L319,639L318,635L320,632L320,630L321,626L327,618L328,614L327,611L331,612L334,610L337,610L340,606L347,606L350,601L349,594L351,592L351,586L349,584L344,583L342,580L343,577L344,573L342,572L343,570L342,568L338,568L336,562L337,561L334,555L335,552L334,550L336,547L336,545L342,539L342,534L346,532L347,530L344,527L348,520L348,515L348,513L348,509L346,506L350,504L350,500L353,499L353,498L352,495L353,492L353,488L354,486L356,484L359,484L366,476L369,476L374,473L378,472L380,471L384,474L385,476L385,479L388,487L391,487L394,489L399,489L401,494L404,494L406,493L409,492L412,494L413,497L414,500L416,505L416,507L420,508L422,511L424,510L428,514L427,517L429,518L432,516L436,515L438,515L440,513L439,509L441,506L438,503L440,500L442,500L445,492L445,491L447,489L446,487L448,484L447,482L451,478L451,472L453,469L454,467L456,466L456,464L461,458L458,457L456,452L458,449L460,444L463,441L464,441L466,438L469,439L471,439L473,441L476,440ZM479,755L477,752L478,751L480,752L484,752L491,751L492,755L493,756L490,759L492,761L498,766L497,770L492,770L492,768L488,765L484,764L481,761L478,757L479,755Z", "新北市": "M473,156L471,152L472,150L466,148L463,142L461,135L461,134L466,130L464,128L464,124L461,121L460,121L459,118L456,116L454,116L450,118L445,116L446,113L444,111L446,110L444,108L444,105L442,105L439,104L440,101L438,100L440,98L438,95L441,92L441,88L441,86L444,85L449,86L456,81L455,77L458,76L456,74L456,69L453,68L454,66L451,65L446,66L445,61L443,61L440,59L435,58L434,56L433,57L431,55L431,54L436,52L437,52L442,52L445,51L453,47L456,45L459,42L457,40L458,37L460,36L463,31L464,30L466,24L471,22L473,19L480,15L483,15L486,13L490,13L491,12L494,12L502,17L505,21L505,25L507,27L509,27L509,31L513,34L518,33L518,34L516,37L518,39L521,40L514,45L510,46L508,47L505,47L504,50L507,51L508,57L510,59L519,65L522,65L526,68L528,68L532,67L532,67L535,64L532,62L531,56L534,53L538,55L540,54L541,52L541,49L545,50L544,52L546,53L549,51L554,52L562,52L565,54L566,56L564,61L566,65L568,66L567,70L568,73L571,76L578,75L582,76L584,78L583,80L581,80L579,82L575,84L574,83L570,83L568,85L564,86L559,89L555,90L553,89L550,90L549,91L548,94L551,98L547,102L544,103L543,102L536,106L537,109L535,112L534,111L532,113L528,114L526,114L516,121L517,123L514,123L513,122L511,124L508,123L508,124L504,124L503,128L500,128L497,129L498,133L496,137L497,138L497,143L495,145L494,144L492,146L486,148L485,152L482,153L480,153L475,156L473,156ZM483,84L484,82L488,85L490,89L493,88L497,90L502,88L500,86L498,86L498,83L497,80L498,77L499,76L503,76L505,75L512,75L512,74L509,74L503,71L502,69L503,67L501,66L504,61L504,58L497,54L499,49L497,48L496,43L493,42L494,40L494,36L492,36L490,32L488,33L486,37L482,39L481,42L478,41L474,46L473,46L468,52L468,55L470,57L475,58L478,61L478,64L478,69L474,72L475,77L476,78L479,76L481,76L483,78L484,80L483,84Z", "台北市": "M483,84L484,80L483,78L481,76L479,76L476,78L475,77L474,72L478,69L478,64L478,61L475,58L470,57L468,55L468,52L473,46L474,46L478,41L481,42L482,39L486,37L488,33L490,32L492,36L494,36L494,40L493,42L496,43L497,48L499,49L497,54L504,58L504,61L501,66L503,67L502,69L503,71L509,74L512,74L512,75L505,75L503,76L499,76L498,77L497,80L498,83L498,86L500,86L502,88L497,90L493,88L490,89L488,85L484,82L483,84Z", "台南市": "M299,489L299,490L296,494L295,497L296,498L294,501L291,503L290,506L288,507L285,512L285,514L282,519L282,520L278,525L275,526L267,534L263,537L262,540L258,540L256,545L255,545L252,551L249,560L247,561L245,558L241,559L240,562L237,563L235,566L231,566L229,563L227,564L220,562L219,565L216,563L215,565L212,563L210,562L210,560L207,561L202,559L204,553L207,553L207,550L211,550L211,545L214,546L213,543L212,541L209,540L209,538L207,534L208,531L212,528L213,525L211,525L208,523L204,523L200,521L199,523L196,521L195,520L192,520L184,520L182,521L177,527L174,531L172,530L172,527L168,524L168,517L170,514L174,508L176,498L178,492L178,486L180,486L182,473L183,472L185,466L186,462L192,467L192,468L197,470L199,474L201,471L204,473L208,472L211,465L215,464L217,462L217,460L219,460L221,460L221,456L223,454L227,454L227,452L231,452L235,448L241,448L247,445L252,447L253,445L261,449L262,451L264,450L266,451L263,453L265,456L267,456L269,459L267,460L268,462L270,462L274,463L275,465L271,469L272,473L271,474L271,478L273,482L273,483L270,485L272,487L275,488L278,490L280,490L283,491L285,489L287,488L290,489L293,488L299,489ZM174,531L177,527L182,521L184,520L192,520L195,520L196,521L199,523L200,521L204,523L208,523L211,525L213,525L212,528L208,531L207,534L209,538L209,540L212,541L213,543L214,546L211,545L211,550L207,550L207,553L204,553L202,559L198,561L198,556L197,553L194,546L190,541L184,536L177,532L174,531Z", "台中市": "M292,209L296,212L298,216L300,217L304,222L306,224L307,226L310,228L315,230L322,236L326,237L331,238L336,244L342,244L345,243L352,243L355,241L354,234L358,232L362,232L366,234L368,233L370,235L373,234L375,239L379,242L381,243L383,242L383,239L389,236L390,237L392,237L394,234L397,234L398,232L401,228L407,228L408,225L412,223L413,219L415,219L417,223L420,222L421,219L423,217L423,213L426,212L428,212L436,211L438,209L440,211L440,219L443,221L446,220L448,221L450,226L452,226L454,224L464,222L465,224L466,224L467,226L464,228L463,230L463,235L463,236L461,239L457,240L456,242L452,246L453,252L449,252L446,254L446,256L444,259L441,257L434,256L433,258L431,258L428,256L428,254L426,254L423,259L422,260L418,258L416,259L413,259L410,262L407,258L406,261L403,261L400,265L394,265L392,266L390,270L384,273L383,275L382,274L376,274L374,275L372,281L370,283L366,284L364,283L361,281L357,285L355,286L350,284L349,288L347,290L346,290L347,287L345,284L342,284L341,282L339,282L337,284L336,289L336,294L331,296L330,298L326,305L324,307L323,308L318,311L315,308L312,308L310,309L304,307L299,304L297,304L293,302L292,299L293,295L291,291L290,287L282,286L277,284L273,281L271,278L272,276L268,267L263,265L264,263L260,262L261,259L264,252L266,250L269,243L270,242L272,238L275,240L277,238L277,234L279,229L285,220L286,216L289,214L292,209ZM320,260L319,263L317,264L316,266L309,268L307,266L308,264L301,264L301,263L298,262L295,264L287,261L285,266L287,267L284,271L284,272L282,277L287,281L291,282L292,284L300,286L300,285L305,283L306,282L309,282L311,277L308,276L310,273L314,274L319,273L320,274L323,274L324,272L328,272L330,272L329,268L330,265L329,264L323,261L320,260ZM320,260L323,261L329,264L330,265L329,268L330,272L328,272L324,272L323,274L320,274L319,273L314,274L310,273L308,276L311,277L309,282L306,282L305,283L300,285L300,286L292,284L291,282L287,281L282,277L284,272L284,271L287,267L285,266L287,261L295,264L298,262L301,263L301,264L308,264L307,266L309,268L316,266L317,264L319,263L320,260Z", "屏東縣": "M237,696L235,696L238,692L238,690L241,689L243,690L243,692L237,696ZM250,661L251,656L250,651L252,645L253,644L254,641L255,636L255,632L253,631L252,627L253,626L253,618L254,613L256,610L257,605L257,594L259,586L260,580L261,578L268,580L271,579L278,580L282,576L288,570L292,569L297,567L298,569L300,568L300,573L303,574L304,572L306,572L310,568L314,568L318,570L320,572L325,578L328,577L328,574L330,575L334,572L337,572L340,575L341,573L343,577L342,580L344,583L349,584L351,586L351,592L349,594L350,601L347,606L340,606L337,610L334,610L331,612L327,611L328,614L327,618L321,626L320,630L320,632L318,635L319,639L317,640L317,644L319,648L320,653L322,655L322,658L319,660L320,662L319,665L321,665L325,667L324,668L327,674L325,676L322,676L321,677L320,680L320,681L319,683L318,686L320,688L322,688L323,691L326,691L328,694L329,697L328,699L325,700L325,702L327,703L329,707L330,711L333,710L338,714L342,715L344,718L346,717L350,714L350,717L349,720L350,724L349,725L349,730L349,736L350,738L348,740L349,746L351,746L350,749L349,751L349,760L351,763L348,764L348,766L346,768L345,771L343,772L339,773L338,782L342,790L344,793L342,794L340,793L340,790L337,789L334,786L332,786L329,784L326,783L322,780L320,780L318,783L318,786L317,789L314,789L311,786L311,778L312,777L310,772L308,771L306,766L306,763L308,761L308,758L310,756L309,751L312,749L311,742L309,740L308,737L309,736L307,730L305,725L306,723L302,716L298,712L298,709L296,704L296,701L294,697L289,692L286,687L283,684L277,679L260,670L256,668L254,664L254,663L250,661Z", "南投縣": "M444,259L445,262L445,264L440,265L436,269L432,270L432,274L431,279L434,280L438,284L441,284L440,287L439,289L440,291L437,294L435,296L434,296L431,298L432,302L430,305L428,309L427,312L427,316L429,316L430,318L429,325L430,328L430,331L427,333L428,337L428,340L425,341L424,344L422,347L421,354L420,355L420,360L415,363L415,365L420,369L422,377L422,382L421,385L421,388L419,394L419,396L417,399L417,402L415,403L412,402L410,405L409,406L404,406L404,408L406,410L405,412L402,413L404,415L403,419L400,422L397,421L394,421L392,420L391,422L386,421L385,426L383,427L383,428L380,431L384,434L382,437L379,438L375,440L374,438L375,437L373,434L372,434L366,433L363,432L361,433L358,432L357,432L354,431L348,431L346,433L343,432L338,432L335,429L334,421L331,417L332,413L334,411L334,408L335,406L332,402L330,403L325,402L322,400L320,399L315,400L315,398L312,396L310,399L307,398L305,400L300,400L298,399L299,396L297,395L295,398L294,394L295,391L297,386L298,383L296,377L296,372L299,371L299,367L296,360L301,358L304,355L303,352L298,354L295,351L293,347L291,347L293,343L292,341L295,334L294,333L295,328L294,327L295,325L293,322L295,322L297,319L298,314L295,312L296,308L303,309L304,307L310,309L312,308L315,308L318,311L323,308L324,307L326,305L330,298L331,296L336,294L336,289L337,284L339,282L341,282L342,284L345,284L347,287L346,290L347,290L349,288L350,284L355,286L357,285L361,281L364,283L366,284L370,283L372,281L374,275L376,274L382,274L383,275L384,273L390,270L392,266L394,265L400,265L403,261L406,261L407,258L410,262L413,259L416,259L418,258L422,260L423,259L426,254L428,254L428,256L431,258L433,258L434,256L441,257L444,259Z", "苗栗縣": "M426,212L423,213L423,217L421,219L420,222L417,223L415,219L413,219L412,223L408,225L407,228L401,228L398,232L397,234L394,234L392,237L390,237L389,236L383,239L383,242L381,243L379,242L375,239L373,234L370,235L368,233L366,234L362,232L358,232L354,234L355,241L352,243L345,243L342,244L336,244L331,238L326,237L322,236L315,230L310,228L307,226L306,224L304,222L300,217L298,216L296,212L292,209L294,208L301,199L302,196L306,190L308,184L310,180L311,176L314,171L316,170L321,169L322,163L325,158L333,157L336,156L337,154L342,149L343,144L346,141L349,142L352,140L354,145L358,147L361,147L362,148L366,147L366,150L364,153L367,153L367,155L371,160L374,160L373,162L377,163L378,165L381,166L383,169L385,168L387,170L389,175L388,177L386,181L385,182L389,186L388,189L386,190L387,196L390,195L392,196L398,193L400,194L402,193L403,194L407,195L409,194L411,194L414,193L419,194L418,196L421,198L423,202L426,204L427,206L426,209L426,212Z", "基隆市": "M541,49L541,52L540,54L538,55L534,53L531,56L532,62L535,64L532,67L532,67L528,68L526,68L522,65L519,65L510,59L508,57L507,51L504,50L505,47L508,47L510,46L514,45L521,40L521,43L524,42L529,44L532,43L535,45L536,46L541,49Z", "高雄市": "M250,661L248,661L245,660L237,654L240,649L244,647L245,644L244,640L242,639L242,638L239,636L233,636L230,636L229,633L232,631L232,628L234,626L234,622L231,619L232,616L230,616L229,612L227,610L230,607L233,603L233,599L230,597L229,602L228,601L227,602L224,603L222,601L220,601L219,602L217,603L215,605L210,596L206,585L202,573L201,570L198,561L202,559L207,561L210,560L210,562L212,563L215,565L216,563L219,565L220,562L227,564L229,563L231,566L235,566L237,563L240,562L241,559L245,558L247,561L249,560L252,551L255,545L256,545L258,540L262,540L263,537L267,534L275,526L278,525L282,520L282,519L285,514L285,512L288,507L290,506L291,503L294,501L296,498L295,497L296,494L299,490L299,489L298,483L296,482L297,476L296,473L300,472L302,474L307,475L309,474L309,471L311,470L315,470L315,469L319,466L321,463L321,461L326,462L327,459L331,456L336,454L336,452L340,446L340,444L343,443L348,440L351,436L353,435L356,436L358,434L361,434L363,432L366,433L372,434L373,434L375,437L374,438L375,440L378,443L377,447L373,452L369,455L369,458L372,459L374,461L376,460L377,462L382,466L381,469L378,471L378,472L374,473L369,476L366,476L359,484L356,484L354,486L353,488L353,492L352,495L353,498L353,499L350,500L350,504L346,506L348,509L348,513L348,515L348,520L344,527L347,530L346,532L342,534L342,539L336,545L336,547L334,550L335,552L334,555L337,561L336,562L338,568L342,568L343,570L342,572L344,573L343,577L341,573L340,575L337,572L334,572L330,575L328,574L328,577L325,578L320,572L318,570L314,568L310,568L306,572L304,572L303,574L300,573L300,568L298,569L297,567L292,569L288,570L282,576L278,580L271,579L268,580L261,578L260,580L259,586L257,594L257,605L256,610L254,613L253,618L253,626L252,627L253,631L255,632L255,636L254,641L253,644L252,645L250,651L251,656L250,661ZM237,654L232,650L227,645L228,644L225,641L216,629L216,627L214,622L214,618L219,613L218,608L216,610L215,605L217,603L219,602L220,601L222,601L224,603L227,602L228,601L229,602L230,597L233,599L233,603L230,607L227,610L229,612L230,616L232,616L231,619L234,622L234,626L232,628L232,631L229,633L230,636L233,636L239,636L242,638L242,639L244,640L245,644L244,647L240,649L237,654Z", "宜蘭縣": "M575,118L570,118L571,115L573,115L575,118ZM535,238L532,238L528,236L522,235L519,234L517,234L516,232L514,233L512,230L508,230L505,225L503,226L502,231L499,235L498,238L490,236L489,234L486,233L485,233L482,232L477,232L474,230L470,229L467,226L466,224L465,224L464,222L454,224L452,226L450,226L448,221L446,220L443,221L440,219L440,211L438,209L440,205L442,203L444,199L447,199L450,196L450,193L452,193L454,190L456,189L455,186L455,183L457,180L458,179L456,174L459,172L462,171L464,164L467,161L466,159L468,156L473,156L475,156L480,153L482,153L485,152L486,148L492,146L494,144L495,145L497,143L497,138L496,137L498,133L497,129L500,128L503,128L504,124L508,124L508,123L511,124L513,122L514,123L517,123L516,121L526,114L528,114L532,113L534,111L535,112L537,109L536,106L543,102L544,103L547,102L551,98L548,94L549,91L550,90L553,89L555,90L559,89L564,86L568,85L570,83L574,83L575,84L573,84L567,88L565,91L560,94L558,96L558,99L554,103L548,110L545,120L544,127L544,136L546,142L548,146L548,154L549,161L552,168L554,171L553,172L554,176L555,176L555,179L556,188L555,189L549,191L549,196L550,196L551,199L547,203L544,204L545,206L543,208L540,211L539,215L538,219L538,225L534,234L535,238Z", "花蓮縣": "M378,472L378,471L381,469L382,466L377,462L376,460L374,461L372,459L369,458L369,455L373,452L377,447L378,443L375,440L379,438L382,437L384,434L380,431L383,428L383,427L385,426L386,421L391,422L392,420L394,421L397,421L400,422L403,419L404,415L402,413L405,412L406,410L404,408L404,406L409,406L410,405L412,402L415,403L417,402L417,399L419,396L419,394L421,388L421,385L422,382L422,377L420,369L415,365L415,363L420,360L420,355L421,354L422,347L424,344L425,341L428,340L428,337L427,333L430,331L430,328L429,325L430,318L429,316L427,316L427,312L428,309L430,305L432,302L431,298L434,296L435,296L437,294L440,291L439,289L440,287L441,284L438,284L434,280L431,279L432,274L432,270L436,269L440,265L445,264L445,262L444,259L446,256L446,254L449,252L453,252L452,246L456,242L457,240L461,239L463,236L463,235L463,230L464,228L467,226L470,229L474,230L477,232L482,232L485,233L486,233L489,234L490,236L498,238L499,235L502,231L503,226L505,225L508,230L512,230L514,233L516,232L517,234L519,234L522,235L528,236L532,238L535,238L534,241L531,243L529,247L528,250L525,254L523,255L520,259L514,263L511,266L510,269L511,273L512,276L511,280L509,283L505,286L502,291L501,294L502,300L504,303L507,306L508,309L507,311L506,310L505,313L502,315L499,321L500,326L499,330L499,337L498,343L495,350L492,356L492,361L492,366L490,373L488,374L487,377L488,380L487,385L486,390L485,391L483,396L483,403L482,408L479,413L478,422L478,427L480,429L478,433L476,440L473,441L471,439L469,439L466,438L464,441L463,441L460,444L458,449L456,452L458,457L461,458L456,464L456,466L454,467L453,469L451,472L451,478L447,482L448,484L446,487L447,489L445,491L445,492L442,500L440,500L438,503L441,506L439,509L440,513L438,515L436,515L432,516L429,518L427,517L428,514L424,510L422,511L420,508L416,507L416,505L414,500L413,497L412,494L409,492L406,493L404,494L401,494L399,489L394,489L391,487L388,487L385,479L385,476L384,474L380,471L378,472Z", "新竹縣": "M369,94L372,94L373,93L376,94L380,93L384,96L384,99L384,102L387,104L389,104L391,105L395,104L394,107L400,109L401,108L404,108L406,113L404,116L409,119L408,120L414,122L415,125L417,124L418,127L423,125L424,127L427,129L426,131L430,133L435,135L436,137L434,142L436,145L435,150L436,151L439,150L441,152L443,154L443,156L446,157L446,162L447,165L449,165L447,168L448,172L450,174L453,176L456,174L458,179L457,180L455,183L455,186L456,189L454,190L452,193L450,193L450,196L447,199L444,199L442,203L440,205L438,209L436,211L428,212L426,212L426,209L427,206L426,204L423,202L421,198L418,196L419,194L414,193L411,194L409,194L407,195L403,194L402,193L400,194L398,193L392,196L390,195L387,196L386,190L388,189L389,186L385,182L386,181L388,177L389,175L387,170L385,168L383,169L381,166L378,165L377,163L373,162L374,160L371,160L367,155L367,153L364,153L366,150L366,147L362,148L361,147L358,147L359,143L360,139L362,140L365,136L365,134L367,135L369,134L369,132L370,131L374,133L376,136L379,135L378,130L376,128L376,125L372,121L362,119L358,114L358,112L360,109L362,105L363,103L364,100L368,94L369,94Z", "新竹市": "M358,114L362,119L372,121L376,125L376,128L378,130L379,135L376,136L374,133L370,131L369,132L369,134L367,135L365,134L365,136L362,140L360,139L359,143L358,147L354,145L352,140L349,142L346,141L350,136L349,134L349,129L351,122L356,116L358,114Z", "嘉義縣": "M299,489L293,488L290,489L287,488L285,489L283,491L280,490L278,490L275,488L272,487L270,485L273,483L273,482L271,478L271,474L272,473L271,469L275,465L274,463L270,462L268,462L267,460L269,459L267,456L265,456L263,453L266,451L264,450L262,451L261,449L253,445L252,447L247,445L241,448L235,448L231,452L227,452L227,454L223,454L221,456L221,460L219,460L217,460L217,462L215,464L211,465L208,472L204,473L201,471L199,474L197,470L192,468L192,467L186,462L187,459L190,454L191,455L192,452L194,452L196,450L195,447L194,448L192,445L193,442L192,440L194,438L192,435L191,432L194,429L194,428L187,428L186,426L186,422L188,421L191,422L192,421L196,422L199,423L202,422L208,424L212,423L213,422L212,416L215,415L216,418L218,418L219,416L222,414L223,411L226,411L231,408L231,404L236,404L238,401L241,400L242,398L246,396L252,398L255,396L258,396L262,395L263,396L267,394L268,396L270,400L274,404L278,404L282,406L291,406L293,405L298,404L297,407L298,409L302,408L304,409L307,408L310,408L312,410L315,408L315,403L314,402L315,400L320,399L322,400L325,402L330,403L332,402L335,406L334,408L334,411L332,413L331,417L334,421L335,429L338,432L343,432L346,433L348,431L354,431L357,432L358,432L361,433L363,432L361,434L358,434L356,436L353,435L351,436L348,440L343,443L340,444L340,446L336,452L336,454L331,456L327,459L326,462L321,461L321,463L319,466L315,469L315,470L311,470L309,471L309,474L307,475L302,474L300,472L296,473L297,476L296,482L298,483L299,489ZM244,434L248,434L248,435L252,434L254,439L256,438L260,434L262,434L264,436L265,436L268,431L267,428L264,427L263,424L261,424L259,426L255,421L253,422L252,424L249,424L248,426L246,425L244,428L245,432L244,434Z", "嘉義市": "M244,434L245,432L244,428L246,425L248,426L249,424L252,424L253,422L255,421L259,426L261,424L263,424L264,427L267,428L268,431L265,436L264,436L262,434L260,434L256,438L254,439L252,434L248,435L248,434L244,434Z", "彰化縣": "M296,360L294,359L286,359L277,356L269,356L263,355L256,352L252,350L248,350L239,350L237,351L226,352L215,349L212,347L216,342L218,341L219,341L222,339L228,325L225,324L229,318L230,313L235,313L235,310L239,301L244,299L245,297L241,297L241,293L245,291L251,291L252,289L253,283L249,283L248,287L244,286L246,282L248,280L254,274L258,274L258,272L263,265L268,267L272,276L271,278L273,281L277,284L282,286L290,287L291,291L293,295L292,299L293,302L297,304L299,304L304,307L303,309L296,308L295,312L298,314L297,319L295,322L293,322L295,325L294,327L295,328L294,333L295,334L292,341L293,343L291,347L293,347L295,351L298,354L303,352L304,355L301,358L296,360Z", "澎湖縣": "M39,494L37,491L43,490L44,491L44,494L42,494L39,496L39,494ZM78,368L79,370L78,372L76,371L78,368ZM91,481L94,480L92,484L90,483L91,481ZM54,453L55,450L58,451L57,457L57,459L53,459L55,456L54,453ZM17,448L18,446L20,447L20,448L17,448ZM61,456L64,454L64,456L61,456ZM73,388L71,388L69,390L67,389L64,393L64,395L59,396L60,398L61,402L58,404L59,411L55,410L54,411L49,411L52,408L54,409L56,407L56,405L54,403L56,402L58,399L56,398L56,395L58,392L62,394L64,393L67,389L67,387L70,386L73,385L75,386L76,385L79,388L79,391L77,392L77,396L80,398L79,402L84,404L87,402L88,403L90,405L94,406L94,410L96,413L93,414L92,411L87,412L83,414L80,417L78,419L78,424L76,423L71,424L71,421L78,416L77,414L75,413L71,415L73,411L70,408L69,406L71,406L74,408L76,410L76,406L78,406L77,402L78,400L76,399L77,397L74,397L76,394L73,390L73,388Z"};
+/* ===== v5：北中部地圖＋上方門市照片 ===== */
+const MT={s:1.25,x:34,y:200};
+const mp=([x,y])=>[x*MT.s+MT.x,y*MT.s+MT.y];
+const CARD_ORDER=['changhua','taichung','miaoli','taoyuan','luzhou'];
+function mapSVG(){
+  const has=new Set(BRANCHES.map(b=>b.county));
+  const counties=Object.entries(MAP).map(([n,d])=>`<path class="county ${has.has(n)?'has':'other'}" data-c="${n}" d="${d}"/>`).join('');
+  const W=176,G=24,X0=(1000-(W*5+G*4))/2;
+  let cards='',lines='',flags='';
+  CARD_ORDER.forEach((slug,i)=>{const b=br(slug),cx=X0+i*(W+G),[px,py]=mp(PINS[slug]);
+    const bx=cx+W/2,by=150;
+    lines+=`<path class="ldr" data-s="${slug}" d="M${bx} ${by} C ${bx} ${by+90}, ${px} ${py-140}, ${px} ${py-40}"/>`;
+    cards+=`<g class="pcard" data-s="${slug}" transform="translate(${cx},0)"><g class="rise" style="animation-delay:${.3+i*.15}s"><rect class="pc-bg" width="${W}" height="150" rx="16"/><clipPath id="cp-${slug}"><rect x="6" y="6" width="${W-12}" height="100" rx="11"/></clipPath>${b.hero?`<image href="${b.hero}" x="6" y="6" width="${W-12}" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${slug})"/>`:''}<text class="pc-t" x="${W/2}" y="128" text-anchor="middle">${b.name}</text><circle class="pc-dot" cx="${W/2}" cy="150" r="4"/></g></g>`;
+    flags+=`<g class="flag" data-s="${slug}" transform="translate(${px},${py})"><circle class="pulse" r="10"/><g class="drop" style="animation-delay:${.2+i*.15}s"><ellipse class="base" rx="4" ry="2"/><line class="pole" x1="0" y1="0" x2="0" y2="-40"/><path class="cloth" d="M0 -40 L22 -33 L0 -25Z" transform="translate(1,0)"/></g></g>`;});
+  return `<div class="mapwrap"><div class="twmap rv" id="twmap"><svg viewBox="0 -10 1000 640" role="img" aria-label="星展典當機構北中部據點地圖">
+    <defs><linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fadeM"><rect x="0" y="150" width="1000" height="490" fill="url(#fadeG)"/></mask></defs>
+    <g mask="url(#fadeM)"><g transform="translate(${MT.x},${MT.y}) scale(${MT.s})">${counties}</g></g>${lines}${flags}${cards}</svg><div class="tip" id="tip"></div></div>
+    <div class="pstrip">${CARD_ORDER.slice().reverse().map(s=>{const b=br(s);return `<a href="#/locations/${b.slug}"><img class="av" src="${b.avatar}" alt="${b.name}門面"><b><em class="d-only">${b.name}</em><em class="m-only2">${b.short}店</em></b><span>${b.rating?`★ ${b.rating}・`:''}${b.city.slice(0,3)}</span></a>`}).join('')}</div></div>`;
+}
+
+
+/* ===== 流當品專區（示意商品，正式版由各店上架） ===== */
+const FORFEIT=[
+ {n:'ROLEX Datejust 鑽面兩色金',d:'盒單齊全・九成新',img:'img/f0.jpg',b:'taichung'},
+ {n:'GUCCI GG Marmont 相機包',d:'附防塵袋・九成新',img:'img/f1.jpg',b:'luzhou'},
+ {n:'18K 金粗鏈手鍊',d:'附鑑定證書',img:'img/f2.jpg',b:'changhua'},
+ {n:'iPhone Pro 256G 太空灰',d:'功能正常・電池 92%',img:'img/f3.jpg',b:'taoyuan'},
+ {n:'Vespa 偉士牌 125',d:'2022 年・里程 6,800 公里',img:'img/f4.jpg',b:'miaoli'},
+ {n:'K 金鑽石戒指 三入',d:'附原廠盒',img:'img/f5.jpg',b:'taichung'},
+ {n:'ROLEX Datejust 41 巧克力面',d:'2021 年・保養紀錄完整',img:'img/f6.jpg',b:'luzhou'},
+ {n:'Lady Dior 菱格紋手提包',d:'中號・金釦',img:'img/f7.jpg',b:'changhua'}];
+function forfeitCards(list){return `<div class="ff">${list.map((x,i)=>{const b=br(x.b);return `<a class="ffc rv d${i%3+1}" href="#/locations/${b.slug}"><div class="ffi"><img src="${x.img}" alt="${x.n}" loading="lazy"><em>示意圖</em></div><div class="fft"><span class="ffb">${b.short}店</span><b>${x.n}</b><p>${x.d}</p><span class="ffp">價格請洽門市</span></div></a>`}).join('')}</div>`}
+function forfeitSec(slug){const list=slug?FORFEIT.filter(x=>x.b===slug).concat(FORFEIT.filter(x=>x.b!==slug)).slice(0,4):FORFEIT.slice(0,8);const b=slug&&br(slug);
+  return `<section class="ffsec"><div class="wrap">
+    <div class="ffh rv"><h2>${slug?`${b.short}店流當品專區`:'每一件好物，都曾陪某個人走過一段路'}</h2><p>${slug?`${b.name}定期釋出的流當精品，皆經專業鑑定，歡迎到店賞看。`:'流當精品經專業鑑定，以合理的價格釋出，讓它們繼續陪伴下一個人。'}</p></div>
+    ${forfeitCards(list)}
+    <p class="ffnote">${ph('商品與照片皆為示意（取自 Unsplash 免費圖庫），正式版由各店後台上架、即時更新')}</p>
+  </div></section>`}
+
+/* 精簡服務列 */
+function svcBar(){return `<div class="svcbar">${SERVICES.map(s=>`<a href="#/services/${s.slug}" title="${s.name}">${icon(s.ico)}<span>${s.name}</span></a>`).join('')}</div>`}
+
+/* 全台縣市 → 最近分店 */
+const COUNTIES=[['基隆市','luzhou'],['台北市','luzhou'],['新北市','luzhou'],['桃園市','taoyuan'],['新竹市','taoyuan'],['新竹縣','taoyuan'],['苗栗縣','miaoli'],['台中市','taichung'],['彰化縣','changhua'],['南投縣','taichung'],['雲林縣','changhua'],['嘉義市','changhua'],['嘉義縣','changhua'],['台南市','changhua'],['高雄市','changhua'],['屏東縣','changhua'],['宜蘭縣','luzhou'],['花蓮縣','luzhou'],['台東縣','taichung'],['澎湖縣','changhua'],['金門縣','luzhou'],['連江縣','luzhou']];
+const AMTS=['10 萬以下','10–50 萬','50–200 萬','200 萬以上','還不確定'];
+
+/* 諮詢表單（選單＋自填） */
+function quickEst(){return `<div class="qe rv"><div class="qe-h"><h3>說說你的狀況，我們幫你想辦法</h3><p>留下稱呼和手機，就算聊到一半斷線，顧問也能主動聯絡你。</p></div>
+  <div class="qe-f">
+    <label>你在哪裡<select id="qeArea">${COUNTIES.map(c=>`<option>${c[0]}</option>`).join('')}</select></label>
+    <label>大約需要多少<select id="qeAmt" onchange="$('#qeAmtT').hidden=this.value!=='自己填寫金額';if(!$('#qeAmtT').hidden)$('#qeAmtT').focus()">${AMTS.map(a=>`<option>${a}</option>`).join('')}<option>自己填寫金額</option></select><input id="qeAmtT" placeholder="例如：8 萬" hidden></label>
+    <label>怎麼稱呼你<input id="qeName" placeholder="例如：王先生" autocomplete="name"></label>
+    <label>手機<input id="qePhone" type="tel" inputmode="numeric" placeholder="09xx-xxx-xxx" autocomplete="tel"></label>
+    <div class="qe-line" id="qeLine"><button type="button" class="btn-lineg" onclick="lineBind()"><b>LINE</b> 一鍵綁定，免填資料</button><span class="qe-tip">綁定後，客服也能用 LINE 回覆你</span></div>
+    <p class="qe-err" id="qeErr" hidden></p>
+    <button class="btn btn-gold qe-go" onclick="chatFromEst()">跟客服聊聊 <span class="arr">→</span></button>
+    <p class="qe-pv">資料只用來聯絡你，全程保密，不會轉給第三方。${ph('正式版串接 LINE Login：綁定後取得客戶的 LINE 身分，客服可透過官方帳號回訪')}</p>
+  </div></div>`}
+function lineBind(){CH.line=true;if(!$('#qeName').value)$('#qeName').value='王先生';$('#qeLine').innerHTML='<span class="qe-ok">✓ 已綁定 LINE（示意）・顧問可用 LINE 回覆你</span>';$('#qeErr').hidden=true}
+
+/* ===== 24 小時客服（示意：規則式對話，正式版接客服系統） ===== */
+const CH={need:null,area:null,areaName:null,amt:null,name:'',phone:'',line:false};
+function chatHTML(){return `<button class="chat-fab" id="chatFab" aria-label="24 小時客服"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg><span>客服</span></button>
+<div class="chat" id="chat"><div class="chat-h" onclick="if(!event.target.closest('button'))$('#chatB').scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer"><div><b>星展客服</b><span><i class="dot"></i>24 小時都在，慢慢說沒關係</span></div><button onclick="closeChat()" aria-label="關閉">×</button></div>
+<div class="chat-b" id="chatB"></div><div class="chat-q" id="chatQ"></div>
+<form class="chat-i" onsubmit="event.preventDefault();sendText()"><input id="chatIn" placeholder="想問什麼都可以，直接打字" autocomplete="off"><button>送出</button></form>
+<div class="chat-note">示意版。正式版接入客服系統：深夜由線上客服助理先回覆，再由門市顧問親自接手。</div></div>`}
+const bot=(t,d=1100)=>new Promise(r=>{const B=$('#chatB');const ty=document.createElement('div');ty.className='m bot typing';ty.innerHTML='<i></i><i></i><i></i>';B.appendChild(ty);B.scrollTop=B.scrollHeight;setTimeout(()=>{ty.classList.remove('typing');ty.innerHTML=t;B.scrollTop=B.scrollHeight;r()},d)});
+const me=t=>{const B=$('#chatB');const m=document.createElement('div');m.className='m me';m.textContent=t;B.appendChild(m);B.scrollTop=B.scrollHeight};
+const quick=(opts,fn)=>{$('#chatQ').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');$('#chatQ').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];$('#chatQ').innerHTML='';me(o);fn(o)})};
+let chatStarted=false;
+function openChat(){$('#chat').classList.add('on');$('#chatFab').classList.add('hide');if(!chatStarted){chatStarted=true;askNeed(true)}}
+function closeChat(){$('#chat').classList.remove('on');$('#chatFab').classList.remove('hide')}
+async function askNeed(first){if(first){await bot('您好，這裡是星展客服。',600);await bot('先別急，有什麼狀況都可以慢慢說，我們會一起想辦法。')}await bot('想先了解哪一方面呢？也可以直接打字告訴我。');quick(SERVICES.map(s=>s.name).concat(['我也不知道該怎麼辦']),async o=>{if(o==='我也不知道該怎麼辦'){await bot('沒關係，很多人一開始都是這樣。可以跟我說說現在最讓您煩惱的是什麼嗎？直接打字就好。');return}CH.need=o;askArea()})}
+async function askArea(){CH.need=CH.need||'資金上的問題';await bot('嗯，我了解，謝謝您願意跟我說。');await bot('方便告訴我您在哪個縣市嗎？我幫您找最近、最方便的門市。');quick(COUNTIES.map(c=>c[0]),o=>{CH.areaName=o;CH.area=COUNTIES.find(c=>c[0]===o)[1];askAmt()})}
+async function askAmt(){await bot('大概需要多少呢？不確定也沒關係，到店裡顧問會陪您一起算。也可以直接打字。');quick(AMTS,o=>{CH.amt=o;recommend()})}
+async function recommend(){const b=br(CH.area||'taichung');CH.amt=CH.amt||'還不確定';
+  await bot(`我幫您整理一下：<br>・${CH.need}<br>・${CH.areaName||''}，大約 ${CH.amt}`,1200);
+  await bot(`離您最近的是 <b>${b.name}</b>。店裡的顧問都很有耐心，不會催您，也不會推銷。`,1000);
+  await bot(`<div class="rec">${b.hero?`<img src="${b.hero}" alt="">`:''}<b>${b.name}</b><span>${b.address}</span><div class="rec-a"><a class="btn btn-green" href="#/locations/${b.slug}">加${b.short}門市 LINE，直接跟顧問聊</a><a class="btn btn-line" href="${tel(b.phone)}">打電話 ${b.phone}</a></div></div>`,800);
+  quick(['請顧問打給我','我還有問題想問','先看看門市'],async o=>{if(o==='先看看門市'){go('#/locations/'+b.slug);return}if(o==='我還有問題想問'){await bot('好的，您直接打字問就可以，什麼問題都沒關係。');return}await bot(`<form class="leadf" onsubmit="event.preventDefault();leadDone(this)"><input placeholder="怎麼稱呼您" required><input placeholder="聯絡電話" required><input placeholder="方便接電話的時間（選填）"><button class="btn btn-gold">送出（示意）</button></form>`)})}
+async function leadDone(f){f.querySelectorAll('input,button').forEach(x=>x.disabled=true);await bot(`收到了，謝謝您的信任。${br(CH.area||'taichung').name}的顧問會親自打給您。這段時間如果有任何想問的，隨時回來這裡找我們。（示意版不會真的送出資料）`)}
+const KB=[[/真人|機器人|ai|你是誰/i,'我是星展的線上客服助理，會先陪您把狀況整理清楚；需要細談的部分，門市顧問會親自接手。'],
+ [/利息|利率|月息|費用/,'依《當舖業法》規定計息，月息最低 1%～最高 2.5%，沒有代辦、開辦手續費，提早還清也沒有違約金。實際會依您的狀況評估，簽約前都會講清楚。'],
+ [/留車|押車|開走/,'汽機車多數可以不用留車，車子照常開。還在繳貸款的車也可以先評估看看。'],
+ [/文件|準備|帶什麼|證件/,'基本上帶身分證和擔保品相關證明就可以，例如行照、權狀或支票。跟我說您的情況，我幫您列清楚。'],
+ [/合法|立案|安全|詐騙/,'這個擔心很正常。星展每間門市都是依《當舖業法》合法立案的實體店，字號都公開在門市頁面上。'],
+ [/多久|撥款|當天|速度|急/,'資料齊全的話，多數當天就能處理好。如果很急，可以直接打給最近的門市。'],
+ [/分店|地址|哪裡|最近|電話|line/i,'告訴我您在哪個縣市，我幫您找最近的門市。']];
+async function sendText(){const v=$('#chatIn').value.trim();if(!v) return;$('#chatIn').value='';$('#chatQ').innerHTML='';me(v);
+  const hit=KB.find(k=>k[0].test(v));
+  if(hit){await bot(hit[1]);quick(['幫我找最近的門市','回到一開始'],o=>o==='回到一開始'?askNeed():askArea())}
+  else{if(!CH.need) CH.need=v;await bot('謝謝您跟我說這些。我先記下來，等一下請顧問針對您的狀況好好回覆。');quick(['幫我找最近的門市','請顧問打給我'],o=>{if(o==='請顧問打給我'){CH.area=CH.area||'taichung';bot(`<form class="leadf" onsubmit="event.preventDefault();leadDone(this)"><input placeholder="怎麼稱呼您" required><input placeholder="聯絡電話" required><button class="btn btn-gold">送出（示意）</button></form>`)}else askArea()})}}
+function chatFromEst(){const nm=$('#qeName').value.trim(),ph0=$('#qePhone').value.replace(/[^0-9]/g,''),er=$('#qeErr');
+  if(!CH.line){if(!nm){er.textContent='請留下怎麼稱呼你';er.hidden=false;$('#qeName').focus();return}if(!/^09\d{8}$/.test(ph0)){er.textContent='請填寫 09 開頭的 10 碼手機，或用 LINE 一鍵綁定';er.hidden=false;$('#qePhone').focus();return}}
+  er.hidden=true;CH.name=nm;CH.phone=ph0;const at=$('#qeAmtT').value.trim(),sel=$('#qeAmt').value;CH.amt=(sel==='自己填寫金額'?(at||'還不確定'):sel);CH.areaName=$('#qeArea').value;CH.area=COUNTIES.find(c=>c[0]===CH.areaName)[1];CH.need=null;$('#chat').classList.add('on');$('#chatFab').classList.add('hide');chatStarted=true;$('#chatB').innerHTML='';$('#chatQ').innerHTML='';me(`我是${CH.name||'訪客'}，在${CH.areaName}，大約需要 ${CH.amt}`);(async()=>{await bot(`${CH.name||''}您好，這裡是星展客服，謝謝您願意跟我們說。${CH.line?'您已綁定 LINE，之後顧問也可以直接在 LINE 回覆您。':'如果聊到一半有事先離開也沒關係，顧問會用您留的手機聯絡您。'}`,900);await bot('想先了解是哪一方面的需要呢？點選或直接打字都可以。');quick(SERVICES.map(s=>s.name).concat(['還不確定，想先聊聊']),o=>{CH.need=o;recommend()})})()}
+
+/* ===== 原創背景音樂（Web Audio 即時合成鋼琴＋弦樂，無版權問題；正式版可換授權音檔） ===== */
+let AC=null,musicOn=false,musicTimer=null,master=null,rev=null,secIdx=0,userMuted=localStorage.getItem('xzMuted')==='1';
+const mf=m=>440*Math.pow(2,(m-69)/12), BEAT=60/66, BAR=BEAT*4;
+function initAudio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;
+  rev=AC.createConvolver();const len=AC.sampleRate*3.2,buf=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=buf;
+  const wet=AC.createGain();wet.gain.value=.55;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+  master.connect(lp);lp.connect(AC.destination);lp.connect(rev);rev.connect(wet).connect(AC.destination)}
+function piano(t,m,v=.16,dur=2.6){const f=mf(m);[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*4;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(v*a*.35,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(1.2-h*.15));o.connect(g).connect(master);o.start(t);o.stop(t+dur*1.2+.05)})}
+function strings(t,ms,len,v){ms.forEach(m=>{[-6,6].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;f.type='lowpass';f.frequency.value=900;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.45);g.gain.linearRampToValueAtTime(0,t+len+.8);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+len+.9)})})}
+const CHD={Am:[45,52,57,60,64],F:[41,48,53,57,60],C:[48,55,60,64,67],G:[43,50,55,59,62],Em:[40,47,52,55,59]};
+const PRG=['Am','F','C','G','Am','F','C','G'];
+/* 旋律：[midi, 拍數]，A 段低語、B 段往上走（激勵） */
+const MA=[[[76,2],[72,1],[74,1]],[[72,3],[69,1]],[[67,2],[72,1],[76,1]],[[74,4]],[[76,2],[81,1],[79,1]],[[77,2],[76,1],[72,1]],[[76,2],[74,1],[72,1]],[[74,3],[71,1]]];
+const MB=[[[81,2],[79,1],[76,1]],[[77,2],[76,1],[72,1]],[[79,3],[76,1]],[[74,2],[79,2]],[[81,1.5],[83,.5],[84,2]],[[81,2],[77,2]],[[79,1],[76,1],[72,1],[76,1]],[[74,4]]];
+function playSection(t0,mel,lift){PRG.forEach((c,i)=>{const t=t0+i*BAR,n=CHD[c];[0,1,2,3,4,3,2,1].forEach((k,j)=>piano(t+j*BEAT/2,n[k]-(lift?0:0),.075+(j===0?.04:0),2.2));
+    strings(t,[n[0]+12,n[2]+12,n[4]],BAR,lift?.018:.009);let b=0;mel[i].forEach(([m,d])=>{piano(t+b*BEAT,m,lift?.2:.15,d*BEAT+1.6);if(lift)piano(t+b*BEAT,m-12,.06,d*BEAT+1.2);b+=d})})}
+function loopMusic(){const t=AC.currentTime+.15;playSection(t,secIdx%2?MB:MA,secIdx%2===1);secIdx++;musicTimer=setTimeout(loopMusic,(PRG.length*BAR-.2)*1000)}
+function setSnd(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('on',musicOn))}
+const DEF_BGM='bgm.mp3';const _bg=DEF_BGM;let BGM=_bg==='synth'?'':_bg;const bgmEl=new Audio();bgmEl.loop=true;bgmEl.volume=.45;
+function startMusic(){if(BGM){bgmEl.src!==BGM&&(bgmEl.src=BGM);bgmEl.play().then(()=>{musicOn=true;setSnd()}).catch(()=>{});return}initAudio();AC.resume().then(()=>{if(musicOn)return;musicOn=true;setSnd();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.55,AC.currentTime,1.2);loopMusic()})}
+function stopMusic(){musicOn=false;setSnd();bgmEl.pause();clearTimeout(musicTimer);if(master)master.gain.setTargetAtTime(0,AC.currentTime,.3)}
+function toggleMusic(){if(musicOn){userMuted=true;localStorage.setItem('xzMuted','1');stopMusic()}else{userMuted=false;localStorage.setItem('xzMuted','0');startMusic()}}
+/* 進站自動播放：瀏覽器規定有聲音的自動播放需先有一次點擊／觸碰，所以在第一次互動時立即開始 */
+function autoMusic(){if(userMuted)return;if(BGM){bgmEl.src=BGM;bgmEl.play().then(()=>{musicOn=true;setSnd()}).catch(()=>{})}else try{initAudio();AC.resume().then(()=>{if(AC.state==='running'&&!musicOn&&!userMuted)startMusic()})}catch(e){}
+  const go=e=>{if(e.target.closest&&e.target.closest('.snd'))return;['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,go,true));if(!userMuted&&!musicOn)startMusic()};
+  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,true))}
+bgmEl.preload='auto';if(!userMuted){bgmEl.src=BGM||'';}
+const _boot=()=>{initSplash();autoMusic();const sel=document.querySelector('.fxsel select');if(sel){sel.innerHTML=FX.map(x=>`<option value="${x[0]}" ${x[0]===fxNow?'selected':''}>${x}</option>`).join('')}};if(document.readyState==='loading')addEventListener('DOMContentLoaded',_boot);else _boot();
+/* 重新回到頁面（從快取還原，或離開超過 1 分鐘後再回來）時，再顯示一次進站畫面 */
+let _hidAt=0;addEventListener('pageshow',e=>{if(e.persisted&&!document.getElementById('splash')){stopMusic();initSplash()}});document.addEventListener('visibilitychange',()=>{if(document.hidden){_hidAt=Date.now()}else if(_hidAt&&Date.now()-_hidAt>60000&&!document.getElementById('splash')){stopMusic();initSplash();try{scrollTo(0,0)}catch(e){}}});
+
+/* ===== 可拖曳的客服圓鈕：放開後自動貼齊最近的邊 ===== */
+function initFab(){const f=$('#chatFab');if(!f)return;let sx,sy,ox,oy,moved=false,drag=false;
+  const place=(x,y)=>{f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto'};
+  const snap=()=>{const r=f.getBoundingClientRect(),W=innerWidth,H=innerHeight,m=16,bot=innerWidth<=760?74:16;
+    const d={l:r.left,r:W-r.right,t:r.top,b:H-r.bottom};const k=Object.keys(d).reduce((a,c)=>d[c]<d[a]?c:a);
+    let x=Math.min(Math.max(r.left,m),W-r.width-m),y=Math.min(Math.max(r.top,m+70),H-r.height-bot);
+    if(k==='l')x=m;if(k==='r')x=W-r.width-m;if(k==='t')y=m+70;if(k==='b')y=H-r.height-bot;
+    f.classList.add('snap');place(x,y);setTimeout(()=>f.classList.remove('snap'),420);localStorage.setItem('xzFab',JSON.stringify([x/W,y/H]))};
+  try{const p=JSON.parse(localStorage.getItem('xzFab'));if(p)place(p[0]*innerWidth,p[1]*innerHeight)}catch(e){}
+  f.addEventListener('pointerdown',e=>{drag=true;moved=false;const r=f.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;f.setPointerCapture(e.pointerId)});
+  f.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){f.classList.add('dragging');place(ox+dx,oy+dy)}});
+  f.addEventListener('pointerup',()=>{drag=false;f.classList.remove('dragging');if(moved)snap();else openChat()});
+  f.onclick=null;addEventListener('resize',snap)}
+addEventListener('load',()=>setTimeout(initFab,50));
+
+
+/* ===== 選歌面板（提案用：試聽候選背景音樂） ===== */
+const TRACKS=[
+ {g:'目前網站使用（進站自動播放）',t:'Hope Music Hopeful Piano',a:'echoes_of_lumen・2:48・Pixabay 免版稅',src:'bgm.mp3'},
+ {g:'備用',t:'星展原創旋律（鋼琴＋弦樂）',a:'網站內即時合成・無版權問題',src:'synth'},
+ {g:'免版稅（Pixabay，可免費商用、不需標註）',t:'Hope Piano',a:'AtlasAudio・1:50',src:'https://cdn.pixabay.com/download/audio/2026/03/27/audio_904f6bcb02.mp3',page:'https://pixabay.com/music/solo-piano-hope-piano-509806/'},
+ {t:'Hope Music Hopeful Piano',a:'echoes_of_lumen・2:48',src:'https://cdn.pixabay.com/download/audio/2026/08/17/audio_adf6dd0184.mp3'},
+ {t:'Emotional Piano',a:'The_Mountain・2:54',src:'https://cdn.pixabay.com/download/audio/2026/09/25/audio_6f92bcceae.mp3'},
+ {t:'Emotional',a:'MaksymMalko・2:16',src:'https://cdn.pixabay.com/download/audio/2026/08/31/audio_7531876dfa.mp3'},
+ {t:'Cinematic Hope',a:'AtlasAudio・1:43（鋼琴加弦樂，比較激勵）',src:'https://cdn.pixabay.com/download/audio/2026/11/02/audio_4734725bb8.mp3'},
+ {g:'經典名曲（試聽用，網站使用需另向版權方取得授權）',t:'Experience',a:'Ludovico Einaudi・慢慢堆疊到激昂',yt:'1e9B31FLT-s'},
+ {t:'Nuvole Bianche',a:'Ludovico Einaudi・溫柔、鼻酸',yt:'sR2W2scFS4Y'},
+ {t:'On the Nature of Daylight',a:'Max Richter・紀錄片常用、最催淚',yt:'InyT9Gyoz_o'},
+ {t:'Summer',a:'久石讓・溫暖、帶著希望',yt:'l0GN40EL1VU'},
+ {t:'River Flows in You',a:'Yiruma・大眾熟悉、溫柔',yt:'7maJOI3QMu0'}];
+const prevEl=new Audio();let pickCur=-1;
+function pickHTML(){return `<div class="mpick" id="mpick" onclick="if(event.target===this)closePick()"><div class="mp-box"><button class="mp-close" onclick="closePick()" aria-label="關閉">×</button><h3>試聽候選背景音樂</h3><p class="sub">點 ▶ 直接試聽。經典名曲因 YouTube 規定，從電腦檔案開啟時會用一個小視窗播放，網站正式上線後就會直接在這裡播放。免版稅曲目可以按「設為背景音樂」，整個網站就會換成這首；經典名曲只能試聽，正式使用要先取得授權。</p>
+${TRACKS.map((x,i)=>`${x.g?`<div class="mp-g">${x.g}</div>`:''}<div class="mp-i" id="mp${i}"><button class="mp-play" onclick="pickPlay(${i})">▶</button><div><b>${i}. ${x.t}</b><span>${x.a}</span></div>${x.yt?'':`<button class="mp-set ${(x.src==='synth'&&!BGM)||x.src===BGM?'cur':''}" onclick="pickSet(${i})">${(x.src==='synth'&&!BGM)||x.src===BGM?'目前背景音樂':'設為背景音樂'}</button>`}${x.yt?`<div class="mp-yt" id="yt${i}"></div>`:''}<div class="mp-msg"></div></div>`).join('')}</div></div>`}
+function openPick(){if(!$('#mpick'))document.body.insertAdjacentHTML('beforeend',pickHTML());$('#mpick').classList.add('on')}
+function pickStop(){prevEl.pause();document.querySelectorAll('.mp-i').forEach(e=>{e.classList.remove('on');e.querySelector('.mp-play').textContent='▶'});document.querySelectorAll('.mp-yt').forEach(e=>e.innerHTML='');if(pickCur===0&&!BGM)stopMusic();pickCur=-1}
+function pickPlay(i){const was=pickCur;pickStop();if(was===i)return;if(musicOn)stopMusic();const x=TRACKS[i],el=$('#mp'+i);el.classList.add('on');el.querySelector('.mp-play').textContent='❚❚';pickCur=i;
+  const fail=m=>{el.classList.add('err');el.querySelector('.mp-msg').textContent=m;el.querySelector('.mp-play').textContent='▶';pickCur=-1};el.classList.remove('err');
+  if(x.yt){if(location.protocol==='file:'){const w=window.open(`https://www.youtube.com/embed/${x.yt}?autoplay=1&rel=0`,'xzyt','width=520,height=320');if(!w)fail('瀏覽器擋住了播放小視窗，請允許此頁開啟彈出視窗。');else{el.classList.remove('on');el.querySelector('.mp-play').textContent='▶';pickCur=-1}}
+    else $('#yt'+i).innerHTML=`<iframe src="https://www.youtube.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+  else if(x.src==='synth'){const b=BGM;BGM='';startMusic();BGM=b}
+  else{prevEl.src=x.src;prevEl.play().catch(()=>fail('這個預覽視窗擋住了外部音檔。請把檔案下載到電腦，用 Chrome 或 Safari 開啟再試聽。'));prevEl.onerror=()=>fail('音檔載入失敗，請確認網路連線，或下載檔案後用 Chrome 開啟。')}}
+function pickSet(i){const x=TRACKS[i];BGM=x.src==='synth'?'':x.src;localStorage.setItem('xzBgm3',x.src);pickStop();stopMusic();userMuted=false;localStorage.setItem('xzMuted','0');startMusic();
+  document.querySelectorAll('.mp-set').forEach(b=>{b.classList.remove('cur');b.textContent='設為背景音樂'});const b=$('#mp'+i+' .mp-set');b.classList.add('cur');b.textContent='目前背景音樂'}
+function closePick(){pickStop();$('#mpick').classList.remove('on')}
+
+/* 捲動位置：Safari 不支援 behavior:'instant'，改為暫時關閉平滑捲動再跳 */
+function jump(y){const h=document.documentElement,o=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=o}
+let restoreT=[];function restoreY(y){restoreT.forEach(clearTimeout);let stop=false;const cancel=()=>{stop=true};addEventListener('touchstart',cancel,{once:true,passive:true});addEventListener('wheel',cancel,{once:true,passive:true});
+  jump(y);requestAnimationFrame(()=>jump(y));restoreT=[60,180,400,800,1500].map(t=>setTimeout(()=>{if(!stop&&Math.abs(scrollY-y)>4)jump(y)},t))}
+/* ===== 返回手勢與捲動位置記憶 ===== */
+const POS={};let lastY=0,lastHash=location.hash,navFwd=false;
+addEventListener('scroll',()=>{lastY=scrollY;if(!rendering)POS[location.hash]=scrollY},{passive:true});let rendering=false;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(a)navFwd=true},true);
+function go(h){navFwd=true;location.hash=h}
+let tx=0,ty=0,tt=0,tOk=false;
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tOk=e.touches.length===1&&!e.target.closest('input,select,textarea,iframe,.chat-fab,.mp-box')},{passive:true});
+function backAction(){if($('#mpick.on'))return closePick();if($('#chat').classList.contains('on'))return closeChat();if($('#lb.on')){$('#lb').classList.remove('on');return}
+  if(location.hash&&location.hash!=='#/'&&location.hash!=='#'){backToast();history.length>1?history.back():go('#/')}}
+function backToast(){let t=$('#bt');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="bt" class="btoast">← 上一頁</div>');t=$('#bt')}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700)}
+/* 手機：手指由左往右滑 */
+addEventListener('touchend',e=>{if(!tOk)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(dx>70&&Math.abs(dy)<dx*.6&&Date.now()-tt<800)backAction()},{passive:true});
+/* 電腦觸控板：兩指由左往右滑 */
+let wx=0,wt=0,wLock=0;
+addEventListener('wheel',e=>{const now=Date.now();if(now<wLock)return;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5||(e.target.closest&&e.target.closest('.mp-box,.chat-b,iframe')))return;if(now-wt>350)wx=0;wt=now;wx+=e.deltaX;if(wx<-140){wx=0;wLock=now+900;backAction()}},{passive:true});
+/* 電腦滑鼠：按住由左往右拖 */
+let mx=null,my=0;
+addEventListener('pointerdown',e=>{mx=(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('a,button,input,select,textarea,iframe,.chat-fab,.mp-box,.chat,svg'))?e.clientX:null;my=e.clientY});
+addEventListener('pointerup',e=>{if(mx===null)return;const dx=e.clientX-mx,dy=e.clientY-my;mx=null;if(dx>160&&Math.abs(dy)<dx*.4&&!String(getSelection()).trim())backAction()});
+/* 點頁首（品牌區）回到本頁最上方；客服視窗點標題回到對話最上方 */
+function toTop(e){if(e&&e.target.closest('nav a,button,.hdr-r a,.snd'))return;if(e)e.preventDefault();scrollTo({top:0,behavior:'smooth'})}
+
+/* ================= 工具 ================= */
+const $=s=>document.querySelector(s);
+const br=s=>BRANCHES.find(b=>b.slug===s);
+const sv=s=>SERVICES.find(x=>x.slug===s);
+const ph=(t,on=true)=>on?`<span class="ph">${t}</span>`:t;
+const tel=p=>'tel:'+p.replace(/-/g,'');
+const icon=k=>`<svg class="ico" viewBox="0 0 54 54" fill="none" stroke="#b8913a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+const sh=(en,h,p,cls='')=>`<div class="sh ${cls} rv"><div class="en">${en}</div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const arr='<span class="arr">→</span>';
+
+function sCards(prefix=''){return `<div class="scards">${SERVICES.map((s,i)=>`<a class="scard rv d${i%3+1}" href="#/services/${s.slug}"><div class="im"><img src="${s.img}" alt="${prefix}${s.name}" loading="lazy"></div><div class="lb2"><h3>${prefix}${s.name}</h3><span>0${i+1}</span></div><p>${s.desc}</p></a>`).join('')}</div>`}
+function svcGrid(){return `<div class="svc-grid">${SERVICES.map((s,i)=>`<a class="svc rv d${i%3+1}" href="#/services/${s.slug}">${icon(s.ico)}<div class="no">0${i+1} — ${s.en}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="go">了解更多</span></a>`).join('')}</div>`}
+
+function arts(list){return `<div class="arts">${list.map((a,i)=>`<a class="art rv d${i%3+1}" href="${a[3]}" target="_blank" rel="noopener"><div class="meta"><b>${a[0]}</b><span>${a[2]}星展當舖</span></div><h3>${a[1]}</h3><div class="src">閱讀原文（${a[2]}舊官網）↗</div></a>`).join('')}</div>`}
+
+const cta=(t='資金的難題，交給專業的人',s='一對一免費諮詢，全程保密，不強迫。')=>`<div class="cta"><div class="bg"><img src="img/cta.jpg" alt=""></div><div class="wrap rv"><div class="en" style="color:var(--gold-l)">CONSULTATION</div><h2>${t}</h2><p>${s}</p><a class="btn btn-gold" href="#/locations">選擇最近的分店 ${arr}</a></div></div>`;
+
+const FAQ=[
+ ['當舖跟銀行有什麼不同？','銀行重視信用分數與財力證明，審核時間較長；當舖以擔保品評估為主，手續簡便、最快當天撥款，信用有瑕疵也有機會辦理。'],
+ ['信用不好、有遲繳紀錄，還能借嗎？','可以先來諮詢。當舖主要看擔保品的價值，不以聯徵分數作為唯一標準。'],
+ ['借款會被家人或公司知道嗎？','不會。全程一對一洽談，資料保密，不會主動聯繫您的家人或公司。'],
+ ['幾歲可以辦理？','年滿 20 歲、持有本人身分證件即可辦理。'],
+ ['當舖是高利貸嗎？','不是。合法當舖依《當舖業法》申請許可，利息有法定上限，月息約 1%～2.5%，簽約前會清楚說明，和地下錢莊完全不同。'],
+ ['汽車借款需要把車留在店裡嗎？','多數情況可辦理免留車，車子照常使用；實際條件依車況與分店評估為準。'],
+ ['車子還有貸款、或是權利車，可以辦嗎？','車子還在繳貸款也可以先評估。權利車、流當車等來源不明的車輛則不承作，以保障雙方權益。'],
+ ['利息怎麼計算？有其他手續費嗎？','月息 1%～2.5%（年利率 12%～30%），沒有代辦手續費、也沒有開辦手續費。提早結清以日計算，不收違約金。'],
+ ['我有好幾筆貸款與卡債，可以整合嗎？','可以。顧問會先陪您盤點現有負擔，再規劃更輕鬆的月付金與期數。'],
+ ['不同分店的服務一樣嗎？','五間門市採用一致的服務標準與流程，就近到店即可辦理。']
+];
+const KF={b:'全部',c:'知識',q:'',n:24};
+function kRender(){const L=$('#kL');if(!L)return;const q=KF.q.trim();
+  const r=ARTS.filter(a=>(KF.b==='全部'||a[2]===KF.b)&&(KF.c==='全部'||a[0]===KF.c)&&(!q||a[1].includes(q)));
+  document.querySelectorAll('#kB button').forEach(x=>x.classList.toggle('on',x.dataset.v===KF.b));
+  document.querySelectorAll('#kC button').forEach(x=>x.classList.toggle('on',x.dataset.v===KF.c));
+  $('#kN').textContent=`共 ${r.length} 篇`;
+  L.innerHTML=r.length?`<div class="klist">${r.slice(0,KF.n).map(a=>`<a class="kit" href="${a[3]}" target="_blank" rel="noopener"><span class="kt">${a[0]}</span><b>${a[1]}</b><span class="kb">${a[2]}星展當舖 ↗</span></a>`).join('')}</div>`:'<p class="muted" style="text-align:center">找不到相關文章，換個關鍵字試試。</p>';
+  $('#kM').style.display=r.length>KF.n?'':'none'}
+const faq=l=>l.map(([q,a])=>`<details class="faq rv"><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ================= 頁面 ================= */
+const P={
+home(){
+  return `
+  <div class="hero warm" id="hero">
+    <canvas class="fxcv" data-mode="dawn" aria-label="潮起潮落的日出動態背景"></canvas>
+    <div class="grain"></div>
+    <div class="cap on"><div class="wrap inner">
+      <div class="kicker">致 還在努力的你</div>
+      <h1><span class="ln"><span>讓資金，</span></span><span class="ln"><span>成為<em>重新出發</em>的底氣</span></span></h1>
+      <p class="lead">人生有潮起潮落，有聚散離合。<br>不論走到哪一步，我們都願意好好聽你說。</p>
+      <div class="ctas"><button class="btn btn-gold" onclick="openChat()">24 小時客服 <span class="arr">→</span></button></div>
+    </div></div>
+  </div>
+
+  <section class="warm-sec" id="map" style="padding:90px 0 40px"><div class="wrap">
+    <div class="find-head rv"><div class="big">你不是一個人，<br class="m-only">我們就在你身邊</div><p class="muted" style="margin:0">北中部五間門市，點照片走進離你最近的那一間。</p></div>
+    ${mapSVG()}
+  </div></section>
+
+  <div class="wrap svcwrap2">
+    <p class="svc-h rv">迷茫、無助，總會有適合你的路</p>
+    ${svcBar()}
+    <div class="trust rv"><span>合法立案</span><span>實體門市</span><span>透明收費</span><span>全程保密</span></div>
+  </div>
+
+  <section class="amb" style="padding:80px 0"><canvas class="fxcv" data-mode="light" aria-hidden="true"></canvas><div class="wrap">${quickEst()}</div></section>
+
+  <section class="advs advposter"><img src="img/teamposter.jpg" alt="星展理財顧問群：向光而行，陪你走到天亮" loading="lazy"><small>人像為 AI 生成示意</small></section>
+
+  <section class="story2 amb"><canvas class="fxcv" data-mode="light" aria-hidden="true"></canvas><div class="wrap s2">
+    <figure class="founder rv"><img src="img/founder.jpg" alt="星展品牌主理人 熊熊"><figcaption>品牌主理人・熊熊</figcaption></figure>
+    <div class="s2t">
+      <h2 class="rv">我懂你的感受，<br>也想陪你度過難關、東山再起。</h2>
+      <blockquote class="rv">「我也走過人生的低潮，知道那時候有人願意聽、願意陪，是多大的力量。所以我想做一間，會先聽你把話說完的當舖。」</blockquote>
+      <p class="rv sig">— 星展品牌主理人 熊熊</p>
+      <a class="btn btn-line rv" href="#/story">讀她的故事 ${arr}</a>
+    </div>
+  </div></section>
+
+  <section class="voices amb"><canvas class="fxcv" data-mode="dark" aria-hidden="true"></canvas><div class="wrap">
+    <h2 class="vh rv">那些重新站起來的人</h2>
+    <div class="vq">
+      <figure class="rv d1"><div class="vimg"><img src="img/case1.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>歐洲客戶的訂單傳真進來那晚，我在廠裡來回走了好幾圈，開心得睡不著，又發愁。貨款是遠期客票，原料和三十幾位師傅的薪水卻一天都不能等。拿著客票來週轉 180 萬，機台重新轟隆隆轉起來。那批布準時上船的那天，我站在碼頭，眼眶有點熱。</blockquote><figcaption>彰化・紡織廠 李先生，52 歲<span>支客票週轉</span></figcaption></figure>
+      <figure class="rv d2"><div class="vimg"><img src="img/case2.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>那盒金飾，是我結婚那天戴過的。手鐲內側還有一點點刮痕，是婚宴上不小心碰到的。家裡急用錢的時候，我拿起來又放下好幾次，就是捨不得賣。後來選擇典當週轉，它們被好好地收著。贖回來那天，我把盒子打開，一件一件數，一件都沒少。</blockquote><figcaption>蘆洲・張小姐<span>黃金典當</span></figcaption></figure>
+      <figure class="rv d3"><div class="vimg"><img src="img/case3.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>接到醫院電話的那個下午，我腦袋一片空白，只想著：住院費、看護費，錢要從哪裡來？機車借款很快就辦好，車子照常騎。那一個月，我每天下班就騎車去醫院，陪他吃晚餐、聊今天的事。他出院那天，換我載他回家。</blockquote><figcaption>蘆洲・陳小姐<span>機車借款</span></figcaption></figure>
+      <figure class="rv d1"><div class="vimg"><img src="img/case4.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>每天清晨五點，我都開著這台車去市場挑菜，晚上餐廳的味道，全靠這一趟。店裡需要週轉的時候，最怕的就是車子被留下。辦了免留車的汽車借款，一個小時 65 萬就到位。那天晚上，店裡的燈照常亮起，熟客還是那句：「老闆，老樣子！」</blockquote><figcaption>彰化・餐廳老闆 張先生<span>汽車借款・免留車</span></figcaption></figure>
+      <figure class="rv d2"><div class="vimg"><img src="img/case5.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>一個人、一間房間，從十幾張訂單做到每天上百箱。生意在長大，最讓人焦慮的卻是：熱賣商品永遠差一筆錢備貨。用房子二胎準備好週轉金後，我第一次一口氣進足了貨。那個月，倉庫堆滿紙箱，我笑著打包到半夜。</blockquote><figcaption>蘆洲・電商創業 李先生<span>房屋二胎</span></figcaption></figure>
+      <figure class="rv d3"><div class="vimg"><img src="img/case6.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>工程款要等驗收才會撥下來，可是師傅們的薪水，每個月十號一定要發。這些人跟著我做了十幾年，我不能讓他們等。汽車借款補上了那段空窗，工地一天都沒停。完工驗收那天，大家在鷹架下合照，每個人都笑得很開心。</blockquote><figcaption>蘆洲・工程行 劉先生<span>汽車借款</span></figcaption></figure>
+    </div>
+    <p class="vnote rv">${ph('故事依蘆洲、彰化舊官網的真實案例改寫，姓名已隱藏；照片為 AI 生成的情境示意，非當事人')}</p>
+  </div></section>
+
+  <section class="final"><canvas class="fxcv" data-mode="night" aria-hidden="true"></canvas><div class="grain"></div><div class="wrap center rv">
+    <h2>無論何時想聊聊，<br>我們 24 小時都在。</h2>
+    <p>不用留電話，也不用先決定什麼。願意開口，就是新的開始。</p>
+    <button class="btn btn-gold" onclick="openChat()">跟客服聊聊 <span class="arr">→</span></button>
+  </div></section>
+  ${forfeitSec()}`;
+},
+
+about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展典當機構',s:'一個品牌、五大據點、同一套服務標準。',crumb:'關於星展'})}
+  <section><div class="wrap split">
+    <div>${sh('Who We Are','不只是當舖，<br>是你的財務夥伴')}
+      <p class="rv">星展典當機構由蘆洲、台中直營店與桃園、苗栗加盟店組成，彰化直營店即將開幕。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、房地融資、企業週轉、債務整合與精品典當等服務。</p>
+      <p class="rv">${ph('集團成立年份、經營理念、團隊規模等資料待提供')}</p></div>
+    <div class="collage rv"><div class="a"><img src="img/p08.jpg" alt=""></div><div class="b"><img src="img/cta.jpg" alt=""></div></div>
+  </div></section>
+  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','', '')}<p class="rv">${ph('各分店開幕年份時間軸')}</p></div></section>${cta()}`},
+
+services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'六大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section><div class="wrap">${sCards()}</div></section><section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
+
+service(slug){const s=sv(slug); if(!s) return nf();
+  return `${pHero({img:'img/p08.jpg',en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
+  <section><div class="wrap two">
+    <div>${sh('Overview','服務說明')}<p class="rv">${ph('適合對象、常見情境、可借額度說明（整合各舊站服務頁文案）')}</p>
+      <h3 class="serif rv" style="margin-top:40px">應備文件</h3><p class="rv">${ph('文件清單')}</p></div>
+    <div>${sh('Branches','各地分店皆可辦理')}<div class="blist" style="border-color:var(--line)">${BRANCHES.map(b=>`<a class="bitem rv" style="border-color:var(--line)" href="#/locations/${b.slug}"><div class="thumb">${b.hero?`<img src="${b.hero}" alt="">`:''}</div><div><h4>${b.short}${s.name}</h4><p style="color:var(--muted)">${b.name}</p></div><span class="t">${b.type}</span></a>`).join('')}</div></div>
+  </div></section>
+  <section class="paper"><div class="wrap">${sh('Process','辦理流程','','center')}${procHTML()}</div></section>${cta()}`},
+
+locations(){return `${pHero({img:'img/p22.jpg',en:'Locations',t:'分店據點',s:'北中部五大據點，就近到店最安心。',crumb:'分店據點'})}
+  <section class="light"><div class="wrap">
+    <div class="find-head rv"><div class="big">北中部<b>5</b>大據點為您服務</div><p class="muted" style="margin:0">點選地圖上的旗幟或右側清單，進入各分店頁面。</p></div>
+    ${mapSVG()}
+  </div></section>${cta()}`},
+
+branch(slug){const b=br(slug); if(!b) return nf();
+  const q=encodeURIComponent(b.address);
+  const gal=b.photos.map(([u,c])=>`<figure class="g" style="margin:0" data-src="${u}"><img src="${u}" alt="${b.name}${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+  return `
+  <section class="btop"><div class="wrap">
+    <div class="crumbs"><a href="#/">首頁</a> ／ <a href="#/locations">分店據點</a> ／ ${b.name}</div>
+    <div class="bhead rv"><span class="tag">${b.type}門市</span><h1>${b.name}</h1><p class="slogan">${b.areas[0]}的資金難題，找${b.name}</p></div>
+    <div class="gal rv">${gal}</div>
+    <p class="galnote">照片取自 ${b.name} Google 商家檔案，點擊可放大。</p>
+  </div></section>
+
+  <section class="binfo"><div class="wrap"><div class="bt">
+      <div class="rv">
+        <h2 class="bh2">門市資訊</h2>
+        <dl>
+          <dt>地址</dt><dd>${b.address}</dd>
+          <dt>電話</dt><dd><a href="${tel(b.phone)}">${b.phone}</a></dd>
+          <dt>時間</dt><dd>${ph(b.hours,!!b.hoursPh)}</dd>
+          <dt>LINE</dt><dd><a href="${b.lineUrl}" target="_blank" rel="noopener">${b.line}・加入好友</a></dd>
+          ${b.gmap?`<dt>Google</dt><dd><a href="${b.gmap}" target="_blank" rel="noopener">★ ${b.rating}（${b.reviews} 則評論）・在 Google 地圖開啟</a></dd>`:''}
+          <dt>服務區域</dt><dd>${b.areas.join('・')}</dd>
+          <dt>交通</dt><dd>${b.transit}</dd>
+          <dt>統一編號</dt><dd>${b.tax}（登記名稱：${b.reg}）</dd>
+          <dt>許可字號</dt><dd>${ph('待各店提供當舖業許可證字號')}</dd>
+        </dl>
+        <p class="intro">${b.intro}</p>
+        <div class="dual"><button class="btn btn-gold" onclick="CH.area='${b.slug}';CH.areaName='${b.short}';openChat()">跟${b.short}顧問聊聊 ${arr}</button><a class="btn btn-line" href="${tel(b.phone)}">立即來電</a></div>
+      </div>
+      <div class="mapbox rv"><iframe loading="lazy" title="${b.name}地圖" src="https://maps.google.com/maps?q=${q}&z=16&output=embed"></iframe></div>
+  </div></div></section>
+
+  <section class="bsvc warm-sec"><div class="wrap">
+    <p class="svc-h rv">迷茫、無助，總會有適合你的路</p>
+    ${svcBar()}
+    <div class="trust rv"><span>合法立案</span><span>實體門市</span><span>透明收費</span><span>全程保密</span></div>
+  </div></section>
+
+  ${forfeitSec(b.slug)}
+
+  ${ARTS.some(a=>a[2]===b.short)?`<section><div class="wrap">${sh('Knowledge',`${b.name}專欄`,`精選${b.short}門市寫給大家的財務小知識。`)}${arts(ARTS.filter(a=>a[2]===b.short).sort((x,y)=>(y[0]==='知識')-(x[0]==='知識')).slice(0,6))}<p style="text-align:center;margin-top:26px"><a class="btn btn-line" href="#/knowledge" onclick="KF.b='${b.short}';KF.c='全部';KF.n=24">看${b.short}全部 ${ARTS.filter(a=>a[2]===b.short).length} 篇文章 ${arr}</a></p></div></section>`:''}
+
+  <section class="paper"><div class="wrap" style="max-width:900px">${sh('FAQ',`${b.short}常見問題`,'','center')}${faq([[`${b.areas[0]}當舖借款要多久？`,'資料齊全時通常當日即可撥款，實際時間依案件與擔保品評估。'],...FAQ.slice(0,4)])}</div></section>`},
+
+story(){return `${pHero({img:'img/story.jpg',en:'Brand Story',t:'品牌故事',s:'走過人生起伏的人，更懂得怎麼陪你走下去。',crumb:'品牌故事'})}
+  <section class="paper"><div class="wrap">
+    <figure class="portrait fp rv"><img src="img/founder.jpg" alt="星展品牌主理人 熊熊"><figcaption>星展品牌主理人・熊熊<small>形象照為 AI 生成示意</small></figcaption></figure>
+    <article class="tale">
+      <p class="open rv">那一年，我帶著孩子和一只行李箱，<br>離開了那個不再安全的家。</p>
+
+      <h3 class="rv"><i>01</i>離開</h3>
+      <p class="rv">我曾經以為，婚姻就是一輩子的依靠。直到有一天我發現，家已經不是能讓我和孩子安心睡覺的地方。為了孩子，我選擇離開。那天我帶走的，只有幾件衣服、一個還不太懂事的孩子，和一疊不知道該怎麼還的帳單。</p>
+
+      <h3 class="rv"><i>02</i>一個人的夜</h3>
+      <p class="rv">白天上班，晚上接案，等孩子睡著了，我才敢打開那些帳單。我跑過銀行，被一句「條件不符」客氣地請了出來；也遇過話說得很好聽、條件卻越簽越重的地方。</p>
+      <p class="pull rv">那時候我最需要的，不是一句「加油」，<br>而是一個願意坐下來，陪我把每一筆帳攤開來看的人。</p>
+
+      <h3 class="rv"><i>03</i>一張表</h3>
+      <p class="rv">後來我遇到一位前輩。他沒有急著要我簽什麼，只是泡了一壺茶，陪我把七、八筆欠款一筆一筆列成一張表：哪一筆利息最重、哪一筆可以先談、哪幾筆可以整合在一起。</p>
+      <p class="rv">那張表我到現在都還留著。那是我第一次覺得，事情是有順序的，人生也是。只要一步一步來，再亂的局面都能慢慢理出頭緒。</p>
+
+      <h3 class="rv"><i>04</i>為什麼是當舖</h3>
+      <p class="rv">生活慢慢回到軌道之後，我開始學財務、學法規，也開始幫身邊的朋友整理債務。我發現，很多人不是不努力，只是在最需要幫忙的那一刻，找不到一個合法、透明，又肯好好聽他說話的地方。</p>
+      <p class="rv">當舖是台灣少數依《當舖業法》合法立案、利率有上限、流程公開的民間融資管道。我想把它做成我當年最需要的那種地方，於是有了星展。</p>
+
+      <h3 class="rv"><i>05</i>我們對你的承諾</h3>
+      <ul class="promise">
+        <li class="rv"><b>先聽你說完，再談方案</b>不急著估價、不急著簽約。先弄懂你的處境，才知道什麼方法真的適合你。</li>
+        <li class="rv"><b>每一筆費用，簽約前講清楚</b>依《當舖業法》計息，不收代辦費，提早還清也沒有違約金。</li>
+        <li class="rv"><b>不催促、不推銷</b>你可以把方案帶回家，想清楚了再決定。</li>
+        <li class="rv"><b>目標是讓你早一天不再需要我們</b>能整合就整合，能降息就降息，陪你把財務重新理順。</li>
+      </ul>
+
+      <p class="pull rv" style="margin-top:56px">「我希望每一個走進星展的人，<br>離開的時候，肩膀都能輕一點。」</p>
+      <p class="sign rv">— 星展品牌主理人　${ph('姓名')}</p>
+    </article>
+  </div></section>
+
+  <section><div class="wrap">
+    ${sh('How We Help','現在，我們能陪你做的事','','center')}
+    <div class="helps">
+      <div class="rv"><b>債務整合</b><p>把多筆卡債、信貸、民間借款整理成一筆，月付金降下來，生活重新有節奏。</p></div>
+      <div class="rv"><b>資產規劃</b><p>車、房、保單、黃金，盤點手上的資源，找出最不傷的資金調度方式。</p></div>
+      <div class="rv"><b>銀行融資銜接</b><p>先用短期資金度過缺口，同時陪你把信用養回來，回到銀行利率。</p></div>
+      <div class="rv"><b>創業與資源媒合</b><p>給想重新開始的人，從資金到產業人脈，一起把路鋪出來。</p></div>
+    </div>
+    <p style="text-align:center;margin-top:44px"><button class="btn btn-gold" onclick="openChat()">跟我們聊聊你的故事 ${arr}</button></p>
+    <p style="text-align:center;margin-top:16px">${ph('故事內容需主理人確認屬實並與短影音頻道一致後上線')}</p>
+  </div></section>`},
+
+knowledge(){setTimeout(kRender,0);return `${pHero({img:null,en:'Knowledge',t:'財務知識',s:`已收錄三間分店舊官網全部 ${ARTS.length} 篇文章。點標題可閱讀原文，正式上線時會逐篇搬進總站並設定轉址。`,crumb:'財務知識'})}
+  <section style="padding-top:40px"><div class="wrap">
+   <div class="kbar">
+    <div class="kchips" id="kB">${['全部','蘆洲','台中','桃園'].map(x=>`<button data-v="${x}" class="${KF.b===x?'on':''}" onclick="KF.b='${x}';KF.n=24;kRender()">${x==='全部'?'全部分店':x}</button>`).join('')}</div>
+    <div class="kchips" id="kC">${['全部','知識','方案介紹','客戶故事','節慶公告'].map(x=>`<button data-v="${x}" class="${KF.c===x?'on':''}" onclick="KF.c='${x}';KF.n=24;kRender()">${x==='全部'?'全部分類':x}</button>`).join('')}</div>
+    <input class="kq" id="kQ" placeholder="搜尋文章，例如：汽車、支票、整合" value="${KF.q}" oninput="KF.q=this.value;KF.n=24;kRender()">
+   </div>
+   <p class="kcount" id="kN"></p>
+   <div id="kL"></div>
+   <p style="text-align:center;margin-top:30px"><button class="btn btn-line" id="kM" onclick="KF.n+=24;kRender()">顯示更多</button></p>
+  </div></section>${cta()}`},
+
+faq(){return `${pHero({img:null,en:'FAQ',t:'常見問題',s:'把大家最常問的問題整理在這裡，還有不清楚的地方，隨時問 24 小時客服。',crumb:'常見問題'})}<section><div class="wrap" style="max-width:960px">
+  <h2 class="bh2 rv">借款流程</h2>
+  <div class="steps4 rv"><div><b>STEP 1</b>備妥身分證件與擔保品文件</div><div><b>STEP 2</b>顧問評估擔保品，說明額度與利率</div><div><b>STEP 3</b>清楚說明計算方式與還款方式</div><div><b>STEP 4</b>雙方確認後簽約撥款</div></div>
+  <div class="fee rv"><b>收費說明</b><br>依《當舖業法》計息，月息 1%～2.5%（年利率 12%～30%）。不收代辦手續費、不收開辦手續費，提早結清以日計算、無違約金。</div>
+  <h2 class="bh2 rv" style="margin-top:50px">常見問題</h2>
+  ${faq(FAQ)}</div></section>${cta()}`},
+
+franchise(){return `${pHero({img:null,en:'Franchise',t:'加盟合作',s:'加入星展典當機構，共享品牌、網站流量與廣告資源。',crumb:'加盟合作'})}<section><div class="wrap" style="max-width:900px"><p>${ph('加盟條件、總部支援項目（品牌總站分店頁、統一廣告、Google 商家代管、短影音曝光）文案')}</p></div></section>`},
+
+proposal(){return `${pHero({img:null,en:'Website & Marketing Plan',t:'網站規劃與行銷建議',s:'這個網站做了什麼、還需要補什麼，以及上線後在行銷上可以做到的程度。',crumb:'網站規劃與行銷建議'})}
+  <div class="plan paper"><div class="wrap">
+
+  <div class="sec"><div class="num">01 ・ 一句話總結</div><h3>五間店，一個品牌，一個會帶客人上門的網站</h3>
+  <p class="lead">把蘆洲、台中、桃園、苗栗、彰化五個各自獨立的舊網站，整合成「星展典當機構」一個品牌官網，每間分店有自己的分店頁。網站不只是門面，而是 Google 搜尋、地圖、廣告、LINE 與短影音的共同落地點，每一位上門的客人都留得下聯絡方式、追得到成效。</p>
+  <div class="kpis">
+   <div><b>5 → 1</b><span>五個舊網站整合為一個品牌站</span></div>
+   <div><b>255 篇</b><span>舊站文章全數收錄，保留搜尋權重</span></div>
+   <div><b>24 小時</b><span>線上客服接住每一位深夜來訪的人</span></div>
+   <div><b>0 斷線</b><span>每筆諮詢留下姓名、手機或 LINE，可回訪</span></div>
+  </div></div>
+
+  <div class="sec"><div class="num">02 ・ 新舊網站比較</div><h3>和現在的分店網站有什麼不同</h3><p class="lead">舊站由不同時期、不同店家各自架設；新站以「品牌一致、好找、留得住人」為原則重新設計。</p>
+  <table class="cmp"><tr><th>項目</th><th>目前五個舊網站</th><th>新品牌官網</th></tr>
+   <tr><td>品牌</td><td>五個網址、五種名稱與風格，彼此沒有連結</td><td>統一為「星展典當機構」，分店頁統一為「XX星展當舖」</td></tr>
+   <tr><td>第一印象</td><td>傳統當舖版型，以服務列表為主</td><td>溫暖、有陪伴感的品牌語氣，進站動畫、背景音樂、動態海景首頁</td></tr>
+   <tr><td>找分店</td><td>只能看到自己那一間</td><td>互動台灣地圖，點選就進入分店頁，含交通、營業時間、門市照片</td></tr>
+   <tr><td>留下客人</td><td>只有電話與 LINE 按鈕，客人沒聯絡就流失</td><td>「說說你的狀況」表單＋24 小時客服；留下稱呼、手機或 LINE，中途離開也能回訪</td></tr>
+   <tr><td>信任感</td><td>少量文字案例，多為圖庫照</td><td>真實改寫的客戶故事、顧問群、門市實景、流當品專區、FAQ</td></tr>
+   <tr><td>搜尋優化</td><td>頁尾大量關鍵字連結，容易被 Google 判定為堆砌</td><td>每頁獨立標題與描述、分店結構化資料、FAQ 標記，適合 Google 與 AI 搜尋引用</td></tr>
+   <tr><td>手機體驗</td><td>部分頁面在手機上需放大閱讀</td><td>以手機與平板為優先設計，單手可操作，不會左右晃動</td></tr>
+  </table></div>
+
+  <div class="sec"><div class="num">03 ・ 優點與待補強</div><h3>目前這一版的狀態</h3><p class="lead">這是可以實際操作的示意稿，版面與動線已定型；正式上線前還有幾項需要星展提供或確認。</p>
+  <div class="pc">
+   <div class="good"><h4>已經做到</h4><ul>
+    <li>品牌主視覺、進站動畫與溫暖文案，與短影音人設語氣一致</li>
+    <li>五間分店頁：真實地址、電話、營業時間、LINE、交通方式與門市照片</li>
+    <li>首頁一條轉換動線：主張 → 說說你的狀況 → 找分店 → 客戶故事 → 顧問群 → 客服</li>
+    <li>舊站 255 篇文章全部建立索引，未來逐篇搬家</li>
+    <li>每一頁都已預先寫好 Google 需要的標題、描述與結構化資料</li>
+    <li>無代辦費、無開辦費的費用說明全站一致</li>
+   </ul></div>
+   <div class="todo"><h4>上線前待補強</h4><ul>
+    <li>各店當舖營業許可字號（需各店提供，也是廣告審核必備）</li>
+    <li>顧問群與客戶故事目前為 AI 生成示意圖，正式版建議改用真人拍攝</li>
+    <li>新版 Logo：現有 Logo 圖檔內含成立年份文字，需重新出一版</li>
+    <li>彰化店對外名稱與商家登記名稱的統一</li>
+    <li>客服與 LINE 綁定目前為示意流程，正式版需串接 LINE 官方帳號</li>
+    <li>個資告知與隱私權政策文字，需法務確認</li>
+   </ul></div>
+  </div></div>
+
+  <div class="sec"><div class="num">04 ・ 網站架構</div><h3>整個網站長什麼樣子</h3><p class="lead">參考 World Gym 的分店架構：一個品牌首頁，往下展開服務、分店與知識內容，每一頁都有清楚的網址，方便 Google 收錄。</p>
+  <div class="tree">
+   <div><b>首頁</b><p>品牌主張、說說你的狀況、地圖找分店、客戶故事、顧問群、流當品、24 小時客服</p><code>/</code></div>
+   <div><b>關於星展・品牌故事</b><p>創辦理念、陪伴的承諾、顧問團隊</p><code>/about</code> <code>/story</code></div>
+   <div><b>營業項目</b><p>${SERVICES.map(x=>x.name).join('、')}，每項服務一頁</p><code>/services/…</code></div>
+   <div><b>分店據點</b><p>${BRANCHES.map(b=>b.name).join('、')}</p><code>/locations/…</code></div>
+   <div><b>財務知識</b><p>舊站文章搬入，依主題分類；未來每月新增文章</p><code>/knowledge/…</code></div>
+   <div><b>舊網址轉移</b><p>五個舊網域保留，每一頁 301 轉址到新站對應頁面，既有排名不流失</p><code>301 轉址</code></div>
+  </div></div>
+
+  <div class="sec"><div class="num">05 ・ 行銷上可以做到的程度</div><h3>網站上線後，能為星展帶來什麼</h3><p class="lead">網站是所有行銷管道的終點站。以下是這個架構可以支撐的行銷能力，會依階段逐步開啟。</p>
+  <div class="pcap">
+   <div><div class="lv">Google 搜尋 SEO</div><h4>搜尋「當舖、汽車借款」時被找到</h4><p>舊站文章與排名透過轉址延續到新站；每月 8 到 12 篇高品質文章，圍繞服務知識、法規安全、財務規劃與在地故事四大主題，持續累積品牌權重。</p></div>
+   <div><div class="lv">在地排名</div><h4>五間分店各自搶下地圖前幾名</h4><p>每間分店有專屬頁面與 Google 商家檔案，名稱、地址、電話各處一致；成交後邀請評論、AI 協助回覆，提升「蘆洲當舖」「台中汽車借款」等在地搜尋排名。</p></div>
+   <div><div class="lv">GEO・AI 搜尋</div><h4>讓 ChatGPT、Gemini、Google AI 摘要推薦星展</h4><p>內容以「一句話先回答」加清楚數字的問答形式撰寫，品牌資訊各平台一致，並開放 AI 搜尋讀取；每月固定追蹤 AI 是否提到星展、提到哪一間。</p></div>
+   <div><div class="lv">廣告投放</div><h4>算得出「每一件成交花多少錢」</h4><p>Google 與 Meta 廣告導到對應分店頁；分店回填成交結果後，回傳給廣告平台學習「會成交的客人」，讓預算花在真正有效的地方。</p></div>
+   <div><div class="lv">LINE 名單</div><h4>每一位來問的人都不會斷線</h4><p>客人用 LINE 一鍵留下聯絡方式，或填稱呼與手機；聊到一半離開，系統自動建立回訪任務，由最近的分店專員接手。</p></div>
+   <div><div class="lv">短影音與社群</div><h4>影片帶來的人，有地方安心了解</h4><p>兩個短影音頻道與 Threads、粉專的流量導進網站，故事與顧問群延續影片人設的溫度，再轉成諮詢與到店。</p></div>
+   <div><div class="lv">營運後台</div><h4>一個後台看懂所有數據</h4><p>名單管理、文章發佈、分店資訊、評論、Google／Meta 廣告與 LINE 數據集中在同一個儀表板，直營看全部、加盟店只看自己的。</p></div>
+   <div><div class="lv">AI 輔助</div><h4>AI 起稿，人做決定</h4><p>AI 協助撰寫文章、回覆、廣告文案與素材變體，並每週提出預算與關鍵字建議；所有發佈與調整都由人員確認後才執行，金融用語一律人工把關。</p></div>
+  </div></div>
+
+  <div class="sec"><div class="num">06 ・ 建置路線</div><h3>分四個階段，約六個月完成</h3><p class="lead">不必等整套系統做完，第一階段兩週內就能讓網站開始接名單。</p>
+  <div class="road">
+   <div><div class="wk">第 1–2 週</div><h4>先接住客人</h4><ul><li>表單與 LINE 綁定上線</li><li>追蹤碼與轉換設定</li><li>送出廣告與平台審核</li></ul></div>
+   <div><div class="wk">第 3–10 週</div><h4>品牌官網上線</h4><ul><li>主站與五間分店頁</li><li>舊網址 301 轉址</li><li>文章搬家、名單管理後台</li></ul></div>
+   <div><div class="wk">第 11–18 週</div><h4>數據看得見</h4><ul><li>跨平台數據儀表板</li><li>成交資料回傳廣告</li><li>商家檔案與社群排程</li></ul></div>
+   <div><div class="wk">第 19–26 週</div><h4>AI 幫忙加速</h4><ul><li>AI 預算與成效建議</li><li>AI 素材工坊</li><li>核准流程與每週摘要</li></ul></div>
+  </div></div>
+
+  <div class="sec"><div class="num">07 ・ 需要星展協助</div><h3>開始前需要準備的資料</h3><p class="lead">所有帳號都建議開在星展名下，由我們以管理員身分協助操作，資料永遠屬於星展。</p>
+  <ul class="need">
+   <li>各店當舖營業許可字號與公司登記資料</li>
+   <li>各分店 LINE 官方帳號管理權限，以及是否新設品牌總部 LINE</li>
+   <li>五間店 Google 商家檔案的管理權限</li>
+   <li>Google Analytics、Search Console、Google Ads、Meta 廣告帳戶權限</li>
+   <li>五個舊網域與新品牌網域的管理權限</li>
+   <li>門市與顧問的實拍照片及肖像使用同意</li>
+   <li>新版 Logo、品牌故事與創辦人資料確認</li>
+   <li>各項服務可公開的利率與費用說明</li>
+   <li>加盟店名單歸屬與資料共享的約定</li>
+   <li>每店一位回填名單結果的窗口</li>
+  </ul>
+  <a class="back" href="#/">← 回到網站首頁</a></div>
+
+  </div></div>`}
+};
+
+
+/* ===== SEO／GEO：每頁自動產生描述、canonical 與結構化資料（正式版改由伺服器端輸出） ===== */
+const SITE='https://〔品牌網域〕';
+function seoHead(p,title){const H=document.head;const set=(sel,mk)=>{let e=H.querySelector(sel);if(!e){e=mk();H.appendChild(e)}return e};
+  const path='/'+p.join('/');const b=p[0]==='locations'&&br(p[1]);let desc='星展典當機構，北中部五間合法立案當舖。汽機車借款免留車、支客票貼現、房屋土地融資、債務整合，24 小時客服，全程保密。';
+  const org={"@type":"Organization","@id":SITE+"/#org","name":"星展典當機構","url":SITE,"logo":SITE+"/logo.svg","sameAs":[]};
+  let g=[org];
+  const shop=x=>({"@type":"PawnShop","@id":SITE+"/locations/"+x.slug,"name":x.name,"parentOrganization":{"@id":SITE+"/#org"},"url":SITE+"/locations/"+x.slug,"telephone":"+886-"+x.phone.replace(/^0/,''),"address":{"@type":"PostalAddress","streetAddress":x.address,"addressRegion":x.county,"addressCountry":"TW"},"areaServed":x.areas,"openingHours":x.hours,"aggregateRating":x.rating?{"@type":"AggregateRating","ratingValue":x.rating,"reviewCount":x.reviews}:undefined,"hasMap":x.gmap});
+  if(b){desc=`${b.name}位於${b.address}，服務${b.areas.join('、')}。${b.hours}。汽機車借款、支客票、房屋土地、債務整合，電話 ${b.phone}。`;g.push(shop(b))}
+  else if(!p.length) g=g.concat(BRANCHES.map(shop));
+  else if(p[0]==='faq'){desc='當舖借款常見問題：利息怎麼算、會不會被家人知道、信用不好能不能借、汽車要不要留車。';g.push({"@type":"FAQPage","mainEntity":FAQ.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))})}
+  set('meta[name=description]',()=>Object.assign(document.createElement('meta'),{name:'description'})).content=desc;
+  set('link[rel=canonical]',()=>Object.assign(document.createElement('link'),{rel:'canonical'})).href=SITE+path;
+  set('script#ld',()=>Object.assign(document.createElement('script'),{id:'ld',type:'application/ld+json'})).textContent=JSON.stringify({"@context":"https://schema.org","@graph":g})}
+function pHero({img,en,t,s,crumb,badge}){return `<div class="phero ${img?'':'noimg'}">${img?`<img class="bgimg" src="${img}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#/">首頁</a> ／ ${crumb}</div>${badge?`<span class="badge">${badge}</span>`:`<div class="en" style="color:var(--gold-l);margin-bottom:10px">${en}</div>`}<h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
+function procHTML(){return `<div class="proc">${[['線上或電話諮詢','說明需求，免費初步評估。'],['到店專業估價','攜帶證件與擔保品，一對一說明。'],['確認方案簽約','利率、期數、費用完整揭露。'],['當日撥款','資料齊全，最快當天取得資金。']].map((x,i)=>`<div class="ps rv d${i+1}"><div class="n">0${i+1}</div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>`}
+function nf(){return `<section style="padding-top:200px"><div class="wrap"><h2>找不到頁面</h2><a class="btn btn-ink" href="#/">回首頁</a></div></section>`}
+
+/* ================= 互動 ================= */
+let heroTimer;
+function initHero(){
+  const h=$('#hero'); if(!h) return;
+  const slides=[...h.querySelectorAll('.slide')], caps=[...h.querySelectorAll('.cap')], dots=[...h.querySelectorAll('.dots i')]; let i=0;
+  const go=n=>{[slides,caps,dots].forEach(a=>a[i]&&a[i].classList.remove('on'));i=(n+slides.length)%slides.length;[slides,caps,dots].forEach(a=>a[i]&&a[i].classList.add('on'))};
+  const restart=()=>{clearInterval(heroTimer);heroTimer=setInterval(()=>go(i+1),6500)};
+  dots.forEach((d,n)=>d.onclick=()=>{go(n);restart()});
+  h.querySelectorAll('.harr').forEach(a=>a.onclick=()=>{go(i+ +a.dataset.d);restart()});
+  if(slides.length>1)restart();else{clearInterval(heroTimer);caps.forEach(c=>c.classList.add('on'))}
+  h.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count, small=el.querySelector('small'); const t0=performance.now()+600;
+    const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1600)); const v=Math.round(to*(1-Math.pow(1-p,3))); el.firstChild.nodeValue=v; if(p<1) requestAnimationFrame(tick)};
+    if(!el.firstChild||el.firstChild.nodeType!==3) el.insertBefore(document.createTextNode('0'),el.firstChild); requestAnimationFrame(tick);});
+}
+function initMap(){
+  const m=$('#twmap'); if(!m) return; const tip=$('#tip'), svg=m.querySelector('svg');
+  const show=(slug,ev)=>{const b=br(slug); const r=m.getBoundingClientRect();
+    tip.innerHTML=`<b>${b.name}</b><span>${b.soon?'即將開幕':b.address}</span><br><span style="color:var(--gold)">點擊進入分店頁 →</span>`;
+    tip.style.left=Math.min(r.width-230,ev.clientX-r.left+16)+'px'; tip.style.top=(ev.clientY-r.top-20)+'px'; tip.classList.add('on');
+    svg.querySelectorAll('.county').forEach(c=>c.classList.toggle('hl',c.dataset.c===b.county));};
+  const hide=()=>{tip.classList.remove('on');svg.querySelectorAll('.county.hl').forEach(c=>c.classList.remove('hl'))};
+  svg.querySelectorAll('.flag').forEach(f=>{f.onmousemove=e=>show(f.dataset.s,e);f.onmouseleave=hide;f.onclick=()=>go('#/locations/'+f.dataset.s)});
+  svg.querySelectorAll('.county.has').forEach(c=>{const b=BRANCHES.find(x=>x.county===c.dataset.c); c.onmousemove=e=>show(b.slug,e); c.onmouseleave=hide; c.onclick=()=>go('#/locations/'+b.slug)});
+  svg.querySelectorAll('.pcard').forEach(c=>{c.onmousemove=e=>{show(c.dataset.s,e);svg.querySelector(`.ldr[data-s=${c.dataset.s}]`).classList.add('on')};c.onmouseleave=()=>{hide();svg.querySelectorAll('.ldr.on').forEach(l=>l.classList.remove('on'))};c.onclick=()=>go('#/locations/'+c.dataset.s)});
+  document.querySelectorAll('.bitem[data-s]').forEach(it=>{it.onmouseenter=()=>{const b=br(it.dataset.s);svg.querySelectorAll('.county').forEach(c=>c.classList.toggle('hl',c.dataset.c===b.county))};it.onmouseleave=hide});
+}
+function initReveal(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+function initGallery(){document.querySelectorAll('.gal .g[data-src]').forEach(g=>g.onclick=()=>{$('#lbImg').src=g.dataset.src;$('#lb').classList.add('on')})}
+function onScroll(){$('#hdr').classList.toggle('solid',scrollY>60||!document.querySelector('.hero,.phero'))}
+
+
+/* ===== v9：動態背景（潮起潮落的日出／夜裡的溫暖光點） ===== */
+function initFx(){document.querySelectorAll('canvas.fxcv:not([data-on])').forEach(cv=>{cv.dataset.on=1;const mode=cv.dataset.mode,ctx=cv.getContext('2d');let W=0,H=0,vis=true,raf=0;
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+  const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw)});io.observe(cv);
+  let draw;
+  if(mode==='dawn'){
+    const ST=Array.from({length:170},()=>({x:Math.random(),y:Math.pow(Math.random(),1.6)*.55,r:R(.3,1.3),p:R(0,6.28),s:R(.6,2.2)}));
+    const CL=Array.from({length:7},(_,i)=>({x:Math.random(),y:R(.3,.56),w:R(.18,.42),h:R(.008,.022),v:R(.002,.006)*(i%2?1:-1),a:R(.25,.55)}));
+    const MO=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:R(.6,1.8),v:R(.003,.01),p:R(0,6.28)}));
+    const tree=new Image();tree.src='img/emblem_l.png';
+    draw=ms=>{raf=0;if(!cv.isConnected){ro.disconnect();io.disconnect();return}const t=(ms||0)/1000,hz=H*.64,sx=W*.68,sR=Math.min(W,H)*.1,sy=hz-sR*.2-Math.sin(t*.04)*sR*.25;
+      // sky
+      let g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#0e1230');g.addColorStop(.35,'#2b2148');g.addColorStop(.62,'#7a3f5a');g.addColorStop(.85,'#d9775a');g.addColorStop(1,'#f7b46c');ctx.fillStyle=g;ctx.fillRect(0,0,W,hz+1);
+      // stars (fade toward horizon)
+      ST.forEach(s=>{const a=(1-s.y/.55)*(.45+.55*Math.sin(t*s.s+s.p));if(a<=0)return;ctx.fillStyle=`rgba(255,246,228,${a*.9})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill();if(s.r>1.1&&a>.6){ctx.fillStyle=`rgba(255,246,228,${a*.25})`;ctx.fillRect(s.x*W-4,s.y*H-.3,8,.6);ctx.fillRect(s.x*W-.3,s.y*H-4,.6,8)}});
+      // sun halo
+      let hg=ctx.createRadialGradient(sx,sy,0,sx,sy,H*.9);hg.addColorStop(0,'rgba(255,224,170,.55)');hg.addColorStop(.12,'rgba(255,180,110,.28)');hg.addColorStop(.4,'rgba(230,120,90,.10)');hg.addColorStop(1,'rgba(230,120,90,0)');ctx.fillStyle=hg;ctx.fillRect(0,0,W,hz);
+      // clouds lit from below
+      CL.forEach(c=>{c.x+=c.v*.016;if(c.x>1.3)c.x=-.4;if(c.x<-.4)c.x=1.3;const cx=c.x*W,cy=c.y*H,cw=c.w*W,ch=c.h*H*3;const near=1-Math.min(1,Math.abs(cx-sx)/(W*.6));let cg=ctx.createRadialGradient(cx,cy,0,cx,cy,cw/2);cg.addColorStop(0,`rgba(${200+55*near},${120+90*near},${110+40*near},${c.a})`);cg.addColorStop(1,'rgba(200,120,110,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ch/cw);ctx.translate(-cx,-cy);ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,cw/2,0,7);ctx.fill();ctx.restore()});
+      // sun disc (clipped above horizon)
+      ctx.save();ctx.beginPath();ctx.rect(0,0,W,hz);ctx.clip();let sg=ctx.createRadialGradient(sx,sy,0,sx,sy,sR*1.6);sg.addColorStop(0,'#fffbea');sg.addColorStop(.55,'#ffe3a6');sg.addColorStop(.62,'rgba(255,190,110,.9)');sg.addColorStop(1,'rgba(255,170,100,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sx,sy,sR*1.6,0,7);ctx.fill();ctx.restore();
+      // tree on the headland, standing in front of the sun
+      const tx=W*.88,th=Math.min(H*.16,W*.12);
+      ctx.fillStyle='#1d1422';ctx.beginPath();ctx.moveTo(tx-th*1.5,hz+1);ctx.quadraticCurveTo(tx-th*.5,hz-th*.16,tx,hz-th*.14);ctx.quadraticCurveTo(tx+th*.8,hz-th*.1,W+20,hz-th*.04);ctx.lineTo(W+20,hz+2);ctx.closePath();ctx.fill();
+      if(tree.complete&&tree.naturalWidth){const tw=th*tree.naturalWidth/tree.naturalHeight;ctx.save();ctx.translate(tx,hz-th*.1);ctx.rotate(Math.sin(t*.9)*.035);ctx.shadowColor='rgba(255,210,140,.85)';ctx.shadowBlur=16+6*Math.sin(t*.7);ctx.drawImage(tree,-tw/2,-th,tw,th);ctx.restore()}
+      // horizon mist
+      let mg=ctx.createLinearGradient(0,hz-H*.05,0,hz+H*.05);mg.addColorStop(0,'rgba(255,214,170,0)');mg.addColorStop(.5,'rgba(255,214,170,.28)');mg.addColorStop(1,'rgba(255,214,170,0)');ctx.fillStyle=mg;ctx.fillRect(0,hz-H*.05,W,H*.1);
+      // sea body
+      let wg=ctx.createLinearGradient(0,hz,0,H);wg.addColorStop(0,'#e3946a');wg.addColorStop(.1,'#a85d5e');wg.addColorStop(.4,'#4e2d4a');wg.addColorStop(1,'#150d1d');ctx.fillStyle=wg;ctx.fillRect(0,hz,W,H-hz);
+      // perspective swells + sun glitter path
+      const N=64;for(let r=1;r<=N;r++){const q=r/N,y=hz+Math.pow(q,1.9)*(H-hz),amp=.6+q*q*9,len=60+q*q*520,sp=.5+q*.9,ph=r*1.7;
+        ctx.beginPath();for(let x=-20;x<=W+20;x+=Math.max(6,14*q+4)){const yy=y+Math.sin(x/len*6.28+t*sp+ph)*amp+Math.sin(x/(len*.43)-t*sp*1.3+ph)*amp*.4;x<=-20?ctx.moveTo(x,yy):ctx.lineTo(x,yy)}
+        ctx.strokeStyle=`rgba(20,10,24,${.08+q*.22})`;ctx.lineWidth=.5+q*2;ctx.stroke();
+        ctx.strokeStyle=`rgba(255,200,160,${.05+.06*(1-q)})`;ctx.lineWidth=.5+q;ctx.beginPath();for(let x=-20;x<=W+20;x+=Math.max(6,14*q+4)){const yy=y-1-q*2+Math.sin(x/len*6.28+t*sp+ph)*amp;x<=-20?ctx.moveTo(x,yy):ctx.lineTo(x,yy)}ctx.stroke();
+        const spread=sR*(1+q*6),n=8+Math.round(q*14);for(let k=0;k<n;k++){const u=Math.sin(k*12.9898+r*78.233)*43758.5453%1,ox=(u-.5)*2*spread,f=.5+.5*Math.sin(t*(2+u*3)+k*2.1+r);const a=(1-Math.abs(ox)/spread)*f*(.9-q*.35);if(a<.05)continue;const gw=(4+q*30)*(.4+f*.6);ctx.fillStyle=`rgba(255,${220-q*40},${160-q*50},${a})`;ctx.fillRect(sx+ox-gw/2+Math.sin(t*sp+ph+k)*amp,y-.6-q*.8,gw,.8+q*2)}}
+      // drifting light motes
+      MO.forEach(m=>{m.y-=m.v*.016;if(m.y<0){m.y=1;m.x=Math.random()}const a=.2+.3*Math.sin(t*1.3+m.p);if(a<=0)return;ctx.fillStyle=`rgba(255,226,180,${a})`;ctx.beginPath();ctx.arc(m.x*W,m.y*H,m.r,0,7);ctx.fill()});
+      // text-side shade + vignette
+      let sh=ctx.createLinearGradient(0,0,W,0);sh.addColorStop(0,'rgba(12,8,16,.66)');sh.addColorStop(.5,'rgba(12,8,16,.2)');sh.addColorStop(1,'rgba(12,8,16,0)');ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);
+      let vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);ctx.save();ctx.beginPath();ctx.rect(0,0,W,hz);ctx.clip();ctx.globalCompositeOperation='lighter';let bl=ctx.createRadialGradient(sx,sy,0,sx,sy,sR*2.2);bl.addColorStop(0,'rgba(255,240,200,.75)');bl.addColorStop(.4,'rgba(255,200,130,.35)');bl.addColorStop(1,'rgba(255,170,100,0)');ctx.fillStyle=bl;ctx.beginPath();ctx.arc(sx,sy,sR*2.2,0,7);ctx.fill();ctx.restore();
+      if(!red&&vis)raf=requestAnimationFrame(draw)};
+  }else{
+    const light=mode==='light',dark=mode==='dark',night=mode==='night';
+    const P=Array.from({length:night?46:light?30:34},()=>({x:Math.random(),y:Math.random(),r:night?R(2,18):R(2,12),v:R(.004,.012),a:R(0,6.28),s:R(.4,1.4)}));
+    draw=ms=>{raf=0;if(!cv.isConnected){ro.disconnect();io.disconnect();return}const t=(ms||0)/1000;ctx.clearRect(0,0,W,H);
+      if(night){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a100a');g.addColorStop(1,'#3a2414');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const cg=ctx.createRadialGradient(W/2,H*.55,0,W/2,H*.55,Math.max(W,H)*.6);cg.addColorStop(0,`rgba(233,170,100,${.22+.06*Math.sin(t*.6)})`);cg.addColorStop(1,'rgba(233,170,100,0)');ctx.fillStyle=cg;ctx.fillRect(0,0,W,H)}
+      const col=light?'201,150,80':'255,214,150',base=light?.12:dark?.1:.18,amp=light?.1:dark?.1:.16;
+      P.forEach(p=>{p.y-=p.v*.02;if(p.y<-.1){p.y=1.1;p.x=Math.random()}const x=p.x*W+Math.sin(t*.4+p.a)*18,y=p.y*H,a=base+amp*Math.sin(t*p.s+p.a);if(a<=0)return;const rg=ctx.createRadialGradient(x,y,0,x,y,p.r);rg.addColorStop(0,`rgba(${col},${a+.1})`);rg.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,p.r,0,7);ctx.fill()});
+      if(!red&&vis)raf=requestAnimationFrame(draw)};
+  }
+  raf=requestAnimationFrame(draw)})}
+/* ===== Logo 動態（可在上方示意列切換） ===== */
+const FX=['1 反光掃過','2 浮雕起伏','3 輕盈漂浮','4 金光呼吸','5 英文字距呼吸','6 小樹搖曳','7 立體擺動','8 金色流光＋小樹搖曳（已選用）','9 進場浮現','0 靜止'];
+let fxNow='8';
+function setFx(v){fxNow=v;localStorage.setItem('xzFx2',v);document.querySelectorAll('.brand').forEach(b=>{b.className=b.className.replace(/\bfx\d\b/g,'').trim();b.classList.add('bfx');if(v!=='0'){void b.offsetWidth;b.classList.add('fx'+v)}})}
+/* ===== 進站歡迎畫面：輕觸一下即進站並播放音樂（瀏覽器規定聲音需由使用者觸發） ===== */
+function initSplash(){
+  const d=document.createElement('div');d.id='splash';d.innerHTML='<div><img src="img/emblem.png" alt=""><h2>致 還在努力的你</h2><p>人生有潮起潮落，有聚散離合。</p><span class="tap">星展陪你</span></div>';
+  const go=()=>{try{sessionStorage.setItem('xzSplash','1')}catch(e){}userMuted=false;try{localStorage.setItem('xzMuted','0')}catch(e){}startMusic();d.classList.add('out');setTimeout(()=>d.remove(),1100);document.querySelectorAll('.hero .ln span').forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''})};
+  d.addEventListener('click',go);d.addEventListener('touchend',e=>{e.preventDefault();go()},{passive:false});document.body.appendChild(d)}
+function render(){rendering=true;setTimeout(()=>rendering=false,300);if(POS[lastHash]==null||scrollY)POS[lastHash]=scrollY||POS[lastHash]||0;
+  const p=(location.hash.replace(/^#\/?/,'')||'').split('/').filter(Boolean);
+  let html,nav=p[0]||'home',title='星展典當機構｜合法當舖・汽機車借款・債務整合｜北中部五大據點';
+  if(!p.length) html=P.home();
+  else if(p[0]==='locations'&&p[1]){html=P.branch(p[1]);const b=br(p[1]);if(b) title=`${b.areas[0]}當舖推薦｜汽機車借款・支票貼現｜${b.name}`;nav='locations'}
+  else if(p[0]==='services'&&p[1]){html=P.service(p[1]);const s=sv(p[1]);if(s) title=`${s.name}｜星展典當機構`;nav='services'}
+  else if(P[p[0]]) html=P[p[0]](); else html=nf();
+  $('#app').innerHTML=html; document.title=title+'（示意稿）';seoHead(p,title);
+  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+  $('#nav').classList.remove('open');
+  const back=!navFwd&&POS[location.hash]!=null;navFwd=false;lastHash=location.hash;
+  initHero(); initMap(); initFx(); setFx(fxNow); initReveal(); initGallery(); onScroll();
+  if(back){const y=POS[location.hash];document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));restoreY(y)}else jump(0);
+}
+$('#fB').innerHTML=BRANCHES.map(b=>`<li><a href="#/locations/${b.slug}">${b.name}</a></li>`).join('');
+$('#fS').innerHTML=SERVICES.map(s=>`<li><a href="#/services/${s.slug}">${s.name}</a></li>`).join('');
+
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('hashchange',render);
+document.body.insertAdjacentHTML('beforeend',chatHTML());history.scrollRestoration='manual';
+function jumpTo(id){const el=document.getElementById(id);if(!el){go('#/locations');return}scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}
+render();
+</script>
+</body>
+</html>
