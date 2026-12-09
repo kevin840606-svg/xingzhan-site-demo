@@ -894,11 +894,6 @@ body{touch-action:pan-y pinch-zoom}
 .svcwrap2 .trust{flex-wrap:nowrap;white-space:nowrap;gap:clamp(8px,3vw,28px);font-size:clamp(11px,3.1vw,13.5px);letter-spacing:clamp(0px,.4vw,.15em);margin-top:16px}
 .svcwrap2 .trust span:before{margin-right:clamp(2px,.8vw,6px)}
 
-.svcwrap2 .svcbar{grid-template-columns:repeat(6,1fr)}
-.svcwrap2 .svcbar a{border-bottom:0!important;border-right:1px solid var(--line);padding:16px 4px 14px;gap:8px;font-size:clamp(11px,1.6vw,14px);line-height:1.35;letter-spacing:.02em}
-.svcwrap2 .svcbar a:last-child{border-right:0}
-.svcwrap2 .svcbar .ico{width:clamp(22px,3.4vw,32px);height:clamp(22px,3.4vw,32px)}
-@media(max-width:560px){.svcwrap2{padding:6px 12px 0}.svcwrap2 .svcbar a{padding:12px 2px 10px;gap:6px;font-size:10.5px}}
 
 .ffmore{text-align:center;margin-top:28px}
 .ffi>.ico{width:72px;height:72px;opacity:.85}
@@ -927,6 +922,31 @@ body{touch-action:pan-y pinch-zoom}
  .fxcv{will-change:auto}
 }
 @media(min-width:600px) and (max-width:900px){.ff{grid-template-columns:repeat(3,1fr)}}
+
+nav.main a.nav-rp{color:var(--muted);font-size:.92em}
+nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
+.chat-hb{display:flex;align-items:center;gap:6px}
+.chat-h .rp-btn{font-size:12px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;line-height:1;color:#f3e2c0;letter-spacing:.06em}
+.rp{position:fixed;inset:0;z-index:300;background:rgba(30,22,16,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.rp.on{display:flex}
+.rp-box{background:#fffaf3;border-radius:20px;width:min(460px,100%);max-height:calc(100% - 20px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.rp-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ink);color:#fff;border-radius:20px 20px 0 0;border-bottom:2px solid var(--gold)}
+.rp-h b{font-family:"Noto Serif TC",serif;font-size:17px;letter-spacing:.08em}.rp-h button{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.rp-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.rp-b label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted)}
+.rp-b select,.rp-b textarea,.rp-b input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text)}
+.rp-intro{margin:0;font-size:14px;color:var(--text)}
+.rp-auto{margin:0;font-size:12px;color:var(--muted);background:#f3ebdd;border-radius:10px;padding:8px 10px}
+.rp-go{width:100%;justify-content:center}
+.rp-pv{margin:0;text-align:center}
+.rp-ok{text-align:center;padding:18px 0}.rp-ok div{width:54px;height:54px;border-radius:50%;background:var(--gold);color:#fff;font-size:28px;display:grid;place-items:center;margin:0 auto 12px}.rp-ok b{display:block;font-size:17px;margin-bottom:6px}.rp-ok p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.rp-pv .ph{white-space:normal;display:inline;font-size:11.5px}
+.rp-box{overflow-x:hidden}
+
+.hdr-r{display:flex;align-items:center;gap:10px}
+.hdr-rp{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+@media(min-width:1561px){nav.main a.nav-rp,nav.main a[data-nav="home"]{display:none}.hdr-rp{display:inline-block}header.site nav.main{gap:16px;font-size:13.5px}}
+@media(max-width:1560px){header.site nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);flex-direction:column;padding:16px 28px 24px;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.1);grid-column:auto;grid-row:auto}header.site nav.main.open{display:flex}header.site .menu-btn{display:block}}
 </style>
 </head>
 <body>
@@ -946,8 +966,9 @@ body{touch-action:pan-y pinch-zoom}
     <a href="#/forfeit" data-nav="forfeit">流當品</a>
     <a href="#/story" data-nav="story">品牌故事</a>
     <a href="#/knowledge" data-nav="knowledge">財務知識</a>
+    <a href="javascript:void 0" class="nav-rp" onclick="openReport()">回報問題</a>
   </nav>
-  <div class="hdr-r"><button class="snd" id="snd" onclick="toggleMusic()" aria-label="靜音／取消靜音" title="背景音樂"><svg class="s-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="s-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+  <div class="hdr-r"><button class="hdr-rp" onclick="openReport()" title="回報問題">⚑ 回報問題</button><button class="snd" id="snd" onclick="toggleMusic()" aria-label="靜音／取消靜音" title="背景音樂"><svg class="s-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="s-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
   <button class="menu-btn" aria-label="選單" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
 </div></header>
 
@@ -1110,9 +1131,9 @@ const COUNTIES=[['基隆市','luzhou'],['台北市','luzhou'],['新北市','luzh
 const AMTS=['10 萬以下','10–50 萬','50–200 萬','200 萬以上','還不確定'];
 
 /* 諮詢表單（選單＋自填） */
-function quickEst(){return `<div class="qe rv"><div class="qe-h"><h3>說說你的狀況，我們幫你想辦法</h3><p>留下稱呼和手機，就算聊到一半斷線，顧問也能主動聯絡你。</p></div>
+function quickEst(b){return `<div class="qe rv"><div class="qe-h"><h3>說說你的狀況，${b?`${b.short}店`:'我們'}幫你想辦法</h3><p>留下稱呼和手機，就算聊到一半斷線，顧問也能主動聯絡你。</p></div>
   <div class="qe-f">
-    <label>你在哪裡<select id="qeArea">${COUNTIES.map(c=>`<option>${c[0]}</option>`).join('')}</select></label>
+    <label>你在哪裡<select id="qeArea">${COUNTIES.map(c=>`<option${b&&b.city.startsWith(c[0])?' selected':''}>${c[0]}</option>`).join('')}</select></label>
     <label>大約需要多少<select id="qeAmt" onchange="$('#qeAmtT').hidden=this.value!=='自己填寫金額';if(!$('#qeAmtT').hidden)$('#qeAmtT').focus()">${AMTS.map(a=>`<option>${a}</option>`).join('')}<option>自己填寫金額</option></select><input id="qeAmtT" placeholder="例如：8 萬" hidden></label>
     <label>怎麼稱呼你<input id="qeName" placeholder="例如：王先生" autocomplete="name"></label>
     <label>手機<input id="qePhone" type="tel" inputmode="numeric" placeholder="09xx-xxx-xxx" autocomplete="tel"></label>
@@ -1121,12 +1142,32 @@ function quickEst(){return `<div class="qe rv"><div class="qe-h"><h3>說說你�
     <button class="btn btn-gold qe-go" onclick="chatFromEst()">跟客服聊聊 <span class="arr">→</span></button>
     <p class="qe-pv">資料只用來聯絡你，全程保密，不會轉給第三方。${ph('正式版串接 LINE Login：綁定後取得客戶的 LINE 身分，客服可透過官方帳號回訪')}</p>
   </div></div>`}
+
+let rpFrom='';
+function openReport(from){rpFrom=from||'選單';const ua=navigator.userAgent;const dev=/iPad|Macintosh.*Mobile|Macintosh/.test(ua)&&'ontouchend' in document?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'電腦';
+  const pg=document.title.replace('（示意稿）','');$('#rpAuto').textContent=`會一起附上：目前頁面「${pg}」・裝置 ${dev}・螢幕 ${innerWidth}×${innerHeight}`;
+  $('#rp').classList.add('on');document.body.style.overflow='hidden';$('#nav').classList.remove('open')}
+function closeReport(){$('#rp').classList.remove('on');document.body.style.overflow=''}
+function sendReport(){const d=$('#rpDesc').value.trim();if(!d){$('#rpErr').hidden=false;return}
+  $('#rpB').innerHTML='<div class="rp-ok"><div>✓</div><b>已收到你的回報，謝謝你！</b><p>我們會盡快確認並修正。若有留下聯絡方式，處理好後會通知你。</p><button class="btn btn-line" onclick="closeReport()">關閉</button></div>'}
 function lineBind(){CH.line=true;if(!$('#qeName').value)$('#qeName').value='王先生';$('#qeLine').innerHTML='<span class="qe-ok">✓ 已綁定 LINE（示意）・顧問可用 LINE 回覆你</span>';$('#qeErr').hidden=true}
 
 /* ===== 24 小時客服（示意：規則式對話，正式版接客服系統） ===== */
 const CH={need:null,area:null,areaName:null,amt:null,name:'',phone:'',line:false};
 function chatHTML(){return `<button class="chat-fab" id="chatFab" aria-label="24 小時客服"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg><span>客服</span></button>
-<div class="chat" id="chat"><div class="chat-h" onclick="if(!event.target.closest('button'))$('#chatB').scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer"><div><b>星展客服</b><span><i class="dot"></i>24 小時都在，慢慢說沒關係</span></div><button onclick="closeChat()" aria-label="關閉">×</button></div>
+<div class="rp" id="rp" onclick="if(event.target===this)closeReport()"><div class="rp-box" role="dialog" aria-label="回報問題">
+  <div class="rp-h"><b>回報問題</b><button onclick="closeReport()" aria-label="關閉">×</button></div>
+  <div class="rp-b" id="rpB">
+    <p class="rp-intro">使用網站時遇到任何問題，例如畫面跑版、按鈕沒反應、文字有誤，都歡迎告訴我們，我們會盡快修正。</p>
+    <label>問題類型<select id="rpType"><option>畫面顯示異常</option><option>按鈕或功能沒有反應</option><option>文字或資訊有誤</option><option>載入很慢</option><option>其他建議</option></select></label>
+    <label>發生了什麼事？<textarea id="rpDesc" rows="4" placeholder="例如：在 iPad 上打開蘆洲分店頁，地圖沒有出現"></textarea></label>
+    <label>聯絡方式（選填）<input id="rpContact" placeholder="手機或 Email，方便我們回覆你"></label>
+    <p class="rp-auto" id="rpAuto"></p>
+    <p class="qe-err" id="rpErr" hidden>請簡單描述一下遇到的問題</p>
+    <button class="btn btn-gold rp-go" onclick="sendReport()">送出回報 <span class="arr">→</span></button>
+    <p class="rp-pv"><span class="ph">正式版會連同頁面、裝置與時間一起送到後台「問題回報」清單，並通知負責人</span></p>
+  </div></div></div>
+<div class="chat" id="chat"><div class="chat-h" onclick="if(!event.target.closest('button'))$('#chatB').scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer"><div><b>星展客服</b><span><i class="dot"></i>24 小時都在，慢慢說沒關係</span></div><div class="chat-hb"><button class="rp-btn" onclick="openReport('客服視窗')" aria-label="回報問題" title="回報問題"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>回報問題</button><button onclick="closeChat()" aria-label="關閉">×</button></div></div>
 <div class="chat-b" id="chatB"></div><div class="chat-q" id="chatQ"></div>
 <form class="chat-i" onsubmit="event.preventDefault();sendText()"><input id="chatIn" placeholder="想問什麼都可以，直接打字" autocomplete="off"><button>送出</button></form>
 <div class="chat-note">示意版。正式版接入客服系統：深夜由線上客服助理先回覆，再由門市顧問親自接手。</div></div>`}
