@@ -1245,7 +1245,10 @@ function autoMusic(){if(userMuted)return;if(BGM){bgmEl.src=BGM;bgmEl.play().then
 bgmEl.preload='auto';if(!userMuted){bgmEl.src=BGM||'';}
 const _boot=()=>{initSplash();autoMusic();const sel=document.querySelector('.fxsel select');if(sel){sel.innerHTML=FX.map(x=>`<option value="${x[0]}" ${x[0]===fxNow?'selected':''}>${x}</option>`).join('')}};if(document.readyState==='loading')addEventListener('DOMContentLoaded',_boot);else _boot();
 /* 重新回到頁面（從快取還原，或離開超過 1 分鐘後再回來）時，再顯示一次進站畫面 */
-let _hidAt=0;addEventListener('pageshow',e=>{if(e.persisted&&!document.getElementById('splash')){stopMusic();initSplash()}});document.addEventListener('visibilitychange',()=>{if(document.hidden){_hidAt=Date.now()}else if(_hidAt&&Date.now()-_hidAt>60000&&!document.getElementById('splash')){stopMusic();initSplash();try{scrollTo(0,0)}catch(e){}}});
+let _hidAt=0;const SPLASH_GAP=10*60*1000;
+addEventListener('pagehide',()=>{_hidAt=Date.now()});
+addEventListener('pageshow',e=>{if(e.persisted&&_hidAt&&Date.now()-_hidAt>SPLASH_GAP&&!document.getElementById('splash')){stopMusic();initSplash()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){_hidAt=Date.now()}else if(_hidAt&&Date.now()-_hidAt>SPLASH_GAP&&!document.getElementById('splash')){stopMusic();initSplash()}});
 
 /* ===== 可拖曳的客服圓鈕：放開後自動貼齊最近的邊 ===== */
 function initFab(){const f=$('#chatFab');if(!f)return;let sx,sy,ox,oy,moved=false,drag=false;
@@ -1298,19 +1301,19 @@ function closePick(){pickStop();$('#mpick').classList.remove('on')}
 /* 捲動位置：Safari 不支援 behavior:'instant'，改為暫時關閉平滑捲動再跳 */
 function jump(y){const h=document.documentElement,o=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=o}
 let restoreT=[];function restoreY(y){restoreT.forEach(clearTimeout);let stop=false;const cancel=()=>{stop=true};addEventListener('touchstart',cancel,{once:true,passive:true});addEventListener('wheel',cancel,{once:true,passive:true});
-  jump(y);requestAnimationFrame(()=>jump(y));restoreT=[60,180,400,800,1500].map(t=>setTimeout(()=>{if(!stop&&Math.abs(scrollY-y)>4)jump(y)},t))}
+  jump(y);requestAnimationFrame(()=>jump(y));restoreT=[60,180,400,800,1500,2400].map(t=>setTimeout(()=>{if(!stop&&Math.abs(scrollY-y)>4)jump(y)},t))}
 /* ===== 返回手勢與捲動位置記憶 ===== */
-const POS={};let lastY=0,lastHash=location.hash,navFwd=false;
-addEventListener('scroll',()=>{lastY=scrollY;if(!rendering)POS[location.hash]=scrollY},{passive:true});let rendering=false;
+const POS=(()=>{try{return JSON.parse(sessionStorage.getItem('xzPos')||'{}')}catch(e){return{}}})();let _posT=0;const savePos=()=>{clearTimeout(_posT);_posT=setTimeout(()=>{try{sessionStorage.setItem('xzPos',JSON.stringify(POS))}catch(e){}},250)};let lastY=0,lastHash=location.hash,navFwd=false;
+addEventListener('scroll',()=>{lastY=scrollY;if(!rendering){POS[location.hash]=scrollY;savePos()}},{passive:true});let rendering=false;
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(a)navFwd=true},true);
 function go(h){navFwd=true;location.hash=h}
 let tx=0,ty=0,tt=0,tOk=false;
-addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tOk=e.touches.length===1&&!e.target.closest('input,select,textarea,iframe,.chat-fab,.mp-box')},{passive:true});
+let tHash='';addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tHash=location.hash;tOk=e.touches.length===1&&t.clientX>34&&!e.target.closest('input,select,textarea,iframe,.chat-fab,.mp-box,.rp-box')},{passive:true});
 function backAction(){if($('#mpick.on'))return closePick();if($('#chat').classList.contains('on'))return closeChat();if($('#lb.on')){$('#lb').classList.remove('on');return}
   if(location.hash&&location.hash!=='#/'&&location.hash!=='#'){backToast();history.length>1?history.back():go('#/')}}
 function backToast(){let t=$('#bt');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="bt" class="btoast">← 上一頁</div>');t=$('#bt')}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700)}
 /* 手機：手指由左往右滑 */
-addEventListener('touchend',e=>{if(!tOk)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(dx>70&&Math.abs(dy)<dx*.6&&Date.now()-tt<800)backAction()},{passive:true});
+addEventListener('touchend',e=>{if(!tOk)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(dx>70&&Math.abs(dy)<dx*.6&&Date.now()-tt<800)setTimeout(()=>{if(location.hash===tHash)backAction()},90)},{passive:true});
 /* 電腦觸控板：兩指由左往右滑 */
 let wx=0,wt=0,wLock=0;
 addEventListener('wheel',e=>{const now=Date.now();if(now<wLock)return;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5||(e.target.closest&&e.target.closest('.mp-box,.chat-b,iframe')))return;if(now-wt>350)wx=0;wt=now;wx+=e.deltaX;if(wx<-140){wx=0;wLock=now+900;backAction()}},{passive:true});
@@ -1520,7 +1523,7 @@ story(){return `${pHero({img:'img/story.jpg',en:'Brand Story',t:'品牌故事',s
       </ul>
 
       <p class="pull rv" style="margin-top:56px">「我希望每一個走進星展的人，<br>離開的時候，肩膀都能輕一點。」</p>
-      <p class="sign rv">— 星展品牌主理人　${ph('姓名')}</p>
+      <p class="sign rv">— 星展品牌主理人　熊熊</p>
     </article>
   </div></section>
 
