@@ -958,6 +958,11 @@ nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
 .chat-fab{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));right:16px}
 .chat-fab,.chat-fab *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chat-fab.dragging{transition:none!important;will-change:left,top}
+
+.mock-bar{position:sticky;top:0;z-index:75;height:40px;padding:0!important;display:flex;align-items:center;box-sizing:border-box}
+.mock-bar .wrap{width:100%;flex-wrap:nowrap!important}
+.mb-plan{padding:3px 4px 3px 14px}.mb-plan b{padding:2px 10px}
+header.site{top:40px!important}
 </style>
 </head>
 <body>
@@ -1794,7 +1799,7 @@ $('#fS').innerHTML=SERVICES.map(s=>`<li><a href="#/services/${s.slug}">${s.name}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('hashchange',render);
 document.body.insertAdjacentHTML('beforeend',chatHTML());history.scrollRestoration='manual';
-function jumpTo(id){const el=document.getElementById(id);if(!el){go('#/locations');return}scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}
+function jumpTo(id){const el=document.getElementById(id);if(!el){go('#/locations');return}scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
 render();
 </script>
 </body>
