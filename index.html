@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if((navigator.maxTouchPoints||0)>0||matchMedia("(hover:none)").matches)document.documentElement.classList.add("touch")</script>
+<script>(function(){var w=0;function f(){if(innerWidth===w)return;w=innerWidth;document.documentElement.style.setProperty("--vh0",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){w=0;setTimeout(f,300)})})();if((navigator.maxTouchPoints||0)>0||matchMedia("(hover:none)").matches)document.documentElement.classList.add("touch")</script>
 <meta name="robots" content="noindex,nofollow">
 <title>星展典當機構｜示意稿 v9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -914,12 +914,12 @@ body{touch-action:pan-y pinch-zoom}
 /* smooth scrolling on iPad / phones */
 .advposter img{aspect-ratio:16/9}
 .ffi em{right:auto;width:auto;max-width:calc(100% - 20px)}
-@supports(height:100svh){.hero{height:calc(100svh - 110px)}}
+.hero{height:calc(var(--vh0,100vh) - 110px)!important}
 html.touch .grain{animation:none!important;inset:0!important}
 html.touch header.site{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,250,243,.99)!important}
 html.touch .rv,html.touch .rv.in{transform:none!important;transition:opacity .6s ease!important}
 html.touch .hero .slide img,html.touch .advp figure img{animation:none!important;transition:none!important}
-@supports(height:100svh){.phero{height:72svh}.phero.noimg{height:52svh}}
+.phero{height:calc(var(--vh0,100vh) * .72)}.phero.noimg{height:calc(var(--vh0,100vh) * .52)}
 @media(min-width:600px) and (max-width:900px){.ff{grid-template-columns:repeat(3,1fr)}}
 
 nav.main a.nav-rp{color:var(--muted);font-size:.92em}
