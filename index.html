@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if((navigator.maxTouchPoints||0)>0||matchMedia("(hover:none)").matches)document.documentElement.classList.add("touch")</script>
 <meta name="robots" content="noindex,nofollow">
 <title>星展典當機構｜示意稿 v9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -914,12 +915,11 @@ body{touch-action:pan-y pinch-zoom}
 .advposter img{aspect-ratio:16/9}
 .ffi em{right:auto;width:auto;max-width:calc(100% - 20px)}
 @supports(height:100svh){.hero{height:calc(100svh - 110px)}}
-@media (hover:none){
- .grain{animation:none!important;inset:0!important}
- header.site{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,250,243,.99)!important}
- .rv,.rv.in{transform:none!important;transition:opacity .6s ease!important}
- .fxcv{will-change:auto}
-}
+html.touch .grain{animation:none!important;inset:0!important}
+html.touch header.site{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,250,243,.99)!important}
+html.touch .rv,html.touch .rv.in{transform:none!important;transition:opacity .6s ease!important}
+html.touch .hero .slide img,html.touch .advp figure img{animation:none!important;transition:none!important}
+@supports(height:100svh){.phero{height:72svh}.phero.noimg{height:52svh}}
 @media(min-width:600px) and (max-width:900px){.ff{grid-template-columns:repeat(3,1fr)}}
 
 nav.main a.nav-rp{color:var(--muted);font-size:.92em}
@@ -1265,7 +1265,7 @@ function initFab(){const f=$('#chatFab');if(!f)return;let sx,sy,ox,oy,moved=fals
   ['touchstart','touchmove'].forEach(ev=>f.addEventListener(ev,e=>{e.preventDefault()},{passive:false}));
   f.addEventListener('pointercancel',()=>{drag=false;f.classList.remove('dragging');if(moved)snap()});
   f.addEventListener('pointerup',()=>{if(!drag)return;drag=false;f.classList.remove('dragging');if(rq){cancelAnimationFrame(rq);flush()}if(moved)snap();else openChat()});
-  f.onclick=null;addEventListener('resize',snap)}
+  f.onclick=null;let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(f.style.left)snap()}})}
 addEventListener('load',()=>setTimeout(initFab,50));
 
 
@@ -1710,7 +1710,7 @@ function onScroll(){$('#hdr').classList.toggle('solid',scrollY>60||!document.que
 
 
 /* ===== v9：動態背景（潮起潮落的日出／夜裡的溫暖光點） ===== */
-const TOUCH=matchMedia('(hover:none)').matches;let SCRT=0;addEventListener('scroll',()=>{SCRT=performance.now()},{passive:true});
+const TOUCH=(navigator.maxTouchPoints||0)>0||matchMedia('(hover:none)').matches;let SCRT=0;addEventListener('scroll',()=>{SCRT=performance.now()},{passive:true});
 function initFx(){document.querySelectorAll('canvas.fxcv:not([data-on])').forEach(cv=>{cv.dataset.on=1;const mode=cv.dataset.mode,ctx=cv.getContext('2d');let W=0,H=0,vis=true,raf=0,force=true;
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,TOUCH?1.25:1.5);if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1&&cv.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);force=true};
