@@ -1142,7 +1142,7 @@ const COUNTIES=[['基隆市','luzhou'],['台北市','luzhou'],['新北市','luzh
 const AMTS=['10 萬以下','10–50 萬','50–200 萬','200 萬以上','還不確定'];
 
 /* 諮詢表單（選單＋自填） */
-function quickEst(b){return `<div class="qe rv"><div class="qe-h"><h3>說說你的狀況，${b?`${b.short}店`:'我們'}幫你想辦法</h3><p>留下稱呼和手機，就算聊到一半斷線，顧問也能主動聯絡你。</p></div>
+function quickEst(b){return `<div class="qe rv"><div class="qe-h"><h3>說說你的狀況，${b?`${b.short}店`:'我們'}幫你想辦法</h3></div>
   <div class="qe-f">
     <label>你在哪裡<select id="qeArea">${COUNTIES.map(c=>`<option${b&&b.city.startsWith(c[0])?' selected':''}>${c[0]}</option>`).join('')}</select></label>
     <label>大約需要多少<select id="qeAmt" onchange="$('#qeAmtT').hidden=this.value!=='自己填寫金額';if(!$('#qeAmtT').hidden)$('#qeAmtT').focus()">${AMTS.map(a=>`<option>${a}</option>`).join('')}<option>自己填寫金額</option></select><input id="qeAmtT" placeholder="例如：8 萬" hidden></label>
