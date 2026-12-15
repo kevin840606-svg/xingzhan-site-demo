@@ -1094,6 +1094,7 @@ body.adm .soc,body.adm .chat-fab,body.adm header.site,body.adm footer,body.adm .
 .af>.btn{justify-self:start}.adm-main{overflow-x:hidden}
 @media(max-width:820px){.adm-wrap{grid-template-columns:minmax(0,1fr);align-content:start}.adm-side nav{scrollbar-width:none}.adm-side nav::-webkit-scrollbar{display:none}.adm-side{position:sticky;top:0;height:auto;z-index:5;padding:10px 10px 8px;gap:8px}.adm-brand{display:none}.adm-side nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch}.adm-side nav a{padding:8px 12px;font-size:13.5px}.adm-me{display:none}.adm-main{padding:18px 14px 60px}.af{grid-template-columns:1fr}.fun div{grid-template-columns:96px 1fr 54px}.fun em{right:60px}.hb div{grid-template-columns:110px 1fr 50px}}
 .dtl{margin:0 0 6px;padding-left:1.2em;display:grid;gap:8px}.dtl li{line-height:1.8}.dtl.warn li::marker{color:var(--gold)}
+.kwsec{padding:34px 0 40px;background:#f3ece1;border-top:1px solid var(--line)}.kwsec h4{margin:0 0 12px;font-size:13px;letter-spacing:.16em;color:var(--muted);font-weight:500}.kwsec p{margin:0 0 10px;font-size:12.5px;line-height:2;color:#8a7c6e}.kwsec a{color:#8a7c6e;white-space:nowrap}.kwsec a:hover{color:var(--gold)}.kwsec i{font-style:normal;margin:0 7px;color:#c9b89e}
 </style>
 </head>
 <body>
@@ -1547,6 +1548,10 @@ function caseEdit(i){const x=i<0?{img:'img/case1.jpg',t:'',who:'地區・職業�
 function brSave(slug,btn){const box=btn.closest('.af'),o={};box.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());ADM.br=ADM.br||{};ADM.br[slug]=o;Object.assign(br(slug),o);admSave();toast(`${br(slug).name}已儲存，前台已更新`)}
 function socSave(){document.querySelectorAll('[data-s]').forEach(e=>SOC[e.dataset.s]=e.value.trim());ADM.soc=SOC;admSave();toast('社群連結已儲存，右側圖示已更新')}
 
+/* 分店在地關鍵字（參考蘆洲舊站頁尾寫法） */
+const KW_AREAS={luzhou:['蘆洲','三重','五股'],taichung:['台中','南屯','西屯'],taoyuan:['桃園','八德','大溪'],miaoli:['苗栗','頭份','竹南'],changhua:['彰化','和美','鹿港']};
+const KW_TERMS=[['當舖',''],['汽機車免留車','car-loan'],['免留車','car-loan'],['汽車借款','car-loan'],['機車借款','car-loan'],['轉當降息','consolidation'],['支票借款','cheque'],['支客票兌現','cheque'],['票貼','cheque'],['股票交割代墊','stock'],['房屋土地借款','real-estate'],['房屋二胎借款','real-estate'],['中小企業融資','business'],['企業週轉','business'],['企業貸款','business'],['資金週轉',''],['黃金借款','luxury'],['勞力士借款','luxury'],['借錢',''],['借款','']];
+function kwBlock(b){const A=KW_AREAS[b.slug]||[b.short];return `<section class="kwsec"><div class="wrap"><h4>${b.name}・服務關鍵字</h4>${A.map(a=>`<p>${KW_TERMS.map(([t,sl])=>`<a href="${sl?'#/services/'+sl:'#/locations/'+b.slug}">${a}${t}</a>`).join('<i>•</i>')}</p>`).join('')}</div></section>`}
 /* ================= 頁面 ================= */
 const P={
 home(){
@@ -1710,7 +1715,8 @@ branch(slug){const b=br(slug); if(!b) return nf();
 
   ${ARTS.some(a=>a[2]===b.short)?`<section><div class="wrap">${sh('Knowledge',`${b.name}專欄`,`精選${b.short}門市寫給大家的財務小知識。`)}${arts(ARTS.filter(a=>a[2]===b.short).sort((x,y)=>(y[0]==='知識')-(x[0]==='知識')).slice(0,6))}<p style="text-align:center;margin-top:26px"><a class="btn btn-line" href="#/knowledge" onclick="KF.b='${b.short}';KF.c='全部';KF.n=24">看${b.short}全部 ${ARTS.filter(a=>a[2]===b.short).length} 篇文章 ${arr}</a></p></div></section>`:''}
 
-  <section class="paper"><div class="wrap" style="max-width:900px">${sh('FAQ',`${b.short}常見問題`,'','center')}${faq([[`${b.areas[0]}當舖借款要多久？`,'資料齊全時通常當日即可撥款，實際時間依案件與擔保品評估。'],...FAQ.slice(0,4)])}</div></section>`},
+  <section class="paper"><div class="wrap" style="max-width:900px">${sh('FAQ',`${b.short}常見問題`,'','center')}${faq([[`${b.areas[0]}當舖借款要多久？`,'資料齊全時通常當日即可撥款，實際時間依案件與擔保品評估。'],...FAQ.slice(0,4)])}</div></section>
+  ${kwBlock(b)}`},
 
 knowledge(){setTimeout(kRender,0);return `${pHero({img:null,en:'Knowledge',t:'文章專欄',s:`已收錄三間分店舊官網全部 ${ARTS.length} 篇文章。點標題可閱讀原文，正式上線時會逐篇搬進總站並設定轉址。`,crumb:'文章專欄'})}
   <section style="padding-top:40px"><div class="wrap">
