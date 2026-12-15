@@ -963,28 +963,158 @@ nav.main a.nav-rp:before{content:"⚑ ";color:var(--gold)}
 .mock-bar .wrap{width:100%;flex-wrap:nowrap!important}
 .mb-plan{padding:3px 4px 3px 14px}.mb-plan b{padding:2px 10px}
 header.site{top:40px!important}
+/* ===== 2026-12-15 客戶回饋 ===== */
+.mb-adm{margin-left:10px;font-size:12.5px;color:#f3e2c0;border:1px solid rgba(233,196,142,.4);border-radius:999px;padding:4px 12px;white-space:nowrap;text-decoration:none!important}
+@media(max-width:600px){.mb-adm{padding:3px 9px;font-size:11.5px;margin-left:6px}}
+/* hero with advisor photos */
+.hero2p{background:radial-gradient(120% 90% at 78% 30%,#6b4428 0%,#2a1a10 55%,#140c07 100%)}
+.hp-ph{position:absolute;top:0;bottom:0;right:3%;width:min(42%,680px);display:flex;z-index:1}
+@media(min-width:761px){.hero2p h1{font-size:clamp(40px,4.6vw,76px)!important}}
+.hp-ph figure{position:relative;flex:1;margin:0 -3%;overflow:hidden;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
+.hp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:sepia(.12) saturate(.95);animation:hpz 18s ease-in-out infinite alternate}
+.hp-ph .hp2 img{animation-delay:-9s}
+@keyframes hpz{from{transform:scale(1.04)}to{transform:scale(1.12) translateY(-1.5%)}}
+.hp-ph figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,7,0) 55%,rgba(20,12,7,.6))}
+.hero2p:before{background:linear-gradient(90deg,rgba(26,16,9,.95) 0%,rgba(26,16,9,.78) 38%,rgba(26,16,9,.15) 62%,rgba(26,16,9,0) 100%)!important}
+.hp-note{position:absolute;right:16px;bottom:12px;z-index:4;font-size:11px;color:#e8d6b8;opacity:.7;letter-spacing:.1em}
+@media(max-width:760px){.hp-ph{right:-6%;left:-6%;width:auto;bottom:34%}.hp-ph figure{margin:0 -4%}
+ .hero2p:before{background:linear-gradient(180deg,rgba(26,16,9,.1) 0%,rgba(26,16,9,.25) 40%,rgba(26,16,9,.92) 64%,#1a1009 100%)!important}
+ .hero2p .inner{justify-content:flex-end!important;padding-bottom:56px!important}.hp-note{top:12px;bottom:auto;right:12px}}
+html.touch .hp-ph img{animation:none}
+/* nav dropdown */
+.nav-dd{position:relative}
+.nav-dd .dd-t{display:inline-flex;align-items:center;gap:6px}
+.dd-c{font-style:normal;font-size:.75em;transition:transform .25s;display:inline-block}
+.nav-dd.open .dd-c{transform:rotate(180deg)}
+.dd-m{display:none;flex-direction:column;padding:4px 0 4px 14px;border-left:2px solid var(--gold-l);margin:6px 0 4px}
+.nav-dd.open .dd-m{display:flex}
+nav.main .dd-m a{padding:7px 0;font-size:.94em;color:var(--muted)}
+nav.main .dd-m a:after{display:none}
+nav.main .dd-m a.dd-all{color:var(--gold)}
+@media(min-width:1561px) and (hover:hover){.dd-m{position:absolute;top:100%;left:-18px;background:#fff;color:var(--ink);min-width:210px;padding:12px 20px;border:0;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.14);margin:0;z-index:5}.nav-dd:hover .dd-m{display:flex}}
+/* branch info links */
+.binfo dd a.lk{color:#a35d1c!important;font-weight:600;text-decoration:underline;text-decoration-color:rgba(163,93,28,.35);text-underline-offset:4px}
+.binfo dd a.lk em{font-style:normal;font-size:11.5px;font-weight:500;margin-left:8px;padding:1px 8px;border-radius:999px;background:#f6e7d2;color:#8a4f18;text-decoration:none;display:inline-block}
+.lnrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-lg{display:inline-flex;align-items:center;gap:6px;background:#06C755;color:#fff!important;border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600;text-decoration:none!important;letter-spacing:.06em}
+.btn-lg:before{content:"＋"}
+.btn-lg:hover{background:#05b14c}
+/* services 7 */
+.svcbar{grid-template-columns:repeat(7,1fr)!important}
+@media(max-width:900px){.svcbar{display:flex!important;flex-wrap:wrap}.svcbar a{flex:1 0 25%;box-sizing:border-box;border-bottom:1px solid var(--line);border-radius:0!important}.svcbar a:nth-child(3){border-right:1px solid var(--line)}.svcbar a:nth-child(4){border-right:0}.svcbar a:nth-child(n+5){flex-basis:33.3%;border-bottom:0}.svcbar a:last-child{border-right:0}}
+@media(max-width:520px){.svcbar a{font-size:12.5px;padding:16px 2px 14px}}
+/* cases */
+.vq1{grid-template-columns:minmax(0,1fr)!important;max-width:1040px;margin:0 auto}
+@media(min-width:861px){.vq1 figure{display:grid;grid-template-columns:44% 1fr;gap:0 40px;align-items:center}.vq1 .vimg{grid-row:1/3}.vq1 figcaption{align-self:start}.vq1 blockquote{align-self:end}}
+.vmore{text-align:center;margin:36px 0 0}
+.vpage{padding:60px 0 100px}
+.vtabs{margin-bottom:40px}.vtabs a{background:transparent!important;color:#e9dcc7!important;border-color:rgba(233,196,142,.35)}.vtabs a.on{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)}
+/* milestones strip */
+.msstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 40px}
+.msstrip a{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;display:block;color:#fff}
+.msstrip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.msstrip a:hover img{transform:scale(1.06)}
+.msstrip a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(30,18,8,.8))}
+.msstrip b{position:absolute;left:12px;bottom:26px;z-index:1;font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.04em}
+.msstrip span{position:absolute;left:12px;bottom:8px;z-index:1;font-size:12.5px;letter-spacing:.2em}
+.ms small{color:var(--gold);letter-spacing:.08em}
+@media(max-width:760px){.msstrip{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.msstrip a{scroll-snap-align:start}}
+/* FAQ bank */
+#qC button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--text)}
+#qC button i{font-style:normal;color:var(--muted);font-size:12px;margin-left:2px}
+#qC button.on{background:var(--ink);color:#fff;border-color:var(--ink)}#qC button.on i{color:#e9c48e}
+details.qb summary{display:flex!important;align-items:center;text-align:left!important;justify-content:flex-start!important;gap:4px}details.qb summary em{flex:none;font-style:normal;font-size:11.5px;color:#8a4f18;background:#f6e7d2;border-radius:999px;padding:2px 9px;margin-right:10px;vertical-align:2px;white-space:nowrap}
+.qask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:30px;text-align:center}
+.qask b{font-family:"Noto Serif TC",serif;font-size:18px}.qask span{color:var(--muted);font-size:14px}
+/* social side bar */
+.soc{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:78;display:flex;flex-direction:column;gap:8px}
+.soc button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(40,25,10,.18);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink);transition:transform .2s}
+.soc button:hover{transform:scale(1.08)}
+.soc svg{width:20px;height:20px}
+.soc .s-line{color:#06C755}.soc .s-ig{color:#d6249f}.soc .s-fb{color:#1877f2}.soc .s-tel{color:var(--gold)}
+@media(max-width:760px){.soc{right:6px;gap:6px}.soc button{width:34px;height:34px}.soc svg{width:17px;height:17px}}
+.socp{position:fixed;right:58px;z-index:79;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:12px 6px;min-width:230px;display:none}
+.socp.on{display:block}
+.socp b{display:block;font-size:13px;color:var(--muted);letter-spacing:.1em;padding:0 12px 6px}
+.socp a{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:10px;font-size:14.5px;color:var(--ink)}
+.socp a:hover{background:#f6efe3}.socp em{font-style:normal;color:var(--gold);font-size:13px}.socp em.g{color:#06a046}
+@media(max-width:760px){.socp{right:48px}}
+body.adm .soc,body.adm .chat-fab,body.adm header.site,body.adm footer,body.adm .mock-bar{display:none!important}
+/* toast */
+.tst{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:rgba(30,20,12,.92);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;z-index:300;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+.tst.on{opacity:1;transform:translate(-50%,0)}
+/* ===== 後台示意 ===== */
+.adm-login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#4a3020,#1a100a);padding:20px}
+.al-box{background:#fff;border-radius:22px;padding:40px 34px;max-width:420px;width:100%;text-align:center;display:grid;gap:14px}
+.al-box img{width:64px;margin:0 auto}.al-box h2{margin:0;font-family:"Noto Serif TC",serif;font-size:22px}.al-box p{margin:0;color:var(--muted);font-size:14px}
+.al-box label{display:grid;gap:6px;text-align:left;font-size:13px;color:var(--muted)}.al-box input{padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#f8f4ee}
+.al-box small{color:var(--muted);font-size:12px}
+.adm-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;background:#f4efe7;color:#2f2722}
+.adm-side{background:#20150e;color:#e9dcc7;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.adm-brand{display:flex;align-items:center;gap:10px;color:#fff;padding:0 8px}.adm-brand img{width:36px;filter:brightness(1.4)}.adm-brand span{font-family:"Noto Serif TC",serif;font-size:17px;letter-spacing:.1em;display:grid}.adm-brand small{font-size:11px;color:#c9a46c;letter-spacing:.2em}
+.adm-side nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.adm-side nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#d9cab3;font-size:14.5px;white-space:nowrap}
+.adm-side nav a i{font-style:normal;width:20px;text-align:center;color:#c9a46c}
+.adm-side nav a.on{background:rgba(233,196,142,.16);color:#fff}
+.adm-me{margin-top:auto;display:grid;gap:4px;font-size:13px;padding:12px;border-top:1px solid rgba(255,255,255,.1)}.adm-me span{color:#a8977f;font-size:12px}.adm-me a{color:#e9c48e}
+.adm-main{padding:26px 30px 60px;min-width:0}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.adm-top h1{margin:0;font-family:"Noto Serif TC",serif;font-size:26px}
+.adm-tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adm-sel{padding:8px 12px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:13.5px;background:#fff}
+.seg{display:inline-flex;background:#e9e0d2;border-radius:999px;padding:3px}.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;color:#6b5d50}.seg button.on{background:#fff;color:#2f2722;box-shadow:0 2px 6px rgba(0,0,0,.08)}.seg.sm button{padding:4px 10px;font-size:12.5px}
+.adm-note{background:#fff7e8;border:1px dashed #e0c48f;color:#8a6a3a;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.card{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 4px 18px rgba(60,35,15,.06);margin-bottom:18px;min-width:0;overflow-x:auto}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.04em}
+.kps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kp{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 18px rgba(60,35,15,.06);display:grid;gap:4px}
+.card .kp{box-shadow:none;background:#f8f3eb;margin-bottom:10px}
+.kp span{font-size:12.5px;color:var(--muted)}.kp b{font-size:26px;font-family:"Cormorant Garamond",serif;letter-spacing:.02em}.kp em{font-style:normal;font-size:12px}.kp em.up{color:#178a4a}.kp em.dn{color:#c0392b}
+.ag2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.ag2>.card{margin-bottom:18px}
+.hb{display:grid;gap:10px}.hb div{display:grid;grid-template-columns:minmax(110px,38%) 1fr 60px;gap:10px;align-items:center;font-size:13.5px}.hb i{height:10px;background:#f1e9dd;border-radius:6px;overflow:hidden}.hb s{display:block;height:100%;background:linear-gradient(90deg,#c08a4a,#e9c48e);border-radius:6px}.hb b{text-align:right;font-weight:600}
+.spk{width:100%;height:140px;display:block}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}.todo li{display:flex;align-items:center;gap:10px;font-size:14px}.todo li b{min-width:34px;height:28px;border-radius:8px;background:#f6e7d2;color:#8a4f18;display:grid;place-items:center}.todo li a{margin-left:auto;color:var(--gold);font-size:13px}
+.fun{display:grid;gap:8px}.fun div{position:relative;display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:13.5px}.fun s{grid-column:2;grid-row:1;height:26px;width:var(--w);background:linear-gradient(90deg,#c08a4a,#e9c48e);border-radius:6px;display:block}.fun span{grid-column:1;grid-row:1}.fun b{grid-column:3;grid-row:1;text-align:right}.fun em{position:absolute;right:80px;font-style:normal;font-size:11.5px;color:var(--muted)}
+.at{width:100%;border-collapse:collapse;font-size:13.5px}.at th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.at td{padding:10px;border-bottom:1px solid #f1e9dd;vertical-align:middle}.at td.ok{color:#178a4a;font-weight:700}.at .nw{white-space:nowrap}.at img.th{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.lt td{white-space:nowrap}
+.at-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.at-h h3{margin:0}
+.btn.sm{padding:8px 16px;font-size:13.5px}
+.lnk{border:0;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;padding:4px 6px}.lnk.dn{color:#c0392b}
+.chip{display:inline-block;font-size:12px;background:#f6e7d2;color:#8a4f18;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.sw{position:relative;display:inline-block;width:38px;height:22px;vertical-align:middle}.sw input{opacity:0;width:0;height:0}.sw i{position:absolute;inset:0;background:#d8cfc2;border-radius:999px;transition:.2s;cursor:pointer}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+i{background:#178a4a}.sw input:checked+i:after{left:19px}
+.stsel{border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;background:#eee}.stsel.s0{background:#fde8e1;color:#b04020}.stsel.s1{background:#fff2d6;color:#8a6510}.stsel.s2{background:#e3f0ff;color:#1d5fae}.stsel.s3{background:#e9e3ff;color:#5a3fb0}.stsel.s4{background:#dff5e6;color:#178a4a}.stsel.s5{background:#eee;color:#777}
+.af{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.af .w{grid-column:1/-1}.af label{display:grid;gap:6px;font-size:12.5px;color:var(--muted)}.af input,.af textarea,.af select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fffdf9;color:var(--text);width:100%;box-sizing:border-box}
+.af.edit{background:#faf6ef;border-radius:14px;padding:16px;margin-top:16px}.af.edit h4{grid-column:1/-1;margin:0}
+.af .ph-row{font-size:13px;color:var(--muted)}
+.abr{border-top:1px solid #f1e9dd;padding:10px 0}.abr summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.abr summary img{width:46px;height:46px;border-radius:10px;object-fit:cover}.abr summary span{color:var(--muted);font-size:13px}.abr summary::-webkit-details-marker{display:none}
+.acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.acc{display:grid;grid-template-columns:96px 1fr;gap:12px;background:#faf6ef;border-radius:14px;padding:12px}.acc img{width:96px;height:120px;object-fit:cover;border-radius:10px}.acc b{font-size:14px}.acc span{display:block;font-size:12.5px;color:var(--gold);margin:2px 0 6px}.acc p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.6}.acc-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.intg{display:grid;gap:10px}.intg div{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e9dd}.intg b{font-size:14px}.intg span{grid-column:1;font-size:12.5px;color:var(--muted)}.intg em{grid-column:2;grid-row:1/3;font-style:normal;font-size:12px;border-radius:999px;padding:3px 10px;background:#eee;color:#777}.intg em.on{background:#dff5e6;color:#178a4a}.intg .lnk{grid-column:3;grid-row:1/3}
+.muted.s{font-size:12.5px;margin:10px 0 0}
+@media(max-width:1100px){.kps{grid-template-columns:repeat(2,minmax(0,1fr))}.ag2{grid-template-columns:minmax(0,1fr)}}
+.af>.btn{justify-self:start}.adm-main{overflow-x:hidden}
+@media(max-width:820px){.adm-wrap{grid-template-columns:minmax(0,1fr);align-content:start}.adm-side nav{scrollbar-width:none}.adm-side nav::-webkit-scrollbar{display:none}.adm-side{position:sticky;top:0;height:auto;z-index:5;padding:10px 10px 8px;gap:8px}.adm-brand{display:none}.adm-side nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch}.adm-side nav a{padding:8px 12px;font-size:13.5px}.adm-me{display:none}.adm-main{padding:18px 14px 60px}.af{grid-template-columns:1fr}.fun div{grid-template-columns:96px 1fr 54px}.fun em{right:60px}.hb div{grid-template-columns:110px 1fr 50px}}
 </style>
 </head>
 <body>
 
 <div class="mock-bar"><div class="wrap">
   <span class="mb-t">星展典當機構 官網示意稿・2026 年 12 月</span>
-  <a class="mb-plan" href="#/proposal">網站規劃與行銷建議<b>點我查看 →</b></a>
+  <a class="mb-plan" href="#/proposal">網站規劃與行銷建議<b>點我查看 →</b></a><a class="mb-adm" href="#/admin">後台示意</a>
 </div></div>
 
-<header class="site" id="hdr" onclick="if(event.target===this||event.target===this.firstElementChild)toTop(event)"><div class="wrap">
-  <a href="javascript:void 0" class="brand bfx" onclick="toTop(event)" title="回到頁面最上方"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
+<header class="site" id="hdr"><div class="wrap">
+  <a href="#/" class="brand bfx" onclick="brandHome(event)" title="回首頁"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
   <nav class="main" id="nav">
     <a href="#/" data-nav="home">首頁</a>
     <a href="#/locations" data-nav="locations">分店據點</a>
-    <a href="#/services" data-nav="services">營業項目</a>
+    <div class="nav-dd" id="navDD"><a href="#/services" data-nav="services" class="dd-t" onclick="ddToggle(event)">營業項目<i class="dd-c">▾</i></a><div class="dd-m" id="ddM"></div></div>
     <a href="#/about" data-nav="about">關於星展</a>
-    <a href="#/story" data-nav="story">品牌故事</a>
     <a href="#/forfeit" data-nav="forfeit">流當品</a>
-    <a href="#/knowledge" data-nav="knowledge">財務知識</a>
+    <a href="#/cases" data-nav="cases">成功案例</a>
+    <a href="#/faq" data-nav="faq">常見問題</a>
     <a href="javascript:void 0" class="nav-rp" onclick="openReport()">回報問題</a>
   </nav>
-  <div class="hdr-r"><button class="hdr-rp" onclick="openReport()" title="回報問題">⚑ 回報問題</button><button class="snd" id="snd" onclick="toggleMusic()" aria-label="靜音／取消靜音" title="背景音樂"><svg class="s-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="s-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+  <div class="hdr-r"><button class="hdr-rp" onclick="openReport()" title="回報問題">⚑ 回報問題</button></div>
   <button class="menu-btn" aria-label="選單" onclick="event.stopPropagation();document.getElementById('nav').classList.toggle('open')">☰</button>
 </div></header>
 
@@ -999,10 +1129,10 @@ header.site{top:40px!important}
     </div>
     <div><h5>分店據點</h5><ul id="fB"></ul></div>
     <div><h5>營業項目</h5><ul id="fS"></ul></div>
-    <div><h5>關於星展</h5><ul><li><a href="#/about">集團介紹</a></li><li><a href="#/story">品牌故事</a></li><li><a href="#/knowledge">財務知識</a></li><li><a href="#/faq">常見問題</a></li></ul></div>
+    <div><h5>關於星展</h5><ul><li><a href="#/about">關於星展・品牌故事</a></li><li><a href="#/cases">成功案例</a></li><li><a href="#/faq">常見問題</a></li><li><a href="#/knowledge">文章專欄</a></li></ul></div>
   </div>
   <div class="disc">
-    各分店均依《當舖業法》合法立案營業，許可字號詳見各分店頁 <span class="ph">字號待提供</span>。<br>
+    各分店均依《當舖業法》合法立案營業。<br>
     費用揭露：月息最低 1%～最高 2.5%（年利率最低 12%～最高 30%，以《當舖業法》規定為準）；無代辦手續費、無開辦手續費；提早結清以日計算，無違約金。實際利率依個人條件評估。<span class="ph">此段引用台中舊站揭露，需全店統一確認</span><br>
     © 星展典當機構 Xing Zhan Pawn Group
   </div>
@@ -1018,6 +1148,7 @@ const CH_='https://xc7202000.com.tw/assets/images/', LZ='https://82852777.com.tw
 const SERVICES=[
  {slug:'car-loan',img:'img/s1.jpg',name:'汽機車借款',en:'Auto Loan',desc:'汽車、機車、貸款車、分期車皆可評估，免留車、原車照開，當日撥款。',ico:'car'},
  {slug:'cheque',img:'img/s2.jpg',name:'支票客票貼現',en:'Cheque Discount',desc:'企業與商號支票、客票週轉，免保人，手續簡便、快速兌現。',ico:'doc'},
+ {slug:'stock',img:'img/s6.jpg',name:'股票交割代墊',en:'Stock Settlement',desc:'買進股票後交割款一時周轉不及，以持股評估短期代墊，避免違約交割影響信用。',ico:'stock'},
  {slug:'real-estate',img:'img/s3.jpg',name:'房屋土地融資',en:'Property Finance',desc:'房屋二胎、土地融資代辦，專業評估資產條件，大額資金規劃。',ico:'home'},
  {slug:'consolidation',img:'img/s5.jpg',name:'代償降息・債務整合',en:'Debt Consolidation',desc:'多筆負擔整併為一，重新規劃月付金與還款期數，降低壓力。',ico:'down'},
  {slug:'business',img:'img/s6.jpg',name:'工商企業週轉',en:'Business Finance',desc:'中小企業營運週轉、設備採購，不佔銀行額度，並可媒合融資資源。',ico:'build'},
@@ -1033,6 +1164,7 @@ const ICONS={
  bag:'<path d="M10 20h34l-3 26H13zM19 20v-4a8 8 0 0 1 16 0v4"/>',
  phone:'<rect x="17" y="6" width="20" height="42" rx="4"/><path d="M24 42h6"/>',
  moto:'<circle cx="13" cy="38" r="6"/><circle cx="41" cy="38" r="6"/><path d="M13 38l8-14h10l6 14M31 24l4-8h6M21 24h-6"/>',
+ stock:'<path d="M8 46h38M8 8v38M14 36l9-10 7 6 14-16M36 16h8v8"/>',
  gem:'<path d="M14 12h26l8 10-21 24L6 22zM6 22h42M20 12l-4 10 11 24 11-24-4-10"/>'
 };
 
@@ -1044,35 +1176,40 @@ const BRANCHES=[
   hero:'img/p00.jpg',
   gmap:'https://www.google.com/maps?cid=17967465874635707127',rating:'4.9',reviews:94,
   photos:[['img/p01.jpg','店內一隅'],['img/p02.jpg','洽談空間'],['img/p03.jpg','服務櫃台'],['img/p04.jpg','等候區'],['img/p05.jpg','門市外觀']],
-  intro:'蘆洲星展當舖位於蘆洲中山一路，服務蘆洲、三重、五股一帶的個人與中小企業客戶。門市明亮寬敞，設有獨立洽談區與休息區，全年無休、24 小時提供諮詢。'},
+  lat:25.0849,lng:121.4733,
+  intro:'蘆洲當舖推薦：蘆洲星展當舖位於蘆洲區中山一路，鄰近捷運徐匯中學站、三民高中站，服務蘆洲、三重、五股、八里、新莊一帶。提供蘆洲汽車借款免留車、三重機車借款、支票貼現、房屋二胎、股票交割代墊與黃金精品典當，24 小時都能諮詢（晚上 8 點後採預約）。'},
  {slug:'taichung',name:'台中星展當舖',short:'台中',city:'台中市南屯區',county:'台中市',type:'直營',
   address:'台中市南屯區五權西路二段712號',phone:'04-2380-2400',line:'@sses101083',lineUrl:'https://line.me/R/ti/p/@sses101083',tax:'87618121',reg:'星展當舖',transit:'台中捷運綠線文心森林公園站步行約 17 分鐘（1.2 公里），建議開車或搭計程車前往',avatar:'img/av_taichung.jpg',hours:'24 小時營業（採預約制）',
   areas:['南屯','西屯','烏日','南區','大里'],old:'23802400.com.tw',articles:97,
   hero:'img/p06.jpg',
   gmap:'https://www.google.com/maps?cid=12287006790955271014',rating:'5.0',reviews:122,
   photos:[['img/p07.jpg','店內一隅'],['img/p08.jpg','洽談空間'],['img/p09.jpg','服務櫃台'],['img/p10.jpg','等候區'],['img/p11.jpg','門市外觀']],
-  intro:'台中星展當舖位於南屯區五權西路二段，以飯店式的明亮空間打造安心的諮詢環境，設有獨立 VIP 洽談室，服務大台中地區的個人與企業客戶。'},
+  lat:24.1428,lng:120.6291,
+  intro:'台中當舖推薦：台中星展當舖位於南屯區五權西路二段，近文心森林公園與嶺東商圈，服務南屯、西屯、烏日、大里、南區。提供台中汽車借款、機車借款、支票貼現、房屋土地融資與企業週轉，設有獨立 VIP 洽談室，24 小時預約諮詢。'},
  {slug:'taoyuan',name:'桃園星展當舖',short:'桃園',city:'桃園市八德區',county:'桃園市',type:'加盟',
   address:'桃園市八德區介壽路一段784號',phone:'03-361-0022',line:'@830qhutz',lineUrl:'https://line.me/R/ti/p/@830qhutz',tax:'31454940',reg:'星展當舖',transit:'桃園火車站開車約 9 分鐘（3.9 公里）',avatar:'img/av_taoyuan.jpg',hours:'週一至週五 09:00–21:00・週六日 10:00–17:00',
   areas:['八德','桃園','中壢','大溪'],old:'xz3610022.com.tw',articles:16,
   hero:'img/p12.jpg',
   gmap:'https://www.google.com/maps?cid=1746606402637427274',rating:'5.0',reviews:57,
   photos:[['img/p13.jpg','店內一隅'],['img/p14.jpg','洽談空間'],['img/p15.jpg','服務櫃台'],['img/p16.jpg','等候區'],['img/p17.jpg','門市外觀']],
-  intro:'桃園星展當舖位於八德區介壽路一段，實體店面、合法立案，提供汽機車、支客票、房地與企業融資等借款服務，24 小時救急專線隨時諮詢。'},
+  lat:24.9489,lng:121.2931,
+  intro:'桃園八德當舖推薦：桃園星展當舖位於八德區介壽路一段，往桃園市區、大溪、中壢、龜山都方便。提供桃園汽車借款、八德機車借款、支客票週轉、房屋土地借款與企業融資，實體店面、合法立案，流程清楚透明。'},
  {slug:'miaoli',name:'苗栗星展當舖',short:'苗栗',city:'苗栗縣苗栗市',county:'苗栗縣',type:'加盟',
   address:'苗栗縣苗栗市國華路895號',phone:'03-735-5533',line:'@528hbaru',lineUrl:'https://line.me/R/ti/p/@528hbaru',tax:'98165814',reg:'星展當舖',transit:'苗栗火車站開車約 5 分鐘（2.3 公里）',avatar:'img/av_miaoli.jpg',hours:'週一至週五 09:00–21:00・週六 10:00–17:00・週日公休',
   areas:['苗栗市','頭份','竹南','公館'],old:'037355533.com.tw',articles:0,
   hero:'img/p18.jpg',
   gmap:'https://www.google.com/maps?cid=13563610066739897368',rating:'5.0',reviews:22,
   photos:[['img/p19.jpg','店內一隅'],['img/p20.jpg','洽談空間'],['img/p21.jpg','服務櫃台'],['img/p22.jpg','等候區'],['img/p23.jpg','門市外觀']],
-  intro:'苗栗星展當舖位於苗栗市國華路，手續簡便、放款快速，提供房地借貸、代償二胎與汽機車借款等服務，重視每一位客戶的隱私。'},
+  lat:24.5741,lng:120.8152,
+  intro:'苗栗當舖推薦：苗栗星展當舖位於苗栗市國華路，近苗栗火車站與市區，服務苗栗市、頭份、竹南、公館、後龍。提供苗栗汽車借款、機車借款、房屋二胎與代償整合，手續簡便、重視隱私。'},
  {slug:'changhua',name:'彰化星展當舖',short:'彰化',city:'彰化縣彰化市',county:'彰化縣',type:'直營',
   address:'彰化縣彰化市中正路二段127號',phone:'04-720-2000',line:'@xc7202000',lineUrl:'https://lin.ee/UgxH9UO',tax:'59796124',reg:'星辰當舖',transit:'彰化火車站步行約 4 分鐘（300 公尺）',avatar:'img/av_changhua.jpg',hours:'24 小時營業',
   areas:['彰化市','員林','和美','鹿港'],old:'xc7202000.com.tw',articles:0,
   hero:'img/p24.jpg',
   gmap:'https://www.google.com/maps?cid=1857612528312956930',rating:'5.0',reviews:65,
   photos:[['img/p25.jpg','店內一隅'],['img/p26.jpg','洽談空間'],['img/p27.jpg','服務櫃台'],['img/p28.jpg','等候區'],['img/p29.jpg','門市外觀']],
-  intro:'彰化星展當舖（現名：彰化星辰當舖）位於彰化市中正路二段，提供汽機車、支客票、企業融資、房屋土地與精品借款，以快速、安全、保密的流程服務在地客戶。'}
+  lat:24.0806,lng:120.5406,
+  intro:'彰化當舖推薦：彰化星展當舖位於彰化市中正路二段，彰化火車站步行約 4 分鐘，服務彰化市、和美、鹿港、員林、花壇。提供彰化汽車借款、機車借款、支票貼現、企業週轉與黃金精品典當，24 小時營業。'}
 ];
 /* 地圖插旗位置（依門市經緯度投影） */
 const PINS={luzhou:[471,61,'r'],taoyuan:[433,92,'l'],miaoli:[334,182,'l'],taichung:[294,279,'r'],changhua:[275,293,'l']};
@@ -1208,7 +1345,7 @@ const KB=[[/真人|機器人|ai|你是誰/i,'我是星展的線上客服助理�
  [/利息|利率|月息|費用/,'依《當舖業法》規定計息，月息最低 1%～最高 2.5%，沒有代辦、開辦手續費，提早還清也沒有違約金。實際會依您的狀況評估，簽約前都會講清楚。'],
  [/留車|押車|開走/,'汽機車多數可以不用留車，車子照常開。還在繳貸款的車也可以先評估看看。'],
  [/文件|準備|帶什麼|證件/,'基本上帶身分證和擔保品相關證明就可以，例如行照、權狀或支票。跟我說您的情況，我幫您列清楚。'],
- [/合法|立案|安全|詐騙/,'這個擔心很正常。星展每間門市都是依《當舖業法》合法立案的實體店，字號都公開在門市頁面上。'],
+ [/合法|立案|安全|詐騙/,'這個擔心很正常。星展每間門市都是依《當舖業法》合法立案的實體店，歡迎直接到店看看。'],
  [/多久|撥款|當天|速度|急/,'資料齊全的話，多數當天就能處理好。如果很急，可以直接打給最近的門市。'],
  [/分店|地址|哪裡|最近|電話|line/i,'告訴我您在哪個縣市，我幫您找最近的門市。']];
 async function sendText(){const v=$('#chatIn').value.trim();if(!v) return;$('#chatIn').value='';$('#chatQ').innerHTML='';me(v);
@@ -1219,36 +1356,9 @@ function chatFromEst(){const nm=$('#qeName').value.trim(),ph0=$('#qePhone').valu
   if(!CH.line){if(!nm){er.textContent='請留下怎麼稱呼你';er.hidden=false;$('#qeName').focus();return}if(!/^09\d{8}$/.test(ph0)){er.textContent='請填寫 09 開頭的 10 碼手機，或用 LINE 一鍵綁定';er.hidden=false;$('#qePhone').focus();return}}
   er.hidden=true;CH.name=nm;CH.phone=ph0;const at=$('#qeAmtT').value.trim(),sel=$('#qeAmt').value;CH.amt=(sel==='自己填寫金額'?(at||'還不確定'):sel);CH.areaName=$('#qeArea').value;CH.area=COUNTIES.find(c=>c[0]===CH.areaName)[1];CH.need=null;$('#chat').classList.add('on');$('#chatFab').classList.add('hide');chatStarted=true;$('#chatB').innerHTML='';$('#chatQ').innerHTML='';me(`我是${CH.name||'訪客'}，在${CH.areaName}，大約需要 ${CH.amt}`);(async()=>{await bot(`${CH.name||''}您好，這裡是星展客服，謝謝您願意跟我們說。${CH.line?'您已綁定 LINE，之後顧問也可以直接在 LINE 回覆您。':'如果聊到一半有事先離開也沒關係，顧問會用您留的手機聯絡您。'}`,900);await bot('想先了解是哪一方面的需要呢？點選或直接打字都可以。');quick(SERVICES.map(s=>s.name).concat(['還不確定，想先聊聊']),o=>{CH.need=o;recommend()})})()}
 
-/* ===== 原創背景音樂（Web Audio 即時合成鋼琴＋弦樂，無版權問題；正式版可換授權音檔） ===== */
-let AC=null,musicOn=false,musicTimer=null,master=null,rev=null,secIdx=0,userMuted=localStorage.getItem('xzMuted')==='1';
-const mf=m=>440*Math.pow(2,(m-69)/12), BEAT=60/66, BAR=BEAT*4;
-function initAudio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;
-  rev=AC.createConvolver();const len=AC.sampleRate*3.2,buf=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=buf;
-  const wet=AC.createGain();wet.gain.value=.55;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
-  master.connect(lp);lp.connect(AC.destination);lp.connect(rev);rev.connect(wet).connect(AC.destination)}
-function piano(t,m,v=.16,dur=2.6){const f=mf(m);[[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([h,ty,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*4;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(v*a*.35,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(1.2-h*.15));o.connect(g).connect(master);o.start(t);o.stop(t+dur*1.2+.05)})}
-function strings(t,ms,len,v){ms.forEach(m=>{[-6,6].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;f.type='lowpass';f.frequency.value=900;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.45);g.gain.linearRampToValueAtTime(0,t+len+.8);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+len+.9)})})}
-const CHD={Am:[45,52,57,60,64],F:[41,48,53,57,60],C:[48,55,60,64,67],G:[43,50,55,59,62],Em:[40,47,52,55,59]};
-const PRG=['Am','F','C','G','Am','F','C','G'];
-/* 旋律：[midi, 拍數]，A 段低語、B 段往上走（激勵） */
-const MA=[[[76,2],[72,1],[74,1]],[[72,3],[69,1]],[[67,2],[72,1],[76,1]],[[74,4]],[[76,2],[81,1],[79,1]],[[77,2],[76,1],[72,1]],[[76,2],[74,1],[72,1]],[[74,3],[71,1]]];
-const MB=[[[81,2],[79,1],[76,1]],[[77,2],[76,1],[72,1]],[[79,3],[76,1]],[[74,2],[79,2]],[[81,1.5],[83,.5],[84,2]],[[81,2],[77,2]],[[79,1],[76,1],[72,1],[76,1]],[[74,4]]];
-function playSection(t0,mel,lift){PRG.forEach((c,i)=>{const t=t0+i*BAR,n=CHD[c];[0,1,2,3,4,3,2,1].forEach((k,j)=>piano(t+j*BEAT/2,n[k]-(lift?0:0),.075+(j===0?.04:0),2.2));
-    strings(t,[n[0]+12,n[2]+12,n[4]],BAR,lift?.018:.009);let b=0;mel[i].forEach(([m,d])=>{piano(t+b*BEAT,m,lift?.2:.15,d*BEAT+1.6);if(lift)piano(t+b*BEAT,m-12,.06,d*BEAT+1.2);b+=d})})}
-function loopMusic(){const t=AC.currentTime+.15;playSection(t,secIdx%2?MB:MA,secIdx%2===1);secIdx++;musicTimer=setTimeout(loopMusic,(PRG.length*BAR-.2)*1000)}
-function setSnd(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('on',musicOn))}
-const DEF_BGM='bgm.mp3';const _bg=DEF_BGM;let BGM=_bg==='synth'?'':_bg;const bgmEl=new Audio();bgmEl.loop=true;bgmEl.volume=.45;
-function startMusic(){if(BGM){bgmEl.src!==BGM&&(bgmEl.src=BGM);bgmEl.play().then(()=>{musicOn=true;setSnd()}).catch(()=>{});return}initAudio();AC.resume().then(()=>{if(musicOn)return;musicOn=true;setSnd();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.55,AC.currentTime,1.2);loopMusic()})}
-function stopMusic(){musicOn=false;setSnd();bgmEl.pause();clearTimeout(musicTimer);if(master)master.gain.setTargetAtTime(0,AC.currentTime,.3)}
-function toggleMusic(){if(musicOn){userMuted=true;localStorage.setItem('xzMuted','1');stopMusic()}else{userMuted=false;localStorage.setItem('xzMuted','0');startMusic()}}
-/* 進站自動播放：瀏覽器規定有聲音的自動播放需先有一次點擊／觸碰，所以在第一次互動時立即開始 */
-function autoMusic(){if(userMuted)return;if(BGM){bgmEl.src=BGM;bgmEl.play().then(()=>{musicOn=true;setSnd()}).catch(()=>{})}else try{initAudio();AC.resume().then(()=>{if(AC.state==='running'&&!musicOn&&!userMuted)startMusic()})}catch(e){}
-  const go=e=>{if(e.target.closest&&e.target.closest('.snd'))return;['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,go,true));if(!userMuted&&!musicOn)startMusic()};
-  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,true))}
-bgmEl.preload='auto';if(!userMuted){bgmEl.src=BGM||'';}
-const _boot=()=>{initSplash();autoMusic();const sel=document.querySelector('.fxsel select');if(sel){sel.innerHTML=FX.map(x=>`<option value="${x[0]}" ${x[0]===fxNow?'selected':''}>${x}</option>`).join('')}};if(document.readyState==='loading')addEventListener('DOMContentLoaded',_boot);else _boot();
+/* 背景音樂已依客戶意見移除（2026-12-15） */
+function stopMusic(){}
+const _boot=()=>{initSplash();const sel=document.querySelector('.fxsel select');if(sel){sel.innerHTML=FX.map(x=>`<option value="${x[0]}" ${x[0]===fxNow?'selected':''}>${x}</option>`).join('')}};if(document.readyState==='loading')addEventListener('DOMContentLoaded',_boot);else _boot();
 /* 重新回到頁面（從快取還原，或離開超過 1 分鐘後再回來）時，再顯示一次進站畫面 */
 let _hidAt=0;const SPLASH_GAP=10*60*1000;
 addEventListener('pagehide',()=>{_hidAt=Date.now()});
@@ -1274,35 +1384,6 @@ function initFab(){const f=$('#chatFab');if(!f)return;let sx,sy,ox,oy,moved=fals
 addEventListener('load',()=>setTimeout(initFab,50));
 
 
-/* ===== 選歌面板（提案用：試聽候選背景音樂） ===== */
-const TRACKS=[
- {g:'目前網站使用（進站自動播放）',t:'Hope Music Hopeful Piano',a:'echoes_of_lumen・2:48・Pixabay 免版稅',src:'bgm.mp3'},
- {g:'備用',t:'星展原創旋律（鋼琴＋弦樂）',a:'網站內即時合成・無版權問題',src:'synth'},
- {g:'免版稅（Pixabay，可免費商用、不需標註）',t:'Hope Piano',a:'AtlasAudio・1:50',src:'https://cdn.pixabay.com/download/audio/2026/03/27/audio_904f6bcb02.mp3',page:'https://pixabay.com/music/solo-piano-hope-piano-509806/'},
- {t:'Hope Music Hopeful Piano',a:'echoes_of_lumen・2:48',src:'https://cdn.pixabay.com/download/audio/2026/08/17/audio_adf6dd0184.mp3'},
- {t:'Emotional Piano',a:'The_Mountain・2:54',src:'https://cdn.pixabay.com/download/audio/2026/09/25/audio_6f92bcceae.mp3'},
- {t:'Emotional',a:'MaksymMalko・2:16',src:'https://cdn.pixabay.com/download/audio/2026/08/31/audio_7531876dfa.mp3'},
- {t:'Cinematic Hope',a:'AtlasAudio・1:43（鋼琴加弦樂，比較激勵）',src:'https://cdn.pixabay.com/download/audio/2026/11/02/audio_4734725bb8.mp3'},
- {g:'經典名曲（試聽用，網站使用需另向版權方取得授權）',t:'Experience',a:'Ludovico Einaudi・慢慢堆疊到激昂',yt:'1e9B31FLT-s'},
- {t:'Nuvole Bianche',a:'Ludovico Einaudi・溫柔、鼻酸',yt:'sR2W2scFS4Y'},
- {t:'On the Nature of Daylight',a:'Max Richter・紀錄片常用、最催淚',yt:'InyT9Gyoz_o'},
- {t:'Summer',a:'久石讓・溫暖、帶著希望',yt:'l0GN40EL1VU'},
- {t:'River Flows in You',a:'Yiruma・大眾熟悉、溫柔',yt:'7maJOI3QMu0'}];
-const prevEl=new Audio();let pickCur=-1;
-function pickHTML(){return `<div class="mpick" id="mpick" onclick="if(event.target===this)closePick()"><div class="mp-box"><button class="mp-close" onclick="closePick()" aria-label="關閉">×</button><h3>試聽候選背景音樂</h3><p class="sub">點 ▶ 直接試聽。經典名曲因 YouTube 規定，從電腦檔案開啟時會用一個小視窗播放，網站正式上線後就會直接在這裡播放。免版稅曲目可以按「設為背景音樂」，整個網站就會換成這首；經典名曲只能試聽，正式使用要先取得授權。</p>
-${TRACKS.map((x,i)=>`${x.g?`<div class="mp-g">${x.g}</div>`:''}<div class="mp-i" id="mp${i}"><button class="mp-play" onclick="pickPlay(${i})">▶</button><div><b>${i}. ${x.t}</b><span>${x.a}</span></div>${x.yt?'':`<button class="mp-set ${(x.src==='synth'&&!BGM)||x.src===BGM?'cur':''}" onclick="pickSet(${i})">${(x.src==='synth'&&!BGM)||x.src===BGM?'目前背景音樂':'設為背景音樂'}</button>`}${x.yt?`<div class="mp-yt" id="yt${i}"></div>`:''}<div class="mp-msg"></div></div>`).join('')}</div></div>`}
-function openPick(){if(!$('#mpick'))document.body.insertAdjacentHTML('beforeend',pickHTML());$('#mpick').classList.add('on')}
-function pickStop(){prevEl.pause();document.querySelectorAll('.mp-i').forEach(e=>{e.classList.remove('on');e.querySelector('.mp-play').textContent='▶'});document.querySelectorAll('.mp-yt').forEach(e=>e.innerHTML='');if(pickCur===0&&!BGM)stopMusic();pickCur=-1}
-function pickPlay(i){const was=pickCur;pickStop();if(was===i)return;if(musicOn)stopMusic();const x=TRACKS[i],el=$('#mp'+i);el.classList.add('on');el.querySelector('.mp-play').textContent='❚❚';pickCur=i;
-  const fail=m=>{el.classList.add('err');el.querySelector('.mp-msg').textContent=m;el.querySelector('.mp-play').textContent='▶';pickCur=-1};el.classList.remove('err');
-  if(x.yt){if(location.protocol==='file:'){const w=window.open(`https://www.youtube.com/embed/${x.yt}?autoplay=1&rel=0`,'xzyt','width=520,height=320');if(!w)fail('瀏覽器擋住了播放小視窗，請允許此頁開啟彈出視窗。');else{el.classList.remove('on');el.querySelector('.mp-play').textContent='▶';pickCur=-1}}
-    else $('#yt'+i).innerHTML=`<iframe src="https://www.youtube.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
-  else if(x.src==='synth'){const b=BGM;BGM='';startMusic();BGM=b}
-  else{prevEl.src=x.src;prevEl.play().catch(()=>fail('這個預覽視窗擋住了外部音檔。請把檔案下載到電腦，用 Chrome 或 Safari 開啟再試聽。'));prevEl.onerror=()=>fail('音檔載入失敗，請確認網路連線，或下載檔案後用 Chrome 開啟。')}}
-function pickSet(i){const x=TRACKS[i];BGM=x.src==='synth'?'':x.src;localStorage.setItem('xzBgm3',x.src);pickStop();stopMusic();userMuted=false;localStorage.setItem('xzMuted','0');startMusic();
-  document.querySelectorAll('.mp-set').forEach(b=>{b.classList.remove('cur');b.textContent='設為背景音樂'});const b=$('#mp'+i+' .mp-set');b.classList.add('cur');b.textContent='目前背景音樂'}
-function closePick(){pickStop();$('#mpick').classList.remove('on')}
-
 /* 捲動位置：Safari 不支援 behavior:'instant'，改為暫時關閉平滑捲動再跳 */
 function jump(y){const h=document.documentElement,o=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=o}
 let restoreT=[];function restoreY(y){restoreT.forEach(clearTimeout);let stop=false;const cancel=()=>{stop=true};addEventListener('touchstart',cancel,{once:true,passive:true});addEventListener('wheel',cancel,{once:true,passive:true});
@@ -1314,7 +1395,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 function go(h){navFwd=true;location.hash=h}
 let tx=0,ty=0,tt=0,tOk=false;
 let tHash='';addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tHash=location.hash;tOk=e.touches.length===1&&t.clientX>34&&!e.target.closest('input,select,textarea,iframe,.chat-fab,.mp-box,.rp-box')},{passive:true});
-function backAction(){if($('#mpick.on'))return closePick();if($('#chat').classList.contains('on'))return closeChat();if($('#lb.on')){$('#lb').classList.remove('on');return}
+function backAction(){if($('#chat').classList.contains('on'))return closeChat();if($('#lb.on')){$('#lb').classList.remove('on');return}
   if(location.hash&&location.hash!=='#/'&&location.hash!=='#'){backToast();history.length>1?history.back():go('#/')}}
 function backToast(){let t=$('#bt');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="bt" class="btoast">← 上一頁</div>');t=$('#bt')}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700)}
 /* 手機：手指由左往右滑 */
@@ -1327,6 +1408,7 @@ let mx=null,my=0;
 addEventListener('pointerdown',e=>{mx=(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('a,button,input,select,textarea,iframe,.chat-fab,.mp-box,.chat,svg'))?e.clientX:null;my=e.clientY});
 addEventListener('pointerup',e=>{if(mx===null)return;const dx=e.clientX-mx,dy=e.clientY-my;mx=null;if(dx>160&&Math.abs(dy)<dx*.4&&!String(getSelection()).trim())backAction()});
 /* 點頁首（品牌區）回到本頁最上方；客服視窗點標題回到對話最上方 */
+function brandHome(e){e.preventDefault();$('#nav').classList.remove('open');if(location.hash&&location.hash!=='#/'&&location.hash!=='#')go('#/');else scrollTo({top:0,behavior:'smooth'})}
 function toTop(e){if(e&&e.target.closest('nav a,button,.hdr-r a,.snd'))return;if(e)e.preventDefault();scrollTo({top:0,behavior:'smooth'})}
 
 /* ================= 工具 ================= */
@@ -1344,20 +1426,25 @@ function svcGrid(){return `<div class="svc-grid">${SERVICES.map((s,i)=>`<a class
 
 function arts(list){return `<div class="arts">${list.map((a,i)=>`<a class="art rv d${i%3+1}" href="${a[3]}" target="_blank" rel="noopener"><div class="meta"><b>${a[0]}</b><span>${a[2]}星展當舖</span></div><h3>${a[1]}</h3><div class="src">閱讀原文（${a[2]}舊官網）↗</div></a>`).join('')}</div>`}
 
-const cta=(t='資金的難題，交給專業的人',s='一對一免費諮詢，全程保密，不強迫。')=>`<div class="cta"><div class="bg"><img src="img/cta.jpg" alt=""></div><div class="wrap rv"><div class="en" style="color:var(--gold-l)">CONSULTATION</div><h2>${t}</h2><p>${s}</p><a class="btn btn-gold" href="#/locations">選擇最近的分店 ${arr}</a></div></div>`;
+const cta=(t='資金的難題，交給專業的人',s='一對一免費諮詢，全程保密，不強迫。')=>`<div class="cta"><div class="bg"><img src="img/cta.jpg" alt=""></div><div class="wrap rv"><div class="en" style="color:var(--gold-l)">CONSULTATION</div><h2>${t}</h2><p>${s}</p><button class="btn btn-gold" onclick="nearest()">選擇最近的分店 ${arr}</button></div></div>`;
 
-const FAQ=[
- ['當舖跟銀行有什麼不同？','銀行重視信用分數與財力證明，審核時間較長；當舖以擔保品評估為主，手續簡便、最快當天撥款，信用有瑕疵也有機會辦理。'],
- ['信用不好、有遲繳紀錄，還能借嗎？','可以先來諮詢。當舖主要看擔保品的價值，不以聯徵分數作為唯一標準。'],
- ['借款會被家人或公司知道嗎？','不會。全程一對一洽談，資料保密，不會主動聯繫您的家人或公司。'],
- ['幾歲可以辦理？','年滿 20 歲、持有本人身分證件即可辦理。'],
- ['當舖是高利貸嗎？','不是。合法當舖依《當舖業法》申請許可，利息有法定上限，月息約 1%～2.5%，簽約前會清楚說明，和地下錢莊完全不同。'],
- ['汽車借款需要把車留在店裡嗎？','多數情況可辦理免留車，車子照常使用；實際條件依車況與分店評估為準。'],
- ['車子還有貸款、或是權利車，可以辦嗎？','車子還在繳貸款也可以先評估。權利車、流當車等來源不明的車輛則不承作，以保障雙方權益。'],
- ['利息怎麼計算？有其他手續費嗎？','月息 1%～2.5%（年利率 12%～30%），沒有代辦手續費、也沒有開辦手續費。提早結清以日計算，不收違約金。'],
- ['我有好幾筆貸款與卡債，可以整合嗎？','可以。顧問會先陪您盤點現有負擔，再規劃更輕鬆的月付金與期數。'],
- ['不同分店的服務一樣嗎？','五間門市採用一致的服務標準與流程，就近到店即可辦理。']
-];
+const FAQ_DEF=[{"c": "流程時間", "q": "當舖跟銀行有什麼不同？", "a": "銀行重視信用分數與財力證明，審核時間較長；當舖以擔保品評估為主，手續簡便、最快當天撥款，信用有瑕疵也有機會辦理。", "on": true}, {"c": "借款資格", "q": "信用不好、有遲繳紀錄，還能借嗎？", "a": "可以先來諮詢。當舖主要看擔保品的價值，不以聯徵分數作為唯一標準。", "on": true}, {"c": "隱私安全", "q": "借款會被家人或公司知道嗎？", "a": "不會。全程一對一洽談，資料保密，不會主動聯繫您的家人或公司。", "on": true}, {"c": "借款資格", "q": "幾歲可以辦理？", "a": "年滿 20 歲、持有本人身分證件即可辦理。", "on": true}, {"c": "利息費用", "q": "當舖是高利貸嗎？", "a": "不是。合法當舖依《當舖業法》申請許可，利息有法定上限，月息約 1%～2.5%，簽約前會清楚說明，和地下錢莊完全不同。", "on": true}, {"c": "汽機車借款", "q": "汽車借款需要把車留在店裡嗎？", "a": "多數情況可辦理免留車，車子照常使用；實際條件依車況與分店評估為準。", "on": true}, {"c": "汽機車借款", "q": "車子還有貸款、或是權利車，可以辦嗎？", "a": "車子還在繳貸款也可以先評估。權利車、流當車等來源不明的車輛則不承作，以保障雙方權益。", "on": true}, {"c": "利息費用", "q": "利息怎麼計算？有其他手續費嗎？", "a": "月息 1%～2.5%（年利率 12%～30%），沒有代辦手續費、也沒有開辦手續費。提早結清以日計算，不收違約金。", "on": true}, {"c": "債務整合", "q": "我有好幾筆貸款與卡債，可以整合嗎？", "a": "可以。顧問會先陪您盤點現有負擔，再規劃更輕鬆的月付金與期數。", "on": true}, {"c": "流程時間", "q": "不同分店的服務一樣嗎？", "a": "五間門市採用一致的服務標準與流程，就近到店即可辦理。", "on": true}, {"c": "借款資格", "q": "沒有工作或收入證明，可以借嗎？", "a": "當舖以擔保品評估為主，不一定需要薪資證明；實際條件依擔保品與門市評估。", "on": true}, {"c": "利息費用", "q": "可以提早還款嗎？", "a": "可以。提早結清以實際天數計算利息，不收違約金。", "on": true}, {"c": "利息費用", "q": "期滿還不出來怎麼辦？", "a": "典當期間依《當舖業法》規定，期滿前付息即可續當。如果一時有困難，請提早和門市聯絡，顧問會陪您一起找可行的方式。", "on": true}, {"c": "汽機車借款", "q": "機車也可以借嗎？", "a": "可以。帶身分證、行照和機車到店即可評估，車子照常騎。", "on": true}, {"c": "房屋土地", "q": "房子已經有房貸，還能再借嗎？", "a": "可以評估房屋二胎，依房屋市價與剩餘貸款計算可借額度。", "on": true}, {"c": "房屋土地", "q": "土地也可以借款嗎？", "a": "建地、農地等皆可先評估，請攜帶權狀或謄本。", "on": true}, {"c": "支票客票", "q": "公司收到的客票，可以先換成現金嗎？", "a": "可以。支票客票貼現依票期與發票人狀況評估，免保人、手續簡便。", "on": true}, {"c": "股票交割", "q": "什麼是股票交割代墊？", "a": "買進股票後，需在成交後第 2 個營業日（T+2）付清交割款。若資金一時周轉不及，可以持有的股票評估，由我們短期代墊交割款，避免違約交割影響信用。", "on": true}, {"c": "股票交割", "q": "股票交割代墊要準備什麼？", "a": "身分證、證券帳戶資料與成交明細。顧問會依持股狀況評估額度，當天就能說明清楚。", "on": true}, {"c": "黃金精品", "q": "黃金、名錶、名牌包怎麼估價？", "a": "由專業鑑定人員依品牌、款式、成色與市場行情估價，現場清楚說明。", "on": true}, {"c": "黃金精品", "q": "典當的東西會被好好保管嗎？", "a": "會。典當品以專櫃保管，取贖時原物歸還。", "on": true}, {"c": "隱私安全", "q": "怎麼分辨合法當舖？", "a": "合法當舖依《當舖業法》立案，有實體店面、利率有上限、簽約會開立當票。星展五間門市都是實體店，歡迎到店看看。", "on": true}, {"c": "流程時間", "q": "多久可以拿到錢？", "a": "資料齊全時，多數當天就能撥款。", "on": true}, {"c": "流程時間", "q": "需要準備哪些文件？", "a": "身分證件，加上擔保品相關證明，例如行照、權狀、支票或證券帳戶資料。不確定的話，先問客服，我們幫您列清楚。", "on": true}];
+const QCATS=['借款資格','利息費用','流程時間','汽機車借款','房屋土地','支票客票','股票交割','黃金精品','債務整合','隱私安全'];
+const CASES_DEF=[{"img": "img/case1.jpg", "t": "歐洲客戶的訂單傳真進來那晚，我在廠裡來回走了好幾圈，開心得睡不著，又發愁。貨款是遠期客票，原料和三十幾位師傅的薪水卻一天都不能等。拿著客票來週轉 180 萬，機台重新轟隆隆轉起來。那批布準時上船的那天，我站在碼頭，眼眶有點熱。", "who": "彰化・紡織廠・李先生・52 歲", "sub": "支客票週轉・成功借款 180 萬", "b": "changhua", "feat": true, "on": true}, {"img": "img/case2.jpg", "t": "那盒金飾，是我結婚那天戴過的。手鐲內側還有一點點刮痕，是婚宴上不小心碰到的。家裡急用錢的時候，我拿起來又放下好幾次，就是捨不得賣。後來選擇典當週轉，它們被好好地收著。贖回來那天，我把盒子打開，一件一件數，一件都沒少。", "who": "蘆洲・家庭主婦・張小姐・46 歲", "sub": "黃金典當・成功借款 12 萬", "b": "luzhou", "feat": false, "on": true}, {"img": "img/case3.jpg", "t": "接到醫院電話的那個下午，我腦袋一片空白，只想著：住院費、看護費，錢要從哪裡來？機車借款很快就辦好，車子照常騎。那一個月，我每天下班就騎車去醫院，陪他吃晚餐、聊今天的事。他出院那天，換我載他回家。", "who": "蘆洲・上班族・陳小姐・34 歲", "sub": "機車借款・成功借款 5 萬", "b": "luzhou", "feat": false, "on": true}, {"img": "img/case4.jpg", "t": "每天清晨五點，我都開著這台車去市場挑菜，晚上餐廳的味道，全靠這一趟。店裡需要週轉的時候，最怕的就是車子被留下。辦了免留車的汽車借款，一個小時 65 萬就到位。那天晚上，店裡的燈照常亮起，熟客還是那句：「老闆，老樣子！」", "who": "彰化・餐廳老闆・張先生・48 歲", "sub": "汽車借款・免留車・成功借款 65 萬", "b": "changhua", "feat": false, "on": true}, {"img": "img/case5.jpg", "t": "一個人、一間房間，從十幾張訂單做到每天上百箱。生意在長大，最讓人焦慮的卻是：熱賣商品永遠差一筆錢備貨。用房子二胎準備好週轉金後，我第一次一口氣進足了貨。那個月，倉庫堆滿紙箱，我笑著打包到半夜。", "who": "蘆洲・電商創業・李先生・36 歲", "sub": "房屋二胎・成功借款 300 萬", "b": "luzhou", "feat": false, "on": true}, {"img": "img/case6.jpg", "t": "工程款要等驗收才會撥下來，可是師傅們的薪水，每個月十號一定要發。這些人跟著我做了十幾年，我不能讓他們等。汽車借款補上了那段空窗，工地一天都沒停。完工驗收那天，大家在鷹架下合照，每個人都笑得很開心。", "who": "蘆洲・工程行老闆・劉先生・55 歲", "sub": "汽車借款・成功借款 80 萬", "b": "luzhou", "feat": false, "on": true}];
+/* 後台（示意）存在本機的編修內容 */
+const ADM=(()=>{try{return JSON.parse(localStorage.getItem('xzAdm')||'{}')}catch(e){return{}}})();
+const admSave=()=>{try{localStorage.setItem('xzAdm',JSON.stringify(ADM))}catch(e){}};
+let FAQS=ADM.faq||FAQ_DEF.map(x=>({...x})), CASES=ADM.cases||CASES_DEF.map(x=>({...x}));
+let FAQ=FAQS.filter(x=>x.on).map(x=>[x.q,x.a]);
+const SOC_DEF={line:'',ig:'',fb:'',yt:'',threads:'',tel:''};let SOC=Object.assign({},SOC_DEF,ADM.soc||{});
+if(ADM.br)BRANCHES.forEach(b=>Object.assign(b,ADM.br[b.slug]||{}));
+const QF={c:'全部',q:''};
+function qRender(){const L=$('#qL');if(!L)return;const q=QF.q.trim();const on=FAQS.filter(x=>x.on);
+  $('#qC').innerHTML=['全部'].concat(QCATS.filter(c=>on.some(x=>x.c===c))).map(c=>`<button class="${QF.c===c?'on':''}" onclick="QF.c='${c}';qRender()">${c==='全部'?'全部':c} <i>${c==='全部'?on.length:on.filter(x=>x.c===c).length}</i></button>`).join('');
+  const r=on.filter(x=>(QF.c==='全部'||x.c===QF.c)&&(!q||(x.q+x.a).includes(q)));$('#qN').textContent=`共 ${r.length} 題`;
+  L.innerHTML=r.length?r.map(x=>`<details class="faq qb"><summary><em>${x.c}</em>${x.q}</summary><p>${x.a}</p></details>`).join(''):'<p class="muted" style="text-align:center">找不到相關問題，換個關鍵字，或直接問客服。</p>'}
+function caseCards(l){return l.map((c,i)=>`<figure class="rv d${i%3+1}"><div class="vimg"><img src="${c.img}" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>${c.t}</blockquote><figcaption>${c.who}<span>${c.sub}</span></figcaption></figure>`).join('')}
+
 const KF={b:'全部',c:'知識',q:'',n:24};
 function kRender(){const L=$('#kL');if(!L)return;const q=KF.q.trim();
   const r=ARTS.filter(a=>(KF.b==='全部'||a[2]===KF.b)&&(KF.c==='全部'||a[0]===KF.c)&&(!q||a[1].includes(q)));
@@ -1368,12 +1455,99 @@ function kRender(){const L=$('#kL');if(!L)return;const q=KF.q.trim();
   $('#kM').style.display=r.length>KF.n?'':'none'}
 const faq=l=>l.map(([q,a])=>`<details class="faq rv"><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+/* ===== 選單：營業項目下拉 ===== */
+function ddToggle(e){if(matchMedia('(min-width:1561px) and (hover:hover)').matches)return;e.preventDefault();e.stopPropagation();$('#navDD').classList.toggle('open')}
+/* ===== 小提示 ===== */
+function toast(t,ms=2200){let el=$('#tst');if(!el){document.body.insertAdjacentHTML('beforeend','<div id="tst" class="tst"></div>');el=$('#tst')}el.innerHTML=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),ms)}
+/* ===== 選擇最近分店：定位後直接帶到最近門市 ===== */
+function kmTo(la,ln,b){const R=6371,r=Math.PI/180,dl=(b.lat-la)*r,dn=(b.lng-ln)*r,x=Math.sin(dl/2)**2+Math.cos(la*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function nearest(){if(!navigator.geolocation){toast('這個瀏覽器無法定位，請從地圖選擇分店');go('#/locations');return}
+  toast('正在找離你最近的門市…',8000);
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,ln=p.coords.longitude;const b=BRANCHES.map(x=>[x,kmTo(la,ln,x)]).sort((a,c)=>a[1]-c[1])[0];
+    toast(`離你最近的是 <b>${b[0].name}</b>（約 ${b[1]<10?b[1].toFixed(1):Math.round(b[1])} 公里）`,3200);go('#/locations/'+b[0].slug)},
+   ()=>{toast('沒有取得位置權限，請從地圖選擇離你最近的分店',3200);go('#/locations')},{enableHighAccuracy:false,timeout:9000,maximumAge:600000})}
+/* ===== 右側社群小圖示 ===== */
+const SI={line:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.8C21.4 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
+function socHTML(){return `<div class="soc" id="soc"><button class="s-line" onclick="socPop('line',this)" aria-label="LINE">${SI.line}</button><button class="s-ig" onclick="socGo('ig')" aria-label="Instagram">${SI.ig}</button><button class="s-fb" onclick="socGo('fb')" aria-label="Facebook">${SI.fb}</button><button class="s-tel" onclick="socPop('tel',this)" aria-label="電話">${SI.tel}</button></div><div class="socp" id="socp"></div>`}
+function socGo(k){const u=SOC[k];if(u){open(u,'_blank','noopener');return}toast(`${k==='ig'?'Instagram':'Facebook'} 帳號待提供，可在後台「社群與串連」設定`)}
+function socPop(k,btn){const p=$('#socp');if(p.classList.contains('on')&&p.dataset.k===k){p.classList.remove('on');return}p.dataset.k=k;
+  if(k==='line'&&SOC.line){open(SOC.line,'_blank','noopener');return}if(k==='tel'&&SOC.tel){location.href=tel(SOC.tel);return}
+  p.innerHTML=`<b>${k==='line'?'加入門市 LINE':'撥打門市電話'}</b>`+BRANCHES.map(b=>k==='line'?`<a href="${b.lineUrl}" target="_blank" rel="noopener"><span>${b.name}</span><em class="g">${b.line}</em></a>`:`<a href="${tel(b.phone)}"><span>${b.name}</span><em>${b.phone}</em></a>`).join('');
+  const r=btn.getBoundingClientRect();p.style.top=Math.max(70,Math.min(innerHeight-p.offsetHeight-20,r.top-40))+'px';p.classList.add('on')}
+document.addEventListener('click',e=>{const p=$('#socp');if(p&&p.classList.contains('on')&&!e.target.closest('#soc,#socp'))p.classList.remove('on')},true);
+
+/* ===== 管理後台（示意）：資料只存在這台裝置，正式版接資料庫與權限 ===== */
+const ADMS=[['dash','總覽','◎'],['data','網站數據','▤'],['leads','諮詢名單','☏'],['faq','題庫管理','?'],['cases','成功案例','★'],['branches','分店資料','⌂'],['forfeit','流當品上架','◇'],['social','社群與串連','⇄'],['reports','問題回報','⚑'],['users','帳號權限','☺']];
+let admDemo=localStorage.getItem('xzAdmDemo')!=='0',admIn=sessionStorage.getItem('xzAdmIn')==='1';
+const fmt=n=>n.toLocaleString('en-US');
+function admPage(sec){if(!admIn)return admLogin();sec=ADMS.some(x=>x[0]===sec)?sec:'dash';
+  return `<div class="adm-wrap"><aside class="adm-side"><a class="adm-brand" href="#/admin"><img src="img/emblem.png" alt=""><span>星展後台<small>示意版</small></span></a>
+  <nav>${ADMS.map(([k,t,i])=>`<a href="#/admin/${k}" class="${sec===k?'on':''}"><i>${i}</i>${t}</a>`).join('')}</nav>
+  <div class="adm-me"><b>總部管理員</b><span>可看全部分店</span><a href="#/">← 回到網站</a><a href="javascript:admOut()">登出</a></div></aside>
+  <main class="adm-main"><div class="adm-top"><h1>${ADMS.find(x=>x[0]===sec)[1]}</h1><div class="adm-tr">${sec==='data'||sec==='dash'?`<div class="seg"><button class="${admDemo?'':'on'}" onclick="admSetDemo(0)">實際數據</button><button class="${admDemo?'on':''}" onclick="admSetDemo(1)">示意畫面</button></div>`:''}<select class="adm-sel" onchange="toast('已切換：'+this.value)"><option>全部分店</option>${BRANCHES.map(b=>`<option>${b.name}</option>`).join('')}</select></div></div>
+  <div class="adm-note">這是後台示意，可以直接操作：題庫、案例、分店、社群連結改完按儲存，前台網站會跟著更新（只存在這台裝置）。</div>
+  ${ADM_SEC[sec]()}</main></div>`}
+function admLogin(){return `<div class="adm-login"><div class="al-box"><img src="img/emblem.png" alt=""><h2>星展典當機構・管理後台</h2><p>總部、店長、顧問依權限登入，只看得到自己負責的分店資料。</p>
+  <label>帳號<input placeholder="示意版免填" disabled></label><label>密碼<input type="password" placeholder="示意版免填" disabled></label>
+  <button class="btn btn-gold" onclick="sessionStorage.setItem('xzAdmIn','1');admIn=true;render()">以示意身分進入後台 →</button><small>正式版：帳號密碼＋手機驗證碼雙重登入，所有操作留紀錄</small></div></div>`}
+function admOut(){sessionStorage.removeItem('xzAdmIn');admIn=false;render()}
+function admSetDemo(v){admDemo=!!v;localStorage.setItem('xzAdmDemo',v?'1':'0');render()}
+const kpi=(t,v,d,up=true)=>`<div class="kp"><span>${t}</span><b>${v}</b>${d?`<em class="${up?'up':'dn'}">${d}</em>`:''}</div>`;
+const bars=(rows,unit='')=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb">${rows.map(r=>`<div><span>${r[0]}</span><i><s style="width:${r[1]/mx*100}%"></s></i><b>${fmt(r[1])}${unit}</b></div>`).join('')}</div>`};
+function spark(arr){const mx=Math.max(1,...arr),w=600,h=140;const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-8-v/mx*(h-24)).toFixed(1)}`).join(' ');return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="0,${h} ${pts} ${w},${h}" fill="rgba(192,138,74,.14)" stroke="none"/><polyline points="${pts}" fill="none" stroke="#c08a4a" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+const D=()=>admDemo;
+const ADM_SEC={
+dash(){const d=D();return `<div class="kps">${kpi('本月造訪人數',d?fmt(18426):'312',d?'▲ 24%':'')}${kpi('本月諮詢（客服＋表單＋LINE）',d?'486':'9',d?'▲ 31%':'')}${kpi('預約到店',d?'132':'2',d?'▲ 18%':'')}${kpi('成交件數（門市回報）',d?'71':'1',d?'▲ 12%':'')}</div>
+  <div class="ag2"><div class="card"><h3>待辦事項</h3><ul class="todo"><li><b>${d?12:2}</b> 筆新諮詢還沒聯絡<a href="#/admin/leads">處理 →</a></li><li><b>${d?3:0}</b> 則 Google 評論還沒回覆<a href="#/admin/data">查看 →</a></li><li><b>${d?2:1}</b> 筆網站問題回報<a href="#/admin/reports">查看 →</a></li><li><b>${d?5:0}</b> 件流當品超過 30 天未售出<a href="#/admin/forfeit">查看 →</a></li></ul></div>
+  <div class="card"><h3>近 30 天諮詢趨勢</h3>${spark(d?[8,11,9,14,12,16,15,13,18,17,21,19,16,22,24,20,23,26,22,25,28,24,27,30,26,29,31,28,33,35]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,2,1,2])}<p class="muted s">${d?'':'網站剛上線，數據累積中。右上角切換「示意畫面」可看累積一段時間後的樣子。'}</p></div></div>
+  <div class="card"><h3>各分店本月表現</h3>${admBranchTable()}</div>`},
+data(){const d=D();return `<div class="kps">${kpi('造訪人數',d?fmt(18426):'312',d?'▲ 24%':'')}${kpi('平均停留',d?'2 分 48 秒':'1 分 12 秒')}${kpi('開啟客服比例',d?'9.8%':'3.2%')}${kpi('留下聯絡方式',d?'2.6%':'0.9%')}</div>
+  <div class="ag2"><div class="card"><h3>客人從哪裡來？</h3>${bars(d?[['Google 搜尋（自然）',6820],['Google 地圖／商家',4210],['Google 廣告',2380],['LINE',1650],['短影音（IG／TikTok／YouTube）',1520],['Threads／FB',980],['直接輸入網址',866]]:[['Google 搜尋（自然）',121],['Google 地圖／商家',88],['LINE',51],['直接輸入網址',36],['Threads／FB',16]])}</div>
+  <div class="card"><h3>進站後去了哪裡？</h3>${bars(d?[['首頁',9120],['蘆洲分店頁',3410],['台中分店頁',2980],['汽機車借款',2260],['常見問題',1840],['成功案例',1210],['流當品',1080]]:[['首頁',188],['蘆洲分店頁',54],['常見問題',31],['台中分店頁',27],['汽機車借款',19]])}</div></div>
+  <div class="card"><h3>轉換漏斗：從看到網站，到走進門市</h3><div class="fun">${(d?[['進站',18426],['看分店或服務頁',8930],['開啟客服',1806],['留下聯絡方式',486],['預約到店',132],['成交',71]]:[['進站',312],['看分店或服務頁',140],['開啟客服',10],['留下聯絡方式',9],['預約到店',2],['成交',1]]).map((x,i,a)=>`<div style="--w:${Math.max(8,x[1]/a[0][1]*100)}%"><s></s><span>${x[0]}</span><b>${fmt(x[1])}</b>${i?`<em>${(x[1]/a[i-1][1]*100).toFixed(1)}%</em>`:''}</div>`).join('')}</div></div>
+  <div class="ag2"><div class="card"><h3>SEO：關鍵字排名（Google Search Console）</h3><table class="at"><tr><th>關鍵字</th><th>排名</th><th>點擊</th></tr>${(d?[['蘆洲當舖',2,412],['台中當舖推薦',4,286],['彰化汽車借款',3,198],['八德當舖',1,174],['苗栗機車借款',2,96],['股票交割代墊',6,41]]:[['蘆洲當舖',11,8],['八德當舖',7,5],['彰化當舖',14,3]]).map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>GEO：AI 搜尋有沒有提到星展</h3><table class="at"><tr><th>問 AI 的問題</th><th>ChatGPT</th><th>Gemini</th><th>Perplexity</th></tr>${[['蘆洲有推薦的當舖嗎','✓','✓','—'],['台中汽車借款免留車哪裡','✓','—','✓'],['彰化當舖推薦','—','✓','✓'],['股票交割款不夠怎麼辦','—','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v==='✓'?'ok':''}">${d?v:'—'}</td>`).join('')}</tr>`).join('')}</table><p class="muted s">每週自動問一次，追蹤品牌被 AI 引用的變化。</p></div></div>
+  <div class="ag2"><div class="card"><h3>Google 商家（各分店）</h3>${admBranchTable('gbp')}</div><div class="card"><h3>廣告成效（Google Ads／Meta）</h3>${kpi('本月花費',d?'NT$ 86,400':'NT$ 0')}${kpi('廣告帶來諮詢',d?'138 筆':'0 筆')}${kpi('每筆諮詢成本',d?'NT$ 626':'—')}<p class="muted s">門市成交回傳給 Google／Meta，廣告會自動找「真的會來借款」的人。</p></div></div>`},
+leads(){const d=D();const st=['新進','已聯絡','已預約','已到店','成交','不需要'];const L=d?[['王先生','0912-***-318','汽機車借款','蘆洲','10–50 萬','客服對話','新進','今天 14:22'],['林小姐','LINE 綁定','黃金精品典當','台中','10 萬以下','首頁表單','已聯絡','今天 11:05'],['陳先生','0935-***-772','股票交割代墊','蘆洲','50–200 萬','Google 廣告','已預約','昨天 22:41'],['黃小姐','0921-***-455','代償降息・債務整合','彰化','還不確定','客服對話（中途離開）','新進','昨天 01:13'],['張先生','LINE 綁定','房屋土地融資','桃園','200 萬以上','分店頁','已到店','12/13'],['李先生','0987-***-120','支票客票貼現','苗栗','50–200 萬','Google 地圖','成交','12/12']]:[['測試客戶','0912-***-000','汽機車借款','蘆洲','10 萬以下','首頁表單','新進','今天 10:02']];
+  return `<div class="card"><div class="at-h"><h3>所有諮詢（客服、表單、LINE 一起進來）</h3><div class="seg sm">${['全部',...st.slice(0,5)].map((x,i)=>`<button class="${i?'':'on'}">${x}</button>`).join('')}</div></div>
+  <table class="at lt"><tr><th>稱呼</th><th>聯絡方式</th><th>需求</th><th>分店</th><th>金額</th><th>來源</th><th>狀態</th><th>時間</th></tr>${L.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><select class="stsel s${st.indexOf(r[6])}" onchange="this.className='stsel s'+this.selectedIndex;toast('已更新狀態（示意）')">${st.map(x=>`<option ${x===r[6]?'selected':''}>${x}</option>`).join('')}</select></td><td>${r[7]}</td></tr>`).join('')}</table>
+  <p class="muted s">客人聊到一半離開也會留下紀錄，系統依地區自動分派給最近的分店；超過 2 小時沒聯絡會提醒店長。個資遮蔽顯示，只有負責的顧問看得到完整號碼。</p></div>`},
+faq(){return `<div class="card"><div class="at-h"><h3>題庫（前台「常見問題」與 24 小時客服共用）</h3><button class="btn btn-gold sm" onclick="faqEdit(-1)">＋ 新增題目</button></div>
+  <table class="at"><tr><th>類別</th><th>問題</th><th>前台顯示</th><th></th></tr>${FAQS.map((x,i)=>`<tr><td><span class="chip">${x.c}</span></td><td>${x.q}</td><td><label class="sw"><input type="checkbox" ${x.on?'checked':''} onchange="FAQS[${i}].on=this.checked;faqSave()"><i></i></label></td><td class="nw"><button class="lnk" onclick="faqEdit(${i})">編輯</button><button class="lnk dn" onclick="if(confirmDel())FAQS.splice(${i},1),faqSave(),render()">刪除</button></td></tr>`).join('')}</table>
+  <div id="faqF"></div><p class="muted s">題目改好後，前台常見問題、分店頁問答、Google 的 FAQ 結構化資料，以及 AI 客服的回答都會一起更新。</p><button class="lnk" onclick="if(confirmDel('還原成示範題庫？'))delete ADM.faq,admSave(),location.reload()">還原示範題庫</button></div>`},
+cases(){return `<div class="card"><div class="at-h"><h3>成功案例</h3><button class="btn btn-gold sm" onclick="caseEdit(-1)">＋ 新增案例</button></div>
+  <div class="acs">${CASES.map((c,i)=>`<div class="acc"><img src="${c.img}" alt=""><div><b>${c.who}</b><span>${c.sub}</span><p>${c.t.slice(0,60)}…</p><div class="acc-a"><label class="sw"><input type="checkbox" ${c.on?'checked':''} onchange="CASES[${i}].on=this.checked;caseSave()"><i></i></label>顯示<label><input type="radio" name="feat" ${c.feat?'checked':''} onchange="CASES.forEach((x,j)=>x.feat=j===${i});caseSave()"> 首頁精選</label><button class="lnk" onclick="caseEdit(${i})">編輯</button></div></div></div>`).join('')}</div><div id="caseF"></div>
+  <p class="muted s">正式版：上傳照片、勾選「已取得當事人同意」才能發布；可指定分店，分店頁自動顯示該店案例。</p></div>`},
+branches(){return `<div class="card"><h3>分店資料（改完前台分店頁、地圖、Google 結構化資料同步更新）</h3>${BRANCHES.map(b=>`<details class="abr"><summary><img src="${b.avatar}" alt=""><b>${b.name}</b><span>${b.phone}・${b.hours}</span></summary><div class="af">
+   <label>電話<input data-k="phone" value="${b.phone}"></label><label>營業時間<input data-k="hours" value="${b.hours}"></label><label>LINE ID<input data-k="line" value="${b.line}"></label><label>LINE 連結<input data-k="lineUrl" value="${b.lineUrl}"></label><label class="w">交通<input data-k="transit" value="${b.transit}"></label><label class="w">分店簡介（含在地關鍵字）<textarea data-k="intro" rows="4">${b.intro}</textarea></label>
+   <div class="w ph-row">店內照片 ${b.photos.length} 張 <button class="lnk" onclick="toast('正式版可直接上傳、拖曳排序')">管理照片</button>　Google 評分 ★ ${b.rating}（${b.reviews}）<button class="lnk" onclick="toast('正式版每天自動同步 Google 商家')">同步</button></div>
+   <button class="btn btn-gold sm" onclick="brSave('${b.slug}',this)">儲存</button></div></details>`).join('')}</div>`},
+forfeit(){return `<div class="card"><div class="at-h"><h3>流當品上架</h3><button class="btn btn-gold sm" onclick="toast('正式版：拍照上傳、填品名與價格即可上架')">＋ 上架商品</button></div><table class="at"><tr><th></th><th>商品</th><th>分店</th><th>狀態</th></tr>${FORFEIT.map((x,i)=>`<tr><td>${x.img?`<img class="th" src="${x.img}" alt="">`:''}</td><td><b>${x.n}</b><br><span class="muted s">${x.d}</span></td><td>${br(x.b).short}</td><td><select class="stsel ${i%5===3?'s4':'s0'}"><option>上架中</option><option>保留中</option><option ${i%5===3?'selected':''}>已售出</option></select></td></tr>`).join('')}</table></div>`},
+social(){const f=[['line','品牌 LINE 官方帳號網址','https://lin.ee/…'],['tel','品牌客服電話','02-xxxx-xxxx'],['ig','Instagram','https://instagram.com/…'],['fb','Facebook 粉絲專頁','https://facebook.com/…'],['yt','YouTube 頻道','https://youtube.com/@…'],['threads','Threads','https://threads.net/@…']];
+  const I=[['Google Analytics 4','網站流量、來源、轉換',D()],['Google Search Console','SEO 關鍵字排名、收錄',D()],['Google 商家（5 間）','評分、評論、地圖點擊與來電',D()],['Google Ads','廣告成效、離線成交回傳',false],['Meta 廣告／像素','FB、IG 廣告成效',false],['LINE 官方帳號＋LINE Login','一鍵綁定、名單回訪、群發',false],['AI 客服（Claude）','24 小時回覆，引用題庫與分店資料',false]];
+  return `<div class="ag2"><div class="card"><h3>社群聯絡資訊（右側小圖示、頁尾會用到）</h3><div class="af">${f.map(([k,t,p])=>`<label class="w">${t}<input data-s="${k}" value="${SOC[k]||''}" placeholder="${p}"></label>`).join('')}<p class="muted s w">LINE、電話沒填時，右側圖示會列出五間門市讓客人自己選。</p><button class="btn btn-gold sm" onclick="socSave()">儲存</button></div></div>
+  <div class="card"><h3>串連設定</h3><div class="intg">${I.map(([t,d,on])=>`<div><b>${t}</b><span>${d}</span><em class="${on?'on':''}">${on?'已連線':'未設定'}</em><button class="lnk" onclick="toast('正式版：按這裡用 Google／Meta／LINE 帳號授權連線')">${on?'設定':'連線'}</button></div>`).join('')}</div></div></div>`},
+reports(){const d=D();return `<div class="card"><h3>網站問題回報（前台「回報問題」送進來）</h3><table class="at"><tr><th>時間</th><th>類型</th><th>內容</th><th>頁面／裝置</th><th>狀態</th></tr>${(d?[['今天 09:12','畫面顯示異常','分店頁地圖在 iPad 上沒出現','蘆洲分店／iPad','處理中'],['12/13','文字或資訊有誤','苗栗週日營業時間要改','苗栗分店／iPhone','已修正']]:[['今天 09:12','其他建議','測試回報','首頁／電腦','新進']]).map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`},
+users(){return `<div class="card"><div class="at-h"><h3>帳號與權限</h3><button class="btn btn-gold sm" onclick="toast('正式版：輸入 Email 邀請，選擇角色與分店')">＋ 邀請成員</button></div><table class="at"><tr><th>成員</th><th>角色</th><th>可看分店</th><th>可以做的事</th></tr>${[['總部管理員','總部','全部','全部功能、看所有數據'],['行銷團隊','行銷','全部','數據、題庫、案例、社群、文章'],['蘆洲店長','店長','蘆洲','自己分店的名單、流當品、分店資料'],['蘆洲顧問 A','顧問','蘆洲','只看分派給自己的諮詢']].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="chip">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table><p class="muted s">每一次查看完整電話、匯出名單、修改資料都會留下操作紀錄。</p></div>`}};
+function admBranchTable(k){const d=D();return `<table class="at"><tr><th>分店</th>${k?'<th>評分</th><th>新評論</th><th>地圖點擊</th><th>來電</th>':'<th>造訪</th><th>諮詢</th><th>到店</th><th>成交</th>'}</tr>${BRANCHES.map((b,i)=>{const m=[1.3,1.1,.7,.45,.8][i];return `<tr><td><b>${b.short}</b></td>${k?`<td>★ ${b.rating}</td><td>${d?Math.round(9*m):0}</td><td>${d?fmt(Math.round(820*m)):Math.round(12*m)}</td><td>${d?Math.round(64*m):Math.round(2*m)}</td>`:`<td>${d?fmt(Math.round(3100*m)):Math.round(50*m)}</td><td>${d?Math.round(110*m):Math.round(2*m)}</td><td>${d?Math.round(30*m):i?0:1}</td><td>${d?Math.round(16*m):i?0:1}</td>`}</tr>`}).join('')}</table>`}
+const confirmDel=(t='確定刪除？')=>window.confirm(t);
+function faqSave(){ADM.faq=FAQS;admSave();FAQ=FAQS.filter(x=>x.on).map(x=>[x.q,x.a]);toast('題庫已儲存，前台已更新')}
+function faqEdit(i){const x=i<0?{c:QCATS[0],q:'',a:'',on:true}:FAQS[i];$('#faqF').innerHTML=`<div class="af edit"><h4>${i<0?'新增題目':'編輯題目'}</h4><label>類別<select id="fC">${QCATS.map(c=>`<option ${c===x.c?'selected':''}>${c}</option>`).join('')}</select></label><label class="w">問題<input id="fQ" value="${x.q.replace(/"/g,'&quot;')}"></label><label class="w">回答<textarea id="fA" rows="4">${x.a}</textarea></label><div class="w"><button class="btn btn-gold sm" onclick="const n={c:$('#fC').value,q:$('#fQ').value.trim(),a:$('#fA').value.trim(),on:true};if(!n.q||!n.a)return toast('請填問題和回答');${i<0?'FAQS.unshift(n)':`FAQS[${i}]=Object.assign(FAQS[${i}],n)`};faqSave();render()">儲存</button> <button class="lnk" onclick="$('#faqF').innerHTML=''">取消</button></div></div>`;$('#faqF').scrollIntoView({behavior:'smooth',block:'center'})}
+function caseSave(){ADM.cases=CASES;admSave();toast('案例已儲存，前台已更新')}
+function caseEdit(i){const x=i<0?{img:'img/case1.jpg',t:'',who:'地區・職業・稱呼・年齡',sub:'項目・成功借款 X 萬',b:'luzhou',on:true,feat:false}:CASES[i];$('#caseF').innerHTML=`<div class="af edit"><h4>${i<0?'新增案例':'編輯案例'}</h4><label>分店<select id="cB">${BRANCHES.map(b=>`<option value="${b.slug}" ${b.slug===x.b?'selected':''}>${b.name}</option>`).join('')}</select></label><label>照片<select id="cI">${[1,2,3,4,5,6].map(n=>`<option ${x.img==='img/case'+n+'.jpg'?'selected':''} value="img/case${n}.jpg">情境照 ${n}</option>`).join('')}</select></label><label class="w">第一行（地區・職業・稱呼・年齡）<input id="cW" value="${x.who}"></label><label class="w">第二行（項目・成功借款金額）<input id="cS" value="${x.sub}"></label><label class="w">故事<textarea id="cT" rows="5">${x.t}</textarea></label><label class="w"><span><input type="checkbox" id="cOK"> 已取得當事人同意刊登</span></label><div class="w"><button class="btn btn-gold sm" onclick="if(!$('#cOK').checked)return toast('請先確認已取得當事人同意');const n={b:$('#cB').value,img:$('#cI').value,who:$('#cW').value,sub:$('#cS').value,t:$('#cT').value};${i<0?'CASES.unshift(Object.assign({on:true,feat:false},n))':`Object.assign(CASES[${i}],n)`};caseSave();render()">儲存</button> <button class="lnk" onclick="$('#caseF').innerHTML=''">取消</button></div></div>`;$('#caseF').scrollIntoView({behavior:'smooth',block:'center'})}
+function brSave(slug,btn){const box=btn.closest('.af'),o={};box.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());ADM.br=ADM.br||{};ADM.br[slug]=o;Object.assign(br(slug),o);admSave();toast(`${br(slug).name}已儲存，前台已更新`)}
+function socSave(){document.querySelectorAll('[data-s]').forEach(e=>SOC[e.dataset.s]=e.value.trim());ADM.soc=SOC;admSave();toast('社群連結已儲存，右側圖示已更新')}
+
 /* ================= 頁面 ================= */
 const P={
 home(){
   return `
-  <div class="hero warm" id="hero">
-    <canvas class="fxcv" data-mode="dawn" aria-label="潮起潮落的日出動態背景"></canvas>
+  <div class="hero warm hero2p" id="hero">
+    <div class="hp-ph"><figure class="hp1"><img src="img/hero1.jpg" alt="星展顧問" fetchpriority="high"></figure><figure class="hp2"><img src="img/hero2.jpg" alt="星展顧問"></figure></div>
+    <small class="hp-note">人像為 AI 生成示意</small>
     <div class="grain"></div>
     <div class="cap on"><div class="wrap inner">
       <div class="kicker">致 還在努力的你</div>
@@ -1399,25 +1573,19 @@ home(){
   <section class="advs advposter"><img src="img/teamposter.jpg" width="1600" height="900" alt="星展理財顧問群：向光而行，陪你走到天亮" decoding="async"><small>人像為 AI 生成示意</small></section>
 
   <section class="story2 amb"><canvas class="fxcv" data-mode="light" aria-hidden="true"></canvas><div class="wrap s2">
-    <figure class="founder rv"><img src="img/founder.jpg" alt="星展品牌主理人 熊熊"><figcaption>品牌主理人・熊熊</figcaption></figure>
+    <figure class="founder rv"><img src="img/founder.jpg" alt="星展品牌主理人 張巧羽"><figcaption>品牌主理人・張巧羽</figcaption></figure>
     <div class="s2t">
       <h2 class="rv">我懂你的感受，<br>也想陪你度過難關、東山再起。</h2>
       <blockquote class="rv">「我也走過人生的低潮，知道那時候有人願意聽、願意陪，是多大的力量。所以我想做一間，會先聽你把話說完的當舖。」</blockquote>
-      <p class="rv sig">— 星展品牌主理人 熊熊</p>
+      <p class="rv sig">— 星展品牌主理人 張巧羽</p>
       <a class="btn btn-line rv" href="#/story">讀她的故事 ${arr}</a>
     </div>
   </div></section>
 
   <section class="voices amb"><canvas class="fxcv" data-mode="dark" aria-hidden="true"></canvas><div class="wrap">
     <h2 class="vh rv">那些重新站起來的人</h2>
-    <div class="vq">
-      <figure class="rv d1"><div class="vimg"><img src="img/case1.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>歐洲客戶的訂單傳真進來那晚，我在廠裡來回走了好幾圈，開心得睡不著，又發愁。貨款是遠期客票，原料和三十幾位師傅的薪水卻一天都不能等。拿著客票來週轉 180 萬，機台重新轟隆隆轉起來。那批布準時上船的那天，我站在碼頭，眼眶有點熱。</blockquote><figcaption>彰化・紡織廠・李先生・52 歲<span>支客票週轉・成功借款 180 萬</span></figcaption></figure>
-      <figure class="rv d2"><div class="vimg"><img src="img/case2.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>那盒金飾，是我結婚那天戴過的。手鐲內側還有一點點刮痕，是婚宴上不小心碰到的。家裡急用錢的時候，我拿起來又放下好幾次，就是捨不得賣。後來選擇典當週轉，它們被好好地收著。贖回來那天，我把盒子打開，一件一件數，一件都沒少。</blockquote><figcaption>蘆洲・家庭主婦・張小姐・46 歲<span>黃金典當・成功借款 12 萬</span></figcaption></figure>
-      <figure class="rv d3"><div class="vimg"><img src="img/case3.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>接到醫院電話的那個下午，我腦袋一片空白，只想著：住院費、看護費，錢要從哪裡來？機車借款很快就辦好，車子照常騎。那一個月，我每天下班就騎車去醫院，陪他吃晚餐、聊今天的事。他出院那天，換我載他回家。</blockquote><figcaption>蘆洲・上班族・陳小姐・34 歲<span>機車借款・成功借款 5 萬</span></figcaption></figure>
-      <figure class="rv d1"><div class="vimg"><img src="img/case4.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>每天清晨五點，我都開著這台車去市場挑菜，晚上餐廳的味道，全靠這一趟。店裡需要週轉的時候，最怕的就是車子被留下。辦了免留車的汽車借款，一個小時 65 萬就到位。那天晚上，店裡的燈照常亮起，熟客還是那句：「老闆，老樣子！」</blockquote><figcaption>彰化・餐廳老闆・張先生・48 歲<span>汽車借款・免留車・成功借款 65 萬</span></figcaption></figure>
-      <figure class="rv d2"><div class="vimg"><img src="img/case5.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>一個人、一間房間，從十幾張訂單做到每天上百箱。生意在長大，最讓人焦慮的卻是：熱賣商品永遠差一筆錢備貨。用房子二胎準備好週轉金後，我第一次一口氣進足了貨。那個月，倉庫堆滿紙箱，我笑著打包到半夜。</blockquote><figcaption>蘆洲・電商創業・李先生・36 歲<span>房屋二胎・成功借款 300 萬</span></figcaption></figure>
-      <figure class="rv d3"><div class="vimg"><img src="img/case6.jpg" alt="情境示意" loading="lazy"><span>情境示意</span></div><blockquote>工程款要等驗收才會撥下來，可是師傅們的薪水，每個月十號一定要發。這些人跟著我做了十幾年，我不能讓他們等。汽車借款補上了那段空窗，工地一天都沒停。完工驗收那天，大家在鷹架下合照，每個人都笑得很開心。</blockquote><figcaption>蘆洲・工程行老闆・劉先生・55 歲<span>汽車借款・成功借款 80 萬</span></figcaption></figure>
-    </div>
+    <div class="vq vq1">${caseCards(CASES.filter(c=>c.on&&c.feat).slice(0,1).concat(CASES.filter(c=>c.on&&!c.feat)).slice(0,1))}</div>
+    <p class="vmore rv"><a class="btn btn-gold" href="#/cases">看更多成功案例 ${arr}</a></p>
     <p class="vnote rv">${ph('故事依蘆洲、彰化舊官網的真實案例改寫，姓名已隱藏；照片為 AI 生成的情境示意，非當事人')}</p>
   </div></section>
 
@@ -1429,16 +1597,59 @@ home(){
   ${forfeitSec()}`;
 },
 
-about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展典當機構',s:'一個品牌、五大據點、同一套服務標準。',crumb:'關於星展'})}
+about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展',s:'一個品牌、五大據點、同一套服務標準，和一個關於重新開始的故事。',crumb:'關於星展'})}
   <section><div class="wrap split">
     <div>${sh('Who We Are','不只是當舖，<br>是你的財務夥伴')}
-      <p class="rv">星展典當機構目前在蘆洲、台中、桃園、苗栗、彰化設有五間門市。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、房地融資、企業週轉、債務整合與精品典當等服務。</p>
-      <p class="rv">${ph('集團成立年份、經營理念、團隊規模等資料待提供')}</p></div>
-    <div class="collage rv"><div class="a"><img src="img/p08.jpg" alt=""></div><div class="b"><img src="img/cta.jpg" alt=""></div></div>
+      <p class="rv">星展典當機構目前在蘆洲、台中、桃園、苗栗、彰化設有五間門市。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、股票交割代墊、房地融資、企業週轉、債務整合與精品典當等服務。</p>
+      <p class="rv"><a class="btn btn-line" href="javascript:jumpTo('story')">讀品牌故事 ${arr}</a></p></div>
+    <div class="collage rv"><div class="a"><img src="img/p08.jpg" alt="" decoding="async"></div><div class="b"><img src="img/cta.jpg" alt="" decoding="async"></div></div>
   </div></section>
-  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','', '')}<div class="mstl"><div class="ms rv"><b>1972</b><div><h4>彰化門市</h4><p>彰化市中正路二段，原登記名稱「星辰當舖」</p></div></div><div class="ms rv"><b>1980</b><div><h4>蘆洲門市</h4><p>新北市蘆洲區中山一路</p></div></div><div class="ms rv"><b>1994</b><div><h4>苗栗門市</h4><p>苗栗市國華路，8 月設立</p></div></div><div class="ms rv"><b>1994</b><div><h4>台中門市</h4><p>台中市南屯區五權西路，8 月設立</p></div></div><div class="ms rv"><b>2007</b><div><h4>桃園門市</h4><p>桃園市八德區介壽路</p></div></div><div class="ms rv"><b>2026</b><div><h4>品牌官網整合</h4><p>五間門市整合為「星展典當機構」，統一服務標準</p></div></div></div><p class="msnote">${ph('年份依經濟部商業登記「核准設立日期」，部分門市可能為接手經營，請業主確認後再定稿')}</p></div></section>${cta()}`},
+  <section class="paper" id="story"><div class="wrap">${sh('Brand Story','品牌故事','走過人生起伏的人，更懂得怎麼陪你走下去。','center')}
+    <figure class="portrait fp rv"><img src="img/founder.jpg" alt="星展品牌主理人 張巧羽"><figcaption>星展品牌主理人・張巧羽<small>形象照為 AI 生成示意</small></figcaption></figure>
+    <article class="tale">
+      <p class="open rv">那一年，我帶著孩子和一只行李箱，<br>決定重新開始。</p>
 
-services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'六大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
+      <h3 class="rv"><i>01</i>重新開始</h3>
+      <p class="rv">我曾經以為，婚姻就是一輩子的依靠。後來才明白，家要先是一個能讓人安心的地方。為了孩子，我選擇重新開始。那天我帶走的，只有幾件衣服、一個還不太懂事的孩子，和一疊不知道該從哪裡整理起的帳單。</p>
+
+      <h3 class="rv"><i>02</i>一個人的日子</h3>
+      <p class="rv">白天上班，晚上接案，等孩子睡了，我才有時間好好面對那些帳單。我跑過銀行，得到一句客氣的「條件不符」；也遇過說得很好聽、條件卻越來越重的地方。</p>
+      <p class="pull rv">那時候我最需要的，不是一句「加油」，<br>而是一個願意坐下來，陪我把每一筆帳攤開來看的人。</p>
+
+      <h3 class="rv"><i>03</i>一張表</h3>
+      <p class="rv">後來我遇到一位前輩。他沒有急著要我做決定，只是泡了一壺茶，陪我把七、八筆欠款一筆一筆列成一張表：哪一筆利息最重、哪一筆可以先談、哪幾筆可以整合在一起。</p>
+      <p class="rv">那張表我到現在都還留著。那是我第一次覺得，事情是有順序的，人生也是。只要一步一步來，再亂的局面都能慢慢理出頭緒。</p>
+
+      <h3 class="rv"><i>04</i>為什麼是當舖</h3>
+      <p class="rv">生活慢慢回到軌道之後，我開始學財務、學法規，也開始幫身邊的朋友整理債務。我發現，很多人不是不努力，只是在最需要幫忙的那一刻，找不到一個合法、透明，又肯好好聽他說話的地方。</p>
+      <p class="rv">當舖是台灣少數依《當舖業法》合法立案、利率有上限、流程公開的民間融資管道。我想把它做成我當年最需要的那種地方，於是有了星展。</p>
+
+      <h3 class="rv"><i>05</i>我們對你的承諾</h3>
+      <ul class="promise">
+        <li class="rv"><b>先聽你說完，再談方案</b>不急著估價、不急著簽約。先弄懂你的處境，才知道什麼方法真的適合你。</li>
+        <li class="rv"><b>每一筆費用，簽約前講清楚</b>依《當舖業法》計息，不收代辦費，提早還清也沒有違約金。</li>
+        <li class="rv"><b>不催促、不推銷</b>你可以把方案帶回家，想清楚了再決定。</li>
+        <li class="rv"><b>目標是讓你早一天不再需要我們</b>能整合就整合，能降息就降息，陪你把財務重新理順。</li>
+      </ul>
+
+      <p class="pull rv" style="margin-top:56px">「我希望每一個走進星展的人，<br>離開的時候，肩膀都能輕一點。」</p>
+      <p class="sign rv">— 星展品牌主理人　張巧羽</p>
+    </article>
+  </div></section>
+  <section><div class="wrap">
+    ${sh('How We Help','現在，我們能陪你做的事','','center')}
+    <div class="helps">
+      <div class="rv"><b>債務整合</b><p>把多筆卡債、信貸、民間借款整理成一筆，月付金降下來，生活重新有節奏。</p></div>
+      <div class="rv"><b>資產規劃</b><p>車、房、保單、黃金，盤點手上的資源，找出最不傷的資金調度方式。</p></div>
+      <div class="rv"><b>銀行融資銜接</b><p>先用短期資金度過缺口，同時陪你把信用養回來，回到銀行利率。</p></div>
+      <div class="rv"><b>創業與資源媒合</b><p>給想重新開始的人，從資金到產業人脈，一起把路鋪出來。</p></div>
+    </div>
+    <p style="text-align:center;margin-top:44px"><button class="btn btn-gold" onclick="openChat()">跟我們聊聊你的故事 ${arr}</button></p>
+    <p style="text-align:center;margin-top:16px">${ph('故事內容需主理人確認屬實並與短影音頻道一致後上線')}</p>
+  </div></section>
+  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','從蘆洲的第一間門市開始，一步一步走到五個城市。', '')}<div class="msstrip rv"><a href="#/locations/luzhou"><img src="img/av_luzhou.jpg" alt="" loading="lazy"><b>2020</b><span>蘆洲</span></a><a href="#/locations/miaoli"><img src="img/av_miaoli.jpg" alt="" loading="lazy"><b>2022</b><span>苗栗</span></a><a href="#/locations/taoyuan"><img src="img/av_taoyuan.jpg" alt="" loading="lazy"><b>2023</b><span>桃園</span></a><a href="#/locations/taichung"><img src="img/av_taichung.jpg" alt="" loading="lazy"><b>2024</b><span>台中</span></a><a href="#/locations/changhua"><img src="img/av_changhua.jpg" alt="" loading="lazy"><b>2025</b><span>彰化</span></a></div><div class="mstl"><div class="ms rv"><b>2020</b><div><h4>蘆洲門市開幕</h4><p><small>民國 109 年</small>　新北市蘆洲區中山一路，星展的第一間門市</p></div></div><div class="ms rv"><b>2022</b><div><h4>苗栗門市開幕</h4><p><small>民國 111 年</small>　苗栗市國華路，服務苗栗、頭份、竹南</p></div></div><div class="ms rv"><b>2023</b><div><h4>桃園門市開幕</h4><p><small>民國 112 年</small>　桃園市八德區介壽路，服務桃園、八德、大溪</p></div></div><div class="ms rv"><b>2024</b><div><h4>台中門市開幕</h4><p><small>民國 113 年</small>　台中市南屯區五權西路，設獨立 VIP 洽談室</p></div></div><div class="ms rv"><b>2025</b><div><h4>彰化門市開幕</h4><p><small>民國 114 年</small>　彰化市中正路二段，彰化火車站旁</p></div></div><div class="ms rv"><b>2026</b><div><h4>品牌官網整合</h4><p><small>民國 115 年</small>　五間門市整合為「星展典當機構」，統一服務標準</p></div></div></div></div></section>${cta()}`},
+
+services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'七大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
 
 service(slug){const s=sv(slug); if(!s) return nf();
   return `${pHero({img:'img/p08.jpg',en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
@@ -1470,15 +1681,13 @@ branch(slug){const b=br(slug); if(!b) return nf();
       <div class="rv">
         <h2 class="bh2">門市資訊</h2>
         <dl>
-          <dt>地址</dt><dd>${b.address}</dd>
-          <dt>電話</dt><dd><a href="${tel(b.phone)}">${b.phone}</a></dd>
+          <dt>地址</dt><dd><a class="lk" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${b.address}<em>導航</em></a></dd>
+          <dt>電話</dt><dd><a class="lk" href="${tel(b.phone)}">${b.phone}<em>撥打</em></a></dd>
           <dt>時間</dt><dd>${ph(b.hours,!!b.hoursPh)}</dd>
-          <dt>LINE</dt><dd><a href="${b.lineUrl}" target="_blank" rel="noopener">${b.line}・加入好友</a></dd>
+          <dt>LINE</dt><dd class="lnrow"><a class="lk" href="${b.lineUrl}" target="_blank" rel="noopener">${b.line}</a><a class="btn-lg" href="${b.lineUrl}" target="_blank" rel="noopener">加入好友</a></dd>
           ${b.gmap?`<dt>Google</dt><dd><a href="${b.gmap}" target="_blank" rel="noopener">★ ${b.rating}（${b.reviews} 則評論）・在 Google 地圖開啟</a></dd>`:''}
-          <dt>服務區域</dt><dd>${b.areas.join('・')}</dd>
           <dt>交通</dt><dd>${b.transit}</dd>
           <dt>統一編號</dt><dd>${b.tax}（登記名稱：${b.reg}）</dd>
-          <dt>許可字號</dt><dd>${ph('待各店提供當舖業許可證字號')}</dd>
         </dl>
         <p class="intro">${b.intro}</p>
         <div class="dual"><button class="btn btn-gold" onclick="CH.area='${b.slug}';CH.areaName='${b.short}';openChat()">跟${b.short}顧問聊聊 ${arr}</button><a class="btn btn-line" href="${tel(b.phone)}">立即來電</a></div>
@@ -1498,53 +1707,7 @@ branch(slug){const b=br(slug); if(!b) return nf();
 
   <section class="paper"><div class="wrap" style="max-width:900px">${sh('FAQ',`${b.short}常見問題`,'','center')}${faq([[`${b.areas[0]}當舖借款要多久？`,'資料齊全時通常當日即可撥款，實際時間依案件與擔保品評估。'],...FAQ.slice(0,4)])}</div></section>`},
 
-story(){return `${pHero({img:'img/story.jpg',en:'Brand Story',t:'品牌故事',s:'走過人生起伏的人，更懂得怎麼陪你走下去。',crumb:'品牌故事'})}
-  <section class="paper"><div class="wrap">
-    <figure class="portrait fp rv"><img src="img/founder.jpg" alt="星展品牌主理人 熊熊"><figcaption>星展品牌主理人・熊熊<small>形象照為 AI 生成示意</small></figcaption></figure>
-    <article class="tale">
-      <p class="open rv">那一年，我帶著孩子和一只行李箱，<br>離開了那個不再安全的家。</p>
-
-      <h3 class="rv"><i>01</i>離開</h3>
-      <p class="rv">我曾經以為，婚姻就是一輩子的依靠。直到有一天我發現，家已經不是能讓我和孩子安心睡覺的地方。為了孩子，我選擇離開。那天我帶走的，只有幾件衣服、一個還不太懂事的孩子，和一疊不知道該怎麼還的帳單。</p>
-
-      <h3 class="rv"><i>02</i>一個人的夜</h3>
-      <p class="rv">白天上班，晚上接案，等孩子睡著了，我才敢打開那些帳單。我跑過銀行，被一句「條件不符」客氣地請了出來；也遇過話說得很好聽、條件卻越簽越重的地方。</p>
-      <p class="pull rv">那時候我最需要的，不是一句「加油」，<br>而是一個願意坐下來，陪我把每一筆帳攤開來看的人。</p>
-
-      <h3 class="rv"><i>03</i>一張表</h3>
-      <p class="rv">後來我遇到一位前輩。他沒有急著要我簽什麼，只是泡了一壺茶，陪我把七、八筆欠款一筆一筆列成一張表：哪一筆利息最重、哪一筆可以先談、哪幾筆可以整合在一起。</p>
-      <p class="rv">那張表我到現在都還留著。那是我第一次覺得，事情是有順序的，人生也是。只要一步一步來，再亂的局面都能慢慢理出頭緒。</p>
-
-      <h3 class="rv"><i>04</i>為什麼是當舖</h3>
-      <p class="rv">生活慢慢回到軌道之後，我開始學財務、學法規，也開始幫身邊的朋友整理債務。我發現，很多人不是不努力，只是在最需要幫忙的那一刻，找不到一個合法、透明，又肯好好聽他說話的地方。</p>
-      <p class="rv">當舖是台灣少數依《當舖業法》合法立案、利率有上限、流程公開的民間融資管道。我想把它做成我當年最需要的那種地方，於是有了星展。</p>
-
-      <h3 class="rv"><i>05</i>我們對你的承諾</h3>
-      <ul class="promise">
-        <li class="rv"><b>先聽你說完，再談方案</b>不急著估價、不急著簽約。先弄懂你的處境，才知道什麼方法真的適合你。</li>
-        <li class="rv"><b>每一筆費用，簽約前講清楚</b>依《當舖業法》計息，不收代辦費，提早還清也沒有違約金。</li>
-        <li class="rv"><b>不催促、不推銷</b>你可以把方案帶回家，想清楚了再決定。</li>
-        <li class="rv"><b>目標是讓你早一天不再需要我們</b>能整合就整合，能降息就降息，陪你把財務重新理順。</li>
-      </ul>
-
-      <p class="pull rv" style="margin-top:56px">「我希望每一個走進星展的人，<br>離開的時候，肩膀都能輕一點。」</p>
-      <p class="sign rv">— 星展品牌主理人　熊熊</p>
-    </article>
-  </div></section>
-
-  <section><div class="wrap">
-    ${sh('How We Help','現在，我們能陪你做的事','','center')}
-    <div class="helps">
-      <div class="rv"><b>債務整合</b><p>把多筆卡債、信貸、民間借款整理成一筆，月付金降下來，生活重新有節奏。</p></div>
-      <div class="rv"><b>資產規劃</b><p>車、房、保單、黃金，盤點手上的資源，找出最不傷的資金調度方式。</p></div>
-      <div class="rv"><b>銀行融資銜接</b><p>先用短期資金度過缺口，同時陪你把信用養回來，回到銀行利率。</p></div>
-      <div class="rv"><b>創業與資源媒合</b><p>給想重新開始的人，從資金到產業人脈，一起把路鋪出來。</p></div>
-    </div>
-    <p style="text-align:center;margin-top:44px"><button class="btn btn-gold" onclick="openChat()">跟我們聊聊你的故事 ${arr}</button></p>
-    <p style="text-align:center;margin-top:16px">${ph('故事內容需主理人確認屬實並與短影音頻道一致後上線')}</p>
-  </div></section>`},
-
-knowledge(){setTimeout(kRender,0);return `${pHero({img:null,en:'Knowledge',t:'財務知識',s:`已收錄三間分店舊官網全部 ${ARTS.length} 篇文章。點標題可閱讀原文，正式上線時會逐篇搬進總站並設定轉址。`,crumb:'財務知識'})}
+knowledge(){setTimeout(kRender,0);return `${pHero({img:null,en:'Knowledge',t:'文章專欄',s:`已收錄三間分店舊官網全部 ${ARTS.length} 篇文章。點標題可閱讀原文，正式上線時會逐篇搬進總站並設定轉址。`,crumb:'文章專欄'})}
   <section style="padding-top:40px"><div class="wrap">
    <div class="kbar">
     <div class="kchips" id="kB">${['全部','蘆洲','台中','桃園'].map(x=>`<button data-v="${x}" class="${KF.b===x?'on':''}" onclick="KF.b='${x}';KF.n=24;kRender()">${x==='全部'?'全部分店':x}</button>`).join('')}</div>
@@ -1556,12 +1719,28 @@ knowledge(){setTimeout(kRender,0);return `${pHero({img:null,en:'Knowledge',t:'�
    <p style="text-align:center;margin-top:30px"><button class="btn btn-line" id="kM" onclick="KF.n+=24;kRender()">顯示更多</button></p>
   </div></section>${cta()}`},
 
-faq(){return `${pHero({img:null,en:'FAQ',t:'常見問題',s:'把大家最常問的問題整理在這裡，還有不清楚的地方，隨時問 24 小時客服。',crumb:'常見問題'})}<section><div class="wrap" style="max-width:960px">
-  <h2 class="bh2 rv">借款流程</h2>
-  <div class="steps4 rv"><div><b>STEP 1</b>備妥身分證件與擔保品文件</div><div><b>STEP 2</b>顧問評估擔保品，說明額度與利率</div><div><b>STEP 3</b>清楚說明計算方式與還款方式</div><div><b>STEP 4</b>雙方確認後簽約撥款</div></div>
-  <div class="fee rv"><b>收費說明</b><br>依《當舖業法》計息，月息 1%～2.5%（年利率 12%～30%）。不收代辦手續費、不收開辦手續費，提早結清以日計算、無違約金。</div>
-  <h2 class="bh2 rv" style="margin-top:50px">常見問題</h2>
-  ${faq(FAQ)}</div></section>${cta()}`},
+faq(){setTimeout(qRender,0);return `${pHero({img:null,en:'FAQ',t:'常見問題',s:'把大家最常問的問題整理成題庫，可以搜尋、也可以依類別找。還有不清楚的地方，隨時問 24 小時客服。',crumb:'常見問題'})}
+  <section style="padding-top:40px"><div class="wrap" style="max-width:960px">
+   <div class="kbar">
+    <div class="kchips" id="qC"></div>
+    <input class="kq" id="qQ" placeholder="搜尋問題，例如：利息、留車、股票、家人" value="${QF.q}" oninput="QF.q=this.value;qRender()">
+   </div>
+   <p class="kcount" id="qN"></p>
+   <div id="qL"></div>
+   <div class="qask rv"><b>沒有找到你的問題？</b><span>直接問 24 小時客服，或打給離你最近的門市。</span><button class="btn btn-gold" onclick="openChat()">問客服 ${arr}</button></div>
+   <h2 class="bh2 rv" style="margin-top:60px">借款流程</h2>
+   <div class="steps4 rv"><div><b>STEP 1</b>備妥身分證件與擔保品文件</div><div><b>STEP 2</b>顧問評估擔保品，說明額度與利率</div><div><b>STEP 3</b>清楚說明計算方式與還款方式</div><div><b>STEP 4</b>雙方確認後簽約撥款</div></div>
+   <div class="fee rv"><b>收費說明</b><br>依《當舖業法》計息，月息 1%～2.5%（年利率 12%～30%）。不收代辦手續費、不收開辦手續費，提早結清以日計算、無違約金。</div>
+   <p style="text-align:center;margin-top:36px"><a class="btn btn-line" href="#/knowledge">延伸閱讀：文章專欄 ${ARTS.length} 篇 ${arr}</a></p>
+  </div></section>${cta()}`},
+
+cases(slug){const cur=slug&&br(slug)?slug:'';const list=CASES.filter(c=>c.on&&(!cur||c.b===cur));
+  return `${pHero({img:null,en:'Stories',t:'成功案例',s:'每一筆借款背後，都是一段重新出發的故事。',crumb:cur?`<a href="#/cases">成功案例</a> ／ ${br(cur).short}店`:'成功案例'})}
+  <section class="voices amb vpage"><canvas class="fxcv" data-mode="dark" aria-hidden="true"></canvas><div class="wrap">
+    <div class="fftabs vtabs"><a href="#/cases" class="${cur?'':'on'}">全部 <i>${CASES.filter(c=>c.on).length}</i></a>${BRANCHES.map(x=>{const n=CASES.filter(c=>c.on&&c.b===x.slug).length;return n?`<a href="#/cases/${x.slug}" class="${cur===x.slug?'on':''}">${x.short}店 <i>${n}</i></a>`:''}).join('')}</div>
+    <div class="vq">${caseCards(list)}</div>
+    <p class="vnote rv">${ph('故事依蘆洲、彰化舊官網的真實案例改寫，姓名已隱藏；照片為 AI 生成的情境示意，非當事人。金額、年齡待門市確認')}</p>
+  </div></section>${cta()}`},
 
 franchise(){return `${pHero({img:null,en:'Franchise',t:'加盟合作',s:'加入星展典當機構，共享品牌、網站流量與廣告資源。',crumb:'加盟合作'})}<section><div class="wrap" style="max-width:900px"><p>${ph('加盟條件、總部支援項目（品牌總站分店頁、統一廣告、Google 商家代管、短影音曝光）文案')}</p></div></section>`},
 
@@ -1580,7 +1759,7 @@ proposal(){return `${pHero({img:null,en:'Website & Marketing Plan',t:'網站規�
   <div class="sec"><div class="num">02 ・ 新舊網站比較</div><h3>和現在的分店網站有什麼不同</h3><p class="lead">舊站由不同時期、不同店家各自架設；新站以「品牌一致、好找、留得住人」為原則重新設計。</p>
   <table class="cmp"><tr><th>項目</th><th>目前五個舊網站</th><th>新品牌官網</th></tr>
    <tr><td>品牌</td><td>五個網址、五種名稱與風格，彼此沒有連結</td><td>統一為「星展典當機構」，分店頁統一為「XX星展當舖」</td></tr>
-   <tr><td>第一印象</td><td>傳統當舖版型，以服務列表為主</td><td>溫暖、有陪伴感的品牌語氣，進站動畫、背景音樂、動態海景首頁</td></tr>
+   <tr><td>第一印象</td><td>傳統當舖版型，以服務列表為主</td><td>溫暖、有陪伴感的品牌語氣，進站動畫、顧問真人形象首頁</td></tr>
    <tr><td>找分店</td><td>只能看到自己那一間</td><td>互動台灣地圖，點選就進入分店頁，含交通、營業時間、門市照片</td></tr>
    <tr><td>留下客人</td><td>只有電話與 LINE 按鈕，客人沒聯絡就流失</td><td>「說說你的狀況」表單＋24 小時客服；留下稱呼、手機或 LINE，中途離開也能回訪</td></tr>
    <tr><td>信任感</td><td>少量文字案例，多為圖庫照</td><td>真實改寫的客戶故事、顧問群、門市實景、流當品專區、FAQ</td></tr>
@@ -1614,7 +1793,9 @@ proposal(){return `${pHero({img:null,en:'Website & Marketing Plan',t:'網站規�
    <div><b>關於星展・品牌故事</b><p>創辦理念、陪伴的承諾、顧問團隊</p><code>/about</code> <code>/story</code></div>
    <div><b>營業項目</b><p>${SERVICES.map(x=>x.name).join('、')}，每項服務一頁</p><code>/services/…</code></div>
    <div><b>分店據點</b><p>${BRANCHES.map(b=>b.name).join('、')}</p><code>/locations/…</code></div>
-   <div><b>財務知識</b><p>舊站文章搬入，依主題分類；未來每月新增文章</p><code>/knowledge/…</code></div>
+   <div><b>成功案例</b><p>客戶故事依分店分類，後台上架、需當事人同意</p><code>/cases/…</code></div>
+   <div><b>常見問題・文章專欄</b><p>題庫式問答（可搜尋、分類），舊站文章搬入並每月新增</p><code>/faq</code> <code>/knowledge/…</code></div>
+   <div><b>管理後台</b><p>網站數據、諮詢名單、題庫、案例、分店資料、流當品、社群串連、權限</p><code>/admin</code></div>
    <div><b>舊網址轉移</b><p>五個舊網域保留，每一頁 301 轉址到新站對應頁面，既有排名不流失</p><code>301 轉址</code></div>
   </div></div>
 
@@ -1773,32 +1954,36 @@ function initFx(){document.querySelectorAll('canvas.fxcv:not([data-on])').forEac
 const FX=['1 反光掃過','2 浮雕起伏','3 輕盈漂浮','4 金光呼吸','5 英文字距呼吸','6 小樹搖曳','7 立體擺動','8 金色流光＋小樹搖曳（已選用）','9 進場浮現','0 靜止'];
 let fxNow='8';
 function setFx(v){fxNow=v;localStorage.setItem('xzFx2',v);document.querySelectorAll('.brand').forEach(b=>{b.className=b.className.replace(/\bfx\d\b/g,'').trim();b.classList.add('bfx');if(v!=='0'){void b.offsetWidth;b.classList.add('fx'+v)}})}
-/* ===== 進站歡迎畫面：輕觸一下即進站並播放音樂（瀏覽器規定聲音需由使用者觸發） ===== */
+/* ===== 進站歡迎畫面：2.6 秒後自動淡出，輕觸可略過 ===== */
 function initSplash(){
   const d=document.createElement('div');d.id='splash';d.innerHTML='<div><img src="img/emblem.png" alt=""><h2>致 還在努力的你</h2><p>人生有潮起潮落，有聚散離合。</p><span class="tap">星展陪你</span></div>';
-  const go=()=>{try{sessionStorage.setItem('xzSplash','1')}catch(e){}userMuted=false;try{localStorage.setItem('xzMuted','0')}catch(e){}startMusic();d.classList.add('out');setTimeout(()=>d.remove(),1100);document.querySelectorAll('.hero .ln span').forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''})};
-  d.addEventListener('click',go);d.addEventListener('touchend',e=>{e.preventDefault();go()},{passive:false});document.body.appendChild(d)}
+  let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('xzSplash','1')}catch(e){}d.classList.add('out');setTimeout(()=>d.remove(),1100);document.querySelectorAll('.hero .ln span').forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''})};
+  d.addEventListener('click',go);d.addEventListener('touchend',e=>{e.preventDefault();go()},{passive:false});document.body.appendChild(d);setTimeout(go,2600)}
 function render(){rendering=true;setTimeout(()=>rendering=false,300);if(POS[lastHash]==null||scrollY)POS[lastHash]=scrollY||POS[lastHash]||0;
   const p=(location.hash.replace(/^#\/?/,'')||'').split('/').filter(Boolean);
-  let html,nav=p[0]||'home',title='星展典當機構｜合法當舖・汽機車借款・債務整合｜北中部五大據點';
+  let toStory=false,html,nav=p[0]||'home',title='星展典當機構｜合法當舖・汽機車借款・債務整合｜北中部五大據點';
   if(!p.length) html=P.home();
   else if(p[0]==='locations'&&p[1]){html=P.branch(p[1]);const b=br(p[1]);if(b) title=`${b.areas[0]}當舖推薦｜汽機車借款・支票貼現｜${b.name}`;nav='locations'}
+  else if(p[0]==='story'){html=P.about();nav='about';title='關於星展・品牌故事｜星展典當機構';toStory=true}
+  else if(p[0]==='cases'){html=P.cases(p[1]);title='成功案例｜星展典當機構';nav='cases'}
+  else if(p[0]==='admin'){html=admPage(p[1]);title='管理後台（示意）｜星展典當機構';nav='admin'}
   else if(p[0]==='forfeit'){html=forfeitPage(p[1]);const fb=p[1]&&br(p[1]);title=fb?`${fb.short}流當品｜${fb.name}`:'流當品專區｜星展典當機構';nav='forfeit'}
   else if(p[0]==='services'&&p[1]){html=P.service(p[1]);const s=sv(p[1]);if(s) title=`${s.name}｜星展典當機構`;nav='services'}
   else if(P[p[0]]) html=P[p[0]](); else html=nf();
   $('#app').innerHTML=html; document.title=title+'（示意稿）';seoHead(p,title);
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
-  $('#nav').classList.remove('open');
+  $('#nav').classList.remove('open');$('#navDD').classList.remove('open');document.body.classList.toggle('adm',p[0]==='admin');
   const back=!navFwd&&POS[location.hash]!=null;navFwd=false;lastHash=location.hash;
   initHero(); initMap(); initFx(); setFx(fxNow); initReveal(); initGallery(); onScroll();
-  if(back){const y=POS[location.hash];document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));restoreY(y)}else jump(0);
+  if(back){const y=POS[location.hash];document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));restoreY(y)}else if(toStory){const el=$('#story');jump(el?el.getBoundingClientRect().top+scrollY-100:0)}else jump(0);
 }
 $('#fB').innerHTML=BRANCHES.map(b=>`<li><a href="#/locations/${b.slug}">${b.name}</a></li>`).join('');
+$('#ddM').innerHTML=SERVICES.map(s=>`<a href="#/services/${s.slug}">${s.name}</a>`).join('')+'<a href="#/services" class="dd-all">全部營業項目 →</a>';
 $('#fS').innerHTML=SERVICES.map(s=>`<li><a href="#/services/${s.slug}">${s.name}</a></li>`).join('');
 
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('hashchange',render);
-document.body.insertAdjacentHTML('beforeend',chatHTML());history.scrollRestoration='manual';
+document.body.insertAdjacentHTML('beforeend',chatHTML()+socHTML());history.scrollRestoration='manual';
 function jumpTo(id){const el=document.getElementById(id);if(!el){go('#/locations');return}scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
 render();
 </script>
