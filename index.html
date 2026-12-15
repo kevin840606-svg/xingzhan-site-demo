@@ -1093,6 +1093,7 @@ body.adm .soc,body.adm .chat-fab,body.adm header.site,body.adm footer,body.adm .
 @media(max-width:1100px){.kps{grid-template-columns:repeat(2,minmax(0,1fr))}.ag2{grid-template-columns:minmax(0,1fr)}}
 .af>.btn{justify-self:start}.adm-main{overflow-x:hidden}
 @media(max-width:820px){.adm-wrap{grid-template-columns:minmax(0,1fr);align-content:start}.adm-side nav{scrollbar-width:none}.adm-side nav::-webkit-scrollbar{display:none}.adm-side{position:sticky;top:0;height:auto;z-index:5;padding:10px 10px 8px;gap:8px}.adm-brand{display:none}.adm-side nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch}.adm-side nav a{padding:8px 12px;font-size:13.5px}.adm-me{display:none}.adm-main{padding:18px 14px 60px}.af{grid-template-columns:1fr}.fun div{grid-template-columns:96px 1fr 54px}.fun em{right:60px}.hb div{grid-template-columns:110px 1fr 50px}}
+.dtl{margin:0 0 6px;padding-left:1.2em;display:grid;gap:8px}.dtl li{line-height:1.8}.dtl.warn li::marker{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -1148,7 +1149,12 @@ const CH_='https://xc7202000.com.tw/assets/images/', LZ='https://82852777.com.tw
 const SERVICES=[
  {slug:'car-loan',img:'img/s1.jpg',name:'汽機車借款',en:'Auto Loan',desc:'汽車、機車、貸款車、分期車皆可評估，免留車、原車照開，當日撥款。',ico:'car'},
  {slug:'cheque',img:'img/s2.jpg',name:'支票客票貼現',en:'Cheque Discount',desc:'企業與商號支票、客票週轉，免保人，手續簡便、快速兌現。',ico:'doc'},
- {slug:'stock',img:'img/s6.jpg',name:'股票交割代墊',en:'Stock Settlement',desc:'買進股票後交割款一時周轉不及，以持股評估短期代墊，避免違約交割影響信用。',ico:'stock'},
+ {slug:'stock',img:'img/s6.jpg',name:'股票交割代墊',en:'Stock Settlement',desc:'買進股票後交割款一時周轉不及，短期代墊交割款，避免違約交割影響信用。',ico:'stock',
+  dt:{intro:['台股採 T+2 交割：買進股票後，要在成交後第 2 個營業日上午 10 點前，把交割款存進交割帳戶。','如果薪水、貨款還沒入帳，或同時有好幾筆成交、資金一時調度不過來，就可能變成「違約交割」。券商可以收取最高成交金額 7% 的違約金，紀錄也會影響之後開戶和申辦貸款。','股票交割代墊，就是在這個空檔先幫你把交割款補上，讓交易順利完成，等款項到位再依約還款。'],
+  who:['交割款差一點，薪水或貨款還沒入帳','同一天有多筆成交，資金一時調度不及','參加現金增資認購，需要短期資金','不想因為一時周轉不過來，留下違約交割紀錄'],
+  docs:['身分證與第二證件（健保卡或駕照）','證券帳戶與交割銀行帳戶資料（存摺封面）','這次的成交明細或對帳單','目前持股明細（集保存摺或 App 畫面）'],
+  notes:['時間很重要：請盡量在成交隔天（T+1）就跟我們聯絡，越早越從容。','也可以先問問你的券商，有沒有當日沖銷、盤後定價賣出等其他方式。','費用與還款方式依個案評估，簽約前一定講清楚，不收代辦費、開辦費。','請先評估自己的還款能力，不建議用借來的錢加碼投資。'],
+  proc:[['越早聯絡越好','說明成交金額與交割日，最好在 T+1 就打來。'],['提供成交明細','顧問依持股與還款來源評估額度。'],['費用講清楚','金額、期間、還款方式確認後再簽約。'],['交割前撥款','在交割期限前把款項撥入交割帳戶。']]},},
  {slug:'real-estate',img:'img/s3.jpg',name:'房屋土地融資',en:'Property Finance',desc:'房屋二胎、土地融資代辦，專業評估資產條件，大額資金規劃。',ico:'home'},
  {slug:'consolidation',img:'img/s5.jpg',name:'代償降息・債務整合',en:'Debt Consolidation',desc:'多筆負擔整併為一，重新規劃月付金與還款期數，降低壓力。',ico:'down'},
  {slug:'business',img:'img/s6.jpg',name:'工商企業週轉',en:'Business Finance',desc:'中小企業營運週轉、設備採購，不佔銀行額度，並可媒合融資資源。',ico:'build'},
@@ -1653,11 +1659,11 @@ services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'
 service(slug){const s=sv(slug); if(!s) return nf();
   return `${pHero({img:'img/p08.jpg',en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
   <section><div class="wrap two">
-    <div>${sh('Overview','服務說明')}<p class="rv">${ph('適合對象、常見情境、可借額度說明（整合各舊站服務頁文案）')}</p>
-      <h3 class="serif rv" style="margin-top:40px">應備文件</h3><p class="rv">${ph('文件清單')}</p></div>
+    <div>${s.dt?svcDetail(s.dt):`${sh('Overview','服務說明')}<p class="rv">${ph('適合對象、常見情境、可借額度說明（整合各舊站服務頁文案）')}</p>
+      <h3 class="serif rv" style="margin-top:40px">應備文件</h3><p class="rv">${ph('文件清單')}</p>`}</div>
     <div>${sh('Branches','各地分店皆可辦理')}<div class="blist" style="border-color:var(--line)">${BRANCHES.map(b=>`<a class="bitem rv" style="border-color:var(--line)" href="#/locations/${b.slug}"><div class="thumb">${b.hero?`<img src="${b.hero}" alt="">`:''}</div><div><h4>${b.short}${s.name}</h4><p style="color:var(--muted)">${b.name}</p></div></a>`).join('')}</div></div>
   </div></section>
-  <section class="paper"><div class="wrap">${sh('Process','辦理流程','','center')}${procHTML()}</div></section>${cta()}`},
+  <section class="paper"><div class="wrap">${sh('Process','辦理流程','','center')}${procHTML(s.dt&&s.dt.proc)}</div></section>${cta()}`},
 
 locations(){return `${pHero({img:'img/p22.jpg',en:'Locations',t:'分店據點',s:'北中部五大據點，就近到店最安心。',crumb:'分店據點'})}
   <section class="light"><div class="wrap">
@@ -1857,7 +1863,13 @@ function seoHead(p,title){const H=document.head;const set=(sel,mk)=>{let e=H.que
   set('link[rel=canonical]',()=>Object.assign(document.createElement('link'),{rel:'canonical'})).href=SITE+path;
   set('script#ld',()=>Object.assign(document.createElement('script'),{id:'ld',type:'application/ld+json'})).textContent=JSON.stringify({"@context":"https://schema.org","@graph":g})}
 function pHero({img,en,t,s,crumb,badge}){return `<div class="phero ${img?'':'noimg'}">${img?`<img class="bgimg" src="${img}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#/">首頁</a> ／ ${crumb}</div>${badge?`<span class="badge">${badge}</span>`:`<div class="en" style="color:var(--gold-l);margin-bottom:10px">${en}</div>`}<h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
-function procHTML(){return `<div class="proc">${[['線上或電話諮詢','說明需求，免費初步評估。'],['到店專業估價','攜帶證件與擔保品，一對一說明。'],['確認方案簽約','利率、期數、費用完整揭露。'],['當日撥款','資料齊全，最快當天取得資金。']].map((x,i)=>`<div class="ps rv d${i+1}"><div class="n">0${i+1}</div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>`}
+function svcDetail(d){const ul=(a,c='')=>`<ul class="dtl ${c} rv">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  return `${sh('Overview','服務說明')}${d.intro.map(p=>`<p class="rv">${p}</p>`).join('')}
+  <h3 class="serif rv" style="margin-top:36px">適合這些情況</h3>${ul(d.who)}
+  <h3 class="serif rv" style="margin-top:36px">應備文件</h3>${ul(d.docs)}
+  <h3 class="serif rv" style="margin-top:36px">貼心提醒</h3>${ul(d.notes,'warn')}
+  <p class="rv">${ph('實際承作條件（擔保方式、額度、期間）請各店確認後定稿')}</p>`}
+function procHTML(pr){return `<div class="proc">${(pr||[['線上或電話諮詢','說明需求，免費初步評估。'],['到店專業估價','攜帶證件與擔保品，一對一說明。'],['確認方案簽約','利率、期數、費用完整揭露。'],['當日撥款','資料齊全，最快當天取得資金。']]).map((x,i)=>`<div class="ps rv d${i+1}"><div class="n">0${i+1}</div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>`}
 function nf(){return `<section style="padding-top:200px"><div class="wrap"><h2>找不到頁面</h2><a class="btn btn-ink" href="#/">回首頁</a></div></section>`}
 
 /* ================= 互動 ================= */
