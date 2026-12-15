@@ -1028,11 +1028,11 @@ details.qb summary{display:flex!important;align-items:center;text-align:left!imp
 .qask b{font-family:"Noto Serif TC",serif;font-size:18px}.qask span{color:var(--muted);font-size:14px}
 /* social side bar */
 .soc{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:78;display:flex;flex-direction:column;gap:8px}
-.soc button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(40,25,10,.18);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink);transition:transform .2s}
+.soc button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:0 6px 18px rgba(40,25,10,.22);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s}
 .soc button:hover{transform:scale(1.08)}
-.soc svg{width:20px;height:20px}
-.soc .s-line{color:#06C755}.soc .s-ig{color:#d6249f}.soc .s-fb{color:#1877f2}.soc .s-tel{color:var(--gold)}
-@media(max-width:760px){.soc{right:6px;gap:6px}.soc button{width:34px;height:34px}.soc svg{width:17px;height:17px}}
+.soc svg{width:26px;height:26px}.soc .s-line svg{width:34px;height:34px}
+.soc .s-line{background:#06C755}.soc .s-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.soc .s-fb{background:#1877F2}.soc .s-tel{background:var(--gold)}
+@media(max-width:760px){.soc{right:6px;gap:7px}.soc button{width:38px;height:38px}.soc svg{width:22px;height:22px}.soc .s-line svg{width:29px;height:29px}}
 .socp{position:fixed;right:58px;z-index:79;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:12px 6px;min-width:230px;display:none}
 .socp.on{display:block}
 .socp b{display:block;font-size:13px;color:var(--muted);letter-spacing:.1em;padding:0 12px 6px}
@@ -1473,10 +1473,10 @@ function nearest(){if(!navigator.geolocation){toast('這個瀏覽器無法定位
     toast(`離你最近的是 <b>${b[0].name}</b>（約 ${b[1]<10?b[1].toFixed(1):Math.round(b[1])} 公里）`,3200);go('#/locations/'+b[0].slug)},
    ()=>{toast('沒有取得位置權限，請從地圖選擇離你最近的分店',3200);go('#/locations')},{enableHighAccuracy:false,timeout:9000,maximumAge:600000})}
 /* ===== 右側社群小圖示 ===== */
-const SI={line:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.8C21.4 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
- fb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
- tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
+const SI={line:'<svg viewBox="0 0 40 40"><path fill="#fff" d="M20 6.5C11.2 6.5 4 12.3 4 19.4c0 6.4 5.7 11.7 13.3 12.7.5.1 1.2.3 1.4.8.2.4.1 1.1.1 1.5l-.2 1.4c-.1.4-.3 1.6 1.4.9 1.7-.7 9.3-5.5 12.7-9.4 2.3-2.6 3.4-5.2 3.4-7.9C36 12.3 28.8 6.5 20 6.5z"/><text x="20" y="23.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="8.6" fill="#06C755" letter-spacing=".2">LINE</text></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.3h2.8V22z"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
 function socHTML(){return `<div class="soc" id="soc"><button class="s-line" onclick="socPop('line',this)" aria-label="LINE">${SI.line}</button><button class="s-ig" onclick="socGo('ig')" aria-label="Instagram">${SI.ig}</button><button class="s-fb" onclick="socGo('fb')" aria-label="Facebook">${SI.fb}</button><button class="s-tel" onclick="socPop('tel',this)" aria-label="電話">${SI.tel}</button></div><div class="socp" id="socp"></div>`}
 function socGo(k){const u=SOC[k];if(u){open(u,'_blank','noopener');return}toast(`${k==='ig'?'Instagram':'Facebook'} 帳號待提供，可在後台「社群與串連」設定`)}
 function socPop(k,btn){const p=$('#socp');if(p.classList.contains('on')&&p.dataset.k===k){p.classList.remove('on');return}p.dataset.k=k;
