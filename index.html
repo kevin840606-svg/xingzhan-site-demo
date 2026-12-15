@@ -1104,7 +1104,7 @@ body.adm .soc,body.adm .chat-fab,body.adm header.site,body.adm footer,body.adm .
 </div></div>
 
 <header class="site" id="hdr"><div class="wrap">
-  <a href="#/" class="brand bfx" onclick="brandHome(event)" title="回首頁"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
+  <a href="#/about" class="brand bfx" onclick="brandHome(event)" title="關於星展與品牌主理人"><span class="logo-em"><img src="img/emblem.png" alt="星展 logo"></span><span class="brand-txt"><b>星展典當機構</b><small>XING ZHAN PAWN GROUP</small></span></a>
   <nav class="main" id="nav">
     <a href="#/" data-nav="home">首頁</a>
     <a href="#/locations" data-nav="locations">分店據點</a>
@@ -1414,7 +1414,7 @@ let mx=null,my=0;
 addEventListener('pointerdown',e=>{mx=(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('a,button,input,select,textarea,iframe,.chat-fab,.mp-box,.chat,svg'))?e.clientX:null;my=e.clientY});
 addEventListener('pointerup',e=>{if(mx===null)return;const dx=e.clientX-mx,dy=e.clientY-my;mx=null;if(dx>160&&Math.abs(dy)<dx*.4&&!String(getSelection()).trim())backAction()});
 /* 點頁首（品牌區）回到本頁最上方；客服視窗點標題回到對話最上方 */
-function brandHome(e){e.preventDefault();$('#nav').classList.remove('open');if(location.hash&&location.hash!=='#/'&&location.hash!=='#')go('#/');else scrollTo({top:0,behavior:'smooth'})}
+function brandHome(e){e.preventDefault();$('#nav').classList.remove('open');if(location.hash==='#/about')scrollTo({top:0,behavior:'smooth'});else go('#/about')}
 function toTop(e){if(e&&e.target.closest('nav a,button,.hdr-r a,.snd'))return;if(e)e.preventDefault();scrollTo({top:0,behavior:'smooth'})}
 
 /* ================= 工具 ================= */
