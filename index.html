@@ -1096,6 +1096,18 @@ body.adm .soc,body.adm .chat-fab,body.adm header.site,body.adm footer,body.adm .
 .dtl{margin:0 0 6px;padding-left:1.2em;display:grid;gap:8px}.dtl li{line-height:1.8}.dtl.warn li::marker{color:var(--gold)}
 .kwsec{padding:34px 0 40px;background:#f3ece1;border-top:1px solid var(--line)}.kwsec h4{margin:0 0 12px;font-size:13px;letter-spacing:.16em;color:var(--muted);font-weight:500}.kwsec p{margin:0 0 10px;font-size:12.5px;line-height:2;color:#8a7c6e}.kwsec a{color:#8a7c6e;white-space:nowrap}.kwsec a:hover{color:var(--gold)}.kwsec i{font-style:normal;margin:0 7px;color:#c9b89e}
 .vread{display:inline-block;margin-top:12px;font-size:13.5px;color:#e9c48e!important;border-bottom:1px solid rgba(233,196,142,.45);letter-spacing:.06em}
+.phero.plogo{height:62vh;min-height:480px;background:radial-gradient(70% 90% at 72% 45%,#5a3a20 0%,#2a1a10 55%,#160d07 100%)}
+.phero.plogo:before{background:linear-gradient(90deg,rgba(22,13,7,.75) 0%,rgba(22,13,7,.2) 55%,rgba(22,13,7,0) 100%)!important}
+.pl-glow{position:absolute;right:8%;top:50%;width:min(46vw,560px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,201,140,.35) 0%,rgba(243,201,140,.08) 45%,transparent 70%)}
+.pl-em{position:absolute;right:13%;top:50%;width:min(34vw,400px);transform:translateY(-52%);filter:drop-shadow(0 0 30px rgba(255,210,140,.45));animation:plf 6s ease-in-out infinite alternate}
+@keyframes plf{to{transform:translateY(-55%)}}
+@media(max-width:760px){.pl-em{right:50%;width:46vw;transform:translate(50%,-100%);opacity:.9;animation:none}.pl-glow{right:50%;width:80vw;transform:translate(50%,-80%)}}
+.pl-wm{position:absolute;right:-4%;bottom:-18%;width:min(48vw,520px);opacity:.09;filter:grayscale(.2)}
+.phero.noimg{background:radial-gradient(80% 120% at 85% 10%,#4a2f1c 0%,#24170e 55%,#160d07 100%)!important}
+.sfront{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sfront figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.sfront img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.sfront figure:hover img{transform:scale(1.05)}
+.sfront figcaption{position:absolute;left:10px;bottom:8px;font-size:12.5px;color:#fff;background:rgba(30,18,8,.55);padding:2px 10px;border-radius:999px;letter-spacing:.15em}
 </style>
 </head>
 <body>
@@ -1282,7 +1294,7 @@ function forfeitSec(slug){const b=slug&&br(slug);const list=slug?FORFEIT.filter(
     <p class="ffnote">${ph('商品為示意，正式版由各店在後台上架、即時更新')}</p>
   </div></section>`}
 function forfeitPage(slug){const cur=slug&&br(slug)?slug:'';const list=cur?FORFEIT.filter(x=>x.b===cur):FORFEIT;const b=cur&&br(cur);
-  return `${pHero({img:null,en:'Forfeited Items',t:cur?`${b.short}店流當品`:'流當品專區',s:'每間門市釋出的流當品都不一樣。選擇門市，看看各店目前有哪些好物。',crumb:cur?`<a href="#/forfeit">流當品專區</a> ／ ${b.short}店`:'流當品專區'})}
+  return `${pHero({img:'img/f6.jpg',en:'Forfeited Items',t:cur?`${b.short}店流當品`:'流當品專區',s:'每間門市釋出的流當品都不一樣。選擇門市，看看各店目前有哪些好物。',crumb:cur?`<a href="#/forfeit">流當品專區</a> ／ ${b.short}店`:'流當品專區'})}
   <section class="ffsec ffpage"><div class="wrap">
     <div class="fftabs"><a href="#/forfeit" class="${cur?'':'on'}">全部門市 <i>${FORFEIT.length}</i></a>${BRANCHES.map(x=>`<a href="#/forfeit/${x.slug}" class="${cur===x.slug?'on':''}">${x.short}店 <i>${FORFEIT.filter(f=>f.b===x.slug).length}</i></a>`).join('')}</div>
     ${cur?'':BRANCHES.map(x=>`<div class="ffgroup"><div class="ffgh"><h3>${x.name}</h3><a href="#/locations/${x.slug}">門市資訊 ${arr}</a></div>${forfeitCards(FORFEIT.filter(f=>f.b===x.slug))}</div>`).join('')}
@@ -1440,7 +1452,7 @@ function svcGrid(){return `<div class="svc-grid">${SERVICES.map((s,i)=>`<a class
 
 function arts(list){return `<div class="arts">${list.map((a,i)=>`<a class="art rv d${i%3+1}" href="${a[3]}" target="_blank" rel="noopener"><div class="meta"><b>${a[0]}</b><span>${a[2]}星展當舖</span></div><h3>${a[1]}</h3><div class="src">閱讀原文（${a[2]}舊官網）↗</div></a>`).join('')}</div>`}
 
-const cta=(t='資金的難題，交給專業的人',s='一對一免費諮詢，全程保密，不強迫。')=>`<div class="cta"><div class="bg"><img src="img/cta.jpg" alt=""></div><div class="wrap rv"><div class="en" style="color:var(--gold-l)">CONSULTATION</div><h2>${t}</h2><p>${s}</p><button class="btn btn-gold" onclick="nearest()">選擇最近的分店 ${arr}</button></div></div>`;
+const cta=(t='資金的難題，交給專業的人',s='一對一免費諮詢，全程保密，不強迫。')=>`<div class="cta"><div class="bg"><img src="img/story.jpg" alt=""></div><div class="wrap rv"><div class="en" style="color:var(--gold-l)">CONSULTATION</div><h2>${t}</h2><p>${s}</p><button class="btn btn-gold" onclick="nearest()">選擇最近的分店 ${arr}</button></div></div>`;
 
 const FAQ_DEF=[{"c": "流程時間", "q": "當舖跟銀行有什麼不同？", "a": "銀行重視信用分數與財力證明，審核時間較長；當舖以擔保品評估為主，手續簡便、最快當天撥款，信用有瑕疵也有機會辦理。", "on": true}, {"c": "借款資格", "q": "信用不好、有遲繳紀錄，還能借嗎？", "a": "可以先來諮詢。當舖主要看擔保品的價值，不以聯徵分數作為唯一標準。", "on": true}, {"c": "隱私安全", "q": "借款會被家人或公司知道嗎？", "a": "不會。全程一對一洽談，資料保密，不會主動聯繫您的家人或公司。", "on": true}, {"c": "借款資格", "q": "幾歲可以辦理？", "a": "年滿 20 歲、持有本人身分證件即可辦理。", "on": true}, {"c": "利息費用", "q": "當舖是高利貸嗎？", "a": "不是。合法當舖依《當舖業法》申請許可，利息有法定上限，月息約 1%～2.5%，簽約前會清楚說明，和地下錢莊完全不同。", "on": true}, {"c": "汽機車借款", "q": "汽車借款需要把車留在店裡嗎？", "a": "多數情況可辦理免留車，車子照常使用；實際條件依車況與分店評估為準。", "on": true}, {"c": "汽機車借款", "q": "車子還有貸款、或是權利車，可以辦嗎？", "a": "車子還在繳貸款也可以先評估。權利車、流當車等來源不明的車輛則不承作，以保障雙方權益。", "on": true}, {"c": "利息費用", "q": "利息怎麼計算？有其他手續費嗎？", "a": "月息 1%～2.5%（年利率 12%～30%），沒有代辦手續費、也沒有開辦手續費。提早結清以日計算，不收違約金。", "on": true}, {"c": "債務整合", "q": "我有好幾筆貸款與卡債，可以整合嗎？", "a": "可以。顧問會先陪您盤點現有負擔，再規劃更輕鬆的月付金與期數。", "on": true}, {"c": "流程時間", "q": "不同分店的服務一樣嗎？", "a": "五間門市採用一致的服務標準與流程，就近到店即可辦理。", "on": true}, {"c": "借款資格", "q": "沒有工作或收入證明，可以借嗎？", "a": "當舖以擔保品評估為主，不一定需要薪資證明；實際條件依擔保品與門市評估。", "on": true}, {"c": "利息費用", "q": "可以提早還款嗎？", "a": "可以。提早結清以實際天數計算利息，不收違約金。", "on": true}, {"c": "利息費用", "q": "期滿還不出來怎麼辦？", "a": "典當期間依《當舖業法》規定，期滿前付息即可續當。如果一時有困難，請提早和門市聯絡，顧問會陪您一起找可行的方式。", "on": true}, {"c": "汽機車借款", "q": "機車也可以借嗎？", "a": "可以。帶身分證、行照和機車到店即可評估，車子照常騎。", "on": true}, {"c": "房屋土地", "q": "房子已經有房貸，還能再借嗎？", "a": "可以評估房屋二胎，依房屋市價與剩餘貸款計算可借額度。", "on": true}, {"c": "房屋土地", "q": "土地也可以借款嗎？", "a": "建地、農地等皆可先評估，請攜帶權狀或謄本。", "on": true}, {"c": "支票客票", "q": "公司收到的客票，可以先換成現金嗎？", "a": "可以。支票客票貼現依票期與發票人狀況評估，免保人、手續簡便。", "on": true}, {"c": "股票交割", "q": "什麼是股票交割代墊？", "a": "買進股票後，要在成交後第 2 個營業日（T+2）上午 10 點前存入交割款。如果資金一時周轉不及，可以由我們短期代墊交割款，避免違約交割留下紀錄、被收取違約金。", "on": true}, {"c": "股票交割", "q": "股票交割代墊要準備什麼？", "a": "身分證與第二證件、證券帳戶與交割帳戶資料、成交明細和持股明細。請盡量在成交隔天就聯絡我們，時間比較從容。", "on": true}, {"c": "黃金精品", "q": "黃金、名錶、名牌包怎麼估價？", "a": "由專業鑑定人員依品牌、款式、成色與市場行情估價，現場清楚說明。", "on": true}, {"c": "黃金精品", "q": "典當的東西會被好好保管嗎？", "a": "會。典當品以專櫃保管，取贖時原物歸還。", "on": true}, {"c": "隱私安全", "q": "怎麼分辨合法當舖？", "a": "合法當舖依《當舖業法》立案，有實體店面、利率有上限、簽約會開立當票。星展五間門市都是實體店，歡迎到店看看。", "on": true}, {"c": "流程時間", "q": "多久可以拿到錢？", "a": "資料齊全時，多數當天就能撥款。", "on": true}, {"c": "流程時間", "q": "需要準備哪些文件？", "a": "身分證件，加上擔保品相關證明，例如行照、權狀、支票或證券帳戶資料。不確定的話，先問客服，我們幫您列清楚。", "on": true}];
 const QCATS=['借款資格','利息費用','流程時間','汽機車借款','房屋土地','支票客票','股票交割','黃金精品','債務整合','隱私安全'];
@@ -1614,13 +1626,13 @@ home(){
   ${forfeitSec()}`;
 },
 
-about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展',s:'一個品牌、五大據點、同一套服務標準，和一個關於重新開始的故事。',crumb:'關於星展'})}
+about(){return `${pHero({logo:true,en:'About',t:'關於星展',s:'一個品牌、五大據點、同一套服務標準，和一個關於重新開始的故事。',crumb:'關於星展'})}
   <section><div class="wrap split">
     <div>${sh('Who We Are','不只是當舖，<br>是你的財務夥伴')}
       <p class="rv">星展典當機構目前在蘆洲、台中、桃園、苗栗、彰化設有五間門市。集團以統一品牌整合各地門市，提供汽機車借款、支票貼現、股票交割代墊、房地融資、企業週轉、債務整合與精品典當等服務。</p>
       <p class="rv">我們相信「誠信與體恤客戶」：每一位走進來的人，都會先被好好聽完；利息依法以單利計算，不另收代辦或開辦費；你的資料與隱私，是我們一定守住的責任。</p>
       <p class="rv"><a class="btn btn-line" href="javascript:jumpTo('story')">讀品牌故事 ${arr}</a></p></div>
-    <div class="collage rv"><div class="a"><img src="img/p08.jpg" alt="" decoding="async"></div><div class="b"><img src="img/cta.jpg" alt="" decoding="async"></div></div>
+    <div class="sfront rv"><figure><img src="img/p01.jpg" alt="蘆洲門面" loading="lazy"><figcaption>蘆洲</figcaption></figure><figure><img src="img/p11.jpg" alt="台中門面" loading="lazy"><figcaption>台中</figcaption></figure><figure><img src="img/p17.jpg" alt="桃園門面" loading="lazy"><figcaption>桃園</figcaption></figure><figure><img src="img/av_changhua.jpg" alt="彰化門面" loading="lazy"><figcaption>彰化</figcaption></figure></div>
   </div></section>
   <section class="paper" id="story"><div class="wrap">${sh('Brand Story','品牌故事','走過人生起伏的人，更懂得怎麼陪你走下去。','center')}
     <figure class="portrait fp rv"><img src="img/founder.jpg" alt="星展品牌主理人 張巧羽"><figcaption>星展品牌主理人・張巧羽<small>形象照為 AI 生成示意</small></figcaption></figure>
@@ -1664,12 +1676,12 @@ about(){return `${pHero({img:'img/about.jpg',en:'About',t:'關於星展',s:'一�
     </div>
     <p style="text-align:center;margin-top:44px"><button class="btn btn-gold" onclick="openChat()">跟我們聊聊你的故事 ${arr}</button></p>
   </div></section>
-  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','從蘆洲的第一間門市開始，一步一步走到五個城市。', '')}<div class="msstrip rv"><a href="#/locations/luzhou"><img src="img/av_luzhou.jpg" alt="" loading="lazy"><b>2020</b><span>蘆洲</span></a><a href="#/locations/miaoli"><img src="img/av_miaoli.jpg" alt="" loading="lazy"><b>2022</b><span>苗栗</span></a><a href="#/locations/taoyuan"><img src="img/av_taoyuan.jpg" alt="" loading="lazy"><b>2023</b><span>桃園</span></a><a href="#/locations/taichung"><img src="img/av_taichung.jpg" alt="" loading="lazy"><b>2024</b><span>台中</span></a><a href="#/locations/changhua"><img src="img/av_changhua.jpg" alt="" loading="lazy"><b>2025</b><span>彰化</span></a></div><div class="mstl"><div class="ms rv"><b>2020</b><div><h4>蘆洲門市開幕</h4><p><small>民國 109 年</small>　新北市蘆洲區中山一路，星展的第一間門市</p></div></div><div class="ms rv"><b>2022</b><div><h4>苗栗門市開幕</h4><p><small>民國 111 年</small>　苗栗市國華路，服務苗栗、頭份、竹南</p></div></div><div class="ms rv"><b>2023</b><div><h4>桃園門市開幕</h4><p><small>民國 112 年</small>　桃園市八德區介壽路，服務桃園、八德、大溪</p></div></div><div class="ms rv"><b>2024</b><div><h4>台中門市開幕</h4><p><small>民國 113 年</small>　台中市南屯區五權西路，設獨立 VIP 洽談室</p></div></div><div class="ms rv"><b>2025</b><div><h4>彰化門市開幕</h4><p><small>民國 114 年</small>　彰化市中正路二段，彰化火車站旁</p></div></div><div class="ms rv"><b>2026</b><div><h4>品牌官網整合</h4><p><small>民國 115 年</small>　五間門市整合為「星展典當機構」，統一服務標準</p></div></div></div></div></section>${cta()}`},
+  <section class="paper"><div class="wrap">${sh('Milestones','集團里程碑','從蘆洲的第一間門市開始，一步一步走到五個城市。', '')}<div class="msstrip rv"><a href="#/locations/luzhou"><img src="img/p03.jpg" alt="" loading="lazy"><b>2020</b><span>蘆洲</span></a><a href="#/locations/miaoli"><img src="img/p21.jpg" alt="" loading="lazy"><b>2022</b><span>苗栗</span></a><a href="#/locations/taoyuan"><img src="img/p15.jpg" alt="" loading="lazy"><b>2023</b><span>桃園</span></a><a href="#/locations/taichung"><img src="img/p09.jpg" alt="" loading="lazy"><b>2024</b><span>台中</span></a><a href="#/locations/changhua"><img src="img/p27.jpg" alt="" loading="lazy"><b>2025</b><span>彰化</span></a></div><div class="mstl"><div class="ms rv"><b>2020</b><div><h4>蘆洲門市開幕</h4><p><small>民國 109 年</small>　新北市蘆洲區中山一路，星展的第一間門市</p></div></div><div class="ms rv"><b>2022</b><div><h4>苗栗門市開幕</h4><p><small>民國 111 年</small>　苗栗市國華路，服務苗栗、頭份、竹南</p></div></div><div class="ms rv"><b>2023</b><div><h4>桃園門市開幕</h4><p><small>民國 112 年</small>　桃園市八德區介壽路，服務桃園、八德、大溪</p></div></div><div class="ms rv"><b>2024</b><div><h4>台中門市開幕</h4><p><small>民國 113 年</small>　台中市南屯區五權西路，設獨立 VIP 洽談室</p></div></div><div class="ms rv"><b>2025</b><div><h4>彰化門市開幕</h4><p><small>民國 114 年</small>　彰化市中正路二段，彰化火車站旁</p></div></div><div class="ms rv"><b>2026</b><div><h4>品牌官網整合</h4><p><small>民國 115 年</small>　五間門市整合為「星展典當機構」，統一服務標準</p></div></div></div></div></section>${cta()}`},
 
-services(){return `${pHero({img:'img/cta.jpg',en:'Services',t:'營業項目',s:'七大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
+services(){return `${pHero({img:'img/p25.jpg',en:'Services',t:'營業項目',s:'七大專業服務，五大據點皆可辦理。',crumb:'營業項目'})}<section class="paper"><div class="wrap">${svcGrid()}</div></section>${cta()}`},
 
 service(slug){const s=sv(slug); if(!s) return nf();
-  return `${pHero({img:'img/p08.jpg',en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
+  return `${pHero({img:s.img,en:s.en,t:s.name,s:s.desc,crumb:`<a href="#/services">營業項目</a> ／ ${s.name}`})}
   <section><div class="wrap two">
     <div>${s.dt?svcDetail(s.dt):`${sh('Overview','服務說明')}<p class="rv">${ph('適合對象、常見情境、可借額度說明（整合各舊站服務頁文案）')}</p>
       <h3 class="serif rv" style="margin-top:40px">應備文件</h3><p class="rv">${ph('文件清單')}</p>`}</div>
@@ -1875,7 +1887,7 @@ function seoHead(p,title){const H=document.head;const set=(sel,mk)=>{let e=H.que
   set('meta[name=description]',()=>Object.assign(document.createElement('meta'),{name:'description'})).content=desc;
   set('link[rel=canonical]',()=>Object.assign(document.createElement('link'),{rel:'canonical'})).href=SITE+path;
   set('script#ld',()=>Object.assign(document.createElement('script'),{id:'ld',type:'application/ld+json'})).textContent=JSON.stringify({"@context":"https://schema.org","@graph":g})}
-function pHero({img,en,t,s,crumb,badge}){return `<div class="phero ${img?'':'noimg'}">${img?`<img class="bgimg" src="${img}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#/">首頁</a> ／ ${crumb}</div>${badge?`<span class="badge">${badge}</span>`:`<div class="en" style="color:var(--gold-l);margin-bottom:10px">${en}</div>`}<h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
+function pHero({img,en,t,s,crumb,badge,logo}){return `<div class="phero ${logo?'plogo':img?'':'noimg'}">${logo?'<div class="pl-glow"></div><img class="pl-em" src="img/emblem_l.png" alt="">':img?`<img class="bgimg" src="${img}" alt="">`:'<img class="pl-wm" src="img/emblem_l.png" alt="">'}<div class="wrap"><div class="crumbs"><a href="#/">首頁</a> ／ ${crumb}</div>${badge?`<span class="badge">${badge}</span>`:`<div class="en" style="color:var(--gold-l);margin-bottom:10px">${en}</div>`}<h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
 function svcDetail(d){const ul=(a,c='')=>`<ul class="dtl ${c} rv">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `${sh('Overview','服務說明')}${d.intro.map(p=>`<p class="rv">${p}</p>`).join('')}
   <h3 class="serif rv" style="margin-top:36px">適合這些情況</h3>${ul(d.who)}
